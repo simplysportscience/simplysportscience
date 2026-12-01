@@ -98,6 +98,47 @@
   .no-results h3{font-size:16px;font-weight:800;margin-bottom:6px;color:var(--white);}
   .results-count{font-size:11px;color:var(--grey);margin-bottom:16px;}
 
+  /* Test yourself (flashcard) mode */
+  .test-wrap{background:var(--navy-mid);border-bottom:1px solid var(--border);padding:12px 24px;}
+  .test-inner{max-width:1200px;margin:0 auto;}
+  .test-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .test-toggle{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;border:2px solid var(--purple);background:rgba(107,33,212,0.18);color:var(--white);font:800 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer;transition:all .15s;}
+  .test-toggle:hover{background:rgba(107,33,212,0.35);}
+  .test-toggle .sw{width:34px;height:20px;border-radius:99px;background:#475569;position:relative;transition:background .15s;flex-shrink:0;}
+  .test-toggle .sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;}
+  .test-toggle[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--pink));border-color:transparent;}
+  .test-toggle[aria-pressed="true"] .sw{background:rgba(255,255,255,.35);}
+  .test-toggle[aria-pressed="true"] .sw:after{transform:translateX(14px);}
+  .test-hint{font-size:11px;color:var(--grey);flex:1;min-width:220px;}
+  .test-tools{display:none;width:100%;gap:8px;flex-wrap:wrap;align-items:center;}
+  .test-on .test-tools{display:flex;}
+  .st-chip{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--grey-light);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .st-chip:hover{border-color:#9B59E8;color:var(--white);}
+  .st-chip.on{background:rgba(107,33,212,0.25);border-color:var(--purple);color:var(--white);}
+  .st-chip.c-ok.on{background:rgba(22,163,74,0.2);border-color:#16A34A;color:#86EFAC;}
+  .st-chip.c-re.on{background:rgba(245,158,11,0.2);border-color:#F59E0B;color:#FCD34D;}
+  .test-reset{margin-left:auto;padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--grey);font-size:11px;font-weight:700;cursor:pointer;}
+  .test-reset:hover{color:var(--white);border-color:#EF4444;}
+  .test-bar{display:none;height:8px;border-radius:99px;background:#1E293B;overflow:hidden;width:100%;}
+  .test-on .test-bar{display:flex;}
+  .test-bar i{display:block;height:100%;transition:width .25s;}
+  .test-bar .b-ok{background:#16A34A;}.test-bar .b-re{background:#F59E0B;}
+  .reveal-btn,.mark-row{display:none;}
+  .test-on .term-card .term-def{display:none;}
+  .test-on .term-card.open .term-def{display:block;}
+  .test-on .reveal-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:2px;border:2px dashed #475569;border-radius:8px;background:rgba(15,23,42,.6);color:var(--grey-light);font:700 12px 'Segoe UI',system-ui,sans-serif;cursor:pointer;transition:all .15s;}
+  .test-on .reveal-btn:hover,.test-on .reveal-btn:focus-visible{border-color:var(--cyan);color:var(--cyan);}
+  .test-on .term-card.open .reveal-btn{display:none;}
+  .test-on .term-card.open .mark-row{display:flex;gap:8px;margin-top:4px;}
+  .mark-btn{flex:1;min-height:40px;border-radius:8px;border:2px solid;background:transparent;font:800 12px 'Segoe UI',system-ui,sans-serif;cursor:pointer;transition:all .15s;}
+  .m-ok{border-color:#16A34A;color:#86EFAC;}.m-ok:hover,.m-ok.sel{background:#16A34A;color:#fff;}
+  .m-re{border-color:#F59E0B;color:#FCD34D;}.m-re:hover,.m-re.sel{background:#F59E0B;color:#1a1200;}
+  .term-badge{display:none;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;}
+  .test-on .st-1 .term-badge,.test-on .st-2 .term-badge{display:inline-block;}
+  .st-1 .term-badge{background:rgba(22,163,74,.25);color:#86EFAC;}.st-2 .term-badge{background:rgba(245,158,11,.25);color:#FCD34D;}
+  .test-on .term-card.st-1{border-color:#16A34A;}.test-on .term-card.st-2{border-color:#F59E0B;}
+  @media(max-width:600px){.test-reset{margin-left:0}}
+
   .hub-footer{background:#080E1C;padding:24px;text-align:center;margin-top:20px;}
   .hub-footer p{font-size:12px;color:var(--grey);}
   .hub-footer a{color:var(--grey-light);text-decoration:none;margin:0 6px;}
@@ -171,6 +212,23 @@
       <button class="filter-btn" id="btn-cam" onclick="setFilter('cam',this)">AS Level / Cambridge</button>
       <button class="filter-btn" id="btn-btec" onclick="setFilter('btec',this)">BTEC Sport</button>
       <button class="filter-btn" id="btn-gen" onclick="setFilter('gen',this)">General</button>
+    </div>
+  </div>
+</div>
+
+<div class="test-wrap"><div class="test-inner">
+    <div class="test-row" id="testRow">
+      <button type="button" class="test-toggle" id="testToggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span>🧠 Test yourself</button>
+      <div class="test-hint" id="testHint">Hide the definitions, tap a card to reveal it, then mark it Mastered or Review again. Progress is saved on this device only.</div>
+      <div class="test-tools">
+        <span class="filter-label">Show:</span>
+        <button type="button" class="st-chip on" data-st="all">All <span data-n="all"></span></button>
+        <button type="button" class="st-chip" data-st="new">Not marked <span data-n="new"></span></button>
+        <button type="button" class="st-chip c-re" data-st="2">Review again <span data-n="2"></span></button>
+        <button type="button" class="st-chip c-ok" data-st="1">Mastered <span data-n="1"></span></button>
+        <button type="button" class="test-reset" id="testReset">Reset progress</button>
+        <div class="test-bar" id="testBar" role="img" aria-label="Progress"><i class="b-ok"></i><i class="b-re"></i></div>
+      </div>
     </div>
   </div>
 </div>
@@ -1212,18 +1270,47 @@ function courseTag(c){
 function getLetters(){return ["0-9"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));}
 function keyOf(t){return /[A-Za-z]/.test(t.t[0])?t.t[0].toUpperCase():"0-9";}
 
+/* ---- Test yourself mode (progress is stored in this browser only) ---- */
+const KEY_PROG="sss_az_progress_v1", KEY_MODE="sss_az_test_v1";
+let testMode=false, statusFilter="all", progress={};
+try{progress=JSON.parse(localStorage.getItem(KEY_PROG)||"{}")||{};}catch(e){progress={};}
+try{testMode=localStorage.getItem(KEY_MODE)==="1";}catch(e){}
+try{if(new URLSearchParams(location.search).get("test")==="1")testMode=true;}catch(e){}
+function saveProg(){try{localStorage.setItem(KEY_PROG,JSON.stringify(progress));}catch(e){}}
+function stOf(t){return progress[t.t]||0;}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+
 function getVisible(){
   return terms.filter(t=>{
     const matchFilter = currentFilter==="all" || t.c.includes(currentFilter);
     const q = currentSearch.toLowerCase();
     const matchSearch = !q || t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q);
-    return matchFilter && matchSearch;
+    let matchStatus=true;
+    if(testMode&&statusFilter!=="all"){const st=stOf(t);matchStatus=statusFilter==="new"?st===0:String(st)===statusFilter;}
+    return matchFilter && matchSearch && matchStatus;
   });
+}
+function updateTestUI(){
+  document.body.classList.toggle("test-on",testMode);
+  const tg=document.getElementById("testToggle");
+  tg.setAttribute("aria-pressed",testMode?"true":"false");
+  let ok=0,re=0;terms.forEach(t=>{const s=stOf(t);if(s===1)ok++;else if(s===2)re++;});
+  const n=terms.length, nw=n-ok-re;
+  const set=(k,v)=>{const el=document.querySelector('[data-n="'+k+'"]');if(el)el.textContent="("+v+")";};
+  set("all",n);set("new",nw);set("2",re);set("1",ok);
+  const bars=document.querySelectorAll("#testBar i");
+  bars[0].style.width=(ok/n*100)+"%";bars[1].style.width=(re/n*100)+"%";
+  document.getElementById("testBar").setAttribute("aria-label","Mastered "+ok+", Review again "+re+", Not marked "+nw);
+  document.getElementById("testHint").textContent=testMode
+    ?"Mastered "+ok+" · Review again "+re+" · Not marked "+nw+". Progress is saved on this device only."
+    :"Hide the definitions, tap a card to reveal it, then mark it Mastered or Review again. Progress is saved on this device only.";
+  document.querySelectorAll(".st-chip").forEach(b=>b.classList.toggle("on",b.dataset.st===statusFilter));
 }
 
 const TERM_PAGES=new Set(["acidosis", "bundle-of-his", "purkinje-fibres", "cellular-respiration", "oxygen-deficit", "excitation-contraction-coupling", "myosin", "troponin-and-tropomyosin", "sarcoplasmic-reticulum", "myofibril", "hypoxia", "hypothermia", "hyperthermia", "hyponatraemia", "gluconeogenesis", "glycogenolysis", "exercise-induced-muscle-damage", "stretch-shortening-cycle", "prime-mover", "osteoblasts-and-osteoclasts", "periosteum", "meniscus", "double-circulation", "internal-and-external-respiration", "concentration-gradient", "inflammation", "immune-system", "coronary-heart-disease", "hypoglycaemia", "hdl-and-ldl-cholesterol", "vitamin-d", "anaemia", "operant-conditioning", "observational-learning", "reinforcement", "motor-programme", "anticipation", "choice-reaction-time", "single-channel-hypothesis", "psychological-refractory-period", "chunking", "multi-store-memory-model", "weiners-attribution-model", "vealeys-model-of-sports-confidence", "steiners-model-of-group-effectiveness", "chelladurais-multidimensional-model-of-leadership", "self-esteem", "self-fulfilling-prophecy", "eustress", "thought-stopping", "attentional-narrowing", "mastery-climate", "interactionist-perspective", "trait-theory", "instrumental-aggression", "overreaching", "sprint-interval-training", "karvonen-method", "peaking", "sleep-hygiene", "heat-acclimatisation", "axes-of-rotation", "coefficient-of-restitution", "duty-of-care", "negligence", "golden-triangle", "rational-recreation", "socialisation", "notational-match-analysis", "anabolic-steroids", "essential-amino-acids", "exercise-induced-asthma", "exercise-prescription", "andragogy-and-pedagogy", "benefits-of-exercising", "bensons-relaxation-response", "breathing-rhythms", "choline", "coactive-individual-and-interactive-skills", "communication-skills", "endurance-speed", "exercise-and-pregnancy", "food-composition", "frank-horwills-4-second-rule", "gluteal-muscles", "gross-motor-abilities", "grow-model", "healthy-eating", "injury-alternative-training", "isokinetic-muscle-training", "isometric-muscle-training", "isotonic-muscle-training", "jerk", "l-glutamine", "lactose-intolerance", "massage-techniques", "nitrate-beetroot-juice", "optimal-recovery-process", "personal-exercise-plan-pep", "pilates", "piriformis-muscle-syndrome", "psoas-muscle", "psychomotor-abilities", "pyramid-system", "q-angle", "quick-set-routine-mental-imagery", "self-hypnosis", "sports-vision", "stitch", "strategies-and-tactics", "submaximal-tests", "supplements-and-substances", "suppleness", "vvo2-max-and-tlim-vvo2-max", "total-mood-disturbance-tmd", "total-quality-recovery-tqr", "use-of-ice-in-injury-treatment", "balke-treadmill-test", "biceps-curl-test", "burpee-test", "curl-up-test", "chin-up-test", "rowing-step-test", "core-muscle-strength-and-stability-test", "critical-swim-speed", "cunningham-and-faulkner-test", "fast-feet-test", "flying-30-metre-speed-test", "hexagonal-obstacle-agility-test", "hip-flexion-test", "knee-extension-test", "l-test-3-cone-test", "lateral-change-of-direction-test", "maximal-tests", "orthostatic-heart-rate-test", "press-up-test", "pwc-170-test", "queens-college-step-test", "rast-running-based-anaerobic-sprint-test", "sargent-jump-test", "skinfold-testing-yuhasz-technique", "static-flexibility-test", "tecumseh-step-test", "treadmill-vo2-max-test", "trunk-flexion-test", "vo2-max-from-a-1-5-mile-run-test", "vo2-max-from-non-exercise-data", "waist-to-hip-ratio-test", "wall-squat-test", "zig-zag-test", "505-agility-test", "300-yards-shuttle-test", "2-4km-run-test", "30m-acceleration-test", "30m-sprint-fatigue-power-maintenance-test", "40m-multiple-sprint-test", "60m-speed-test", "teosq-task-and-ego-orientation-in-sport-questionnaire", "aqua-running", "bilateral-exercises", "unilateral-exercises", "block-start-settings", "foam-roller-exercises-self-myofascial-release", "hill-training", "leg-press", "medicine-ball-training", "power-clean", "power-snatch", "simple-sets-training-system", "super-setting-training-system", "sit-ups", "tempo-runs", "pose-running-technique", "fell-running", "cross-country-running", "combined-events", "hurdles", "long-jump", "high-jump", "triple-jump", "pole-vault", "shot-put", "discus-throw", "javelin-throw", "hammer-throw", "steeplechase", "cori-cycle", "fatmax", "vagal-tone", "respiratory-exchange-ratio-rer", "respiratory-quotient-rq", "lung-volume-and-capacity", "total-lung-capacity-tlc", "functional-residual-capacity-frc", "inspiratory-reserve-volume-irv", "inspiratory-capacity-ic", "fev1-forced-expired-volume-in-one-second", "peak-expiratory-flow", "spirometer", "fascia", "trigger-points", "muscle-knot", "cardiac-muscle", "smooth-muscle", "hydrogen-ions", "mets", "training-zones", "heart-rate-training-zones", "fat-burning-zone", "strength-endurance", "running-economy", "stride-length", "stride-rate", "menstrual-cycle", "antioxidants", "free-radicals", "minerals", "eating-disorders", "competitive-anxiety", "multidimensional-anxiety-theory", "psychological-skills-training", "stress-management", "hypnosis", "meditation", "group-dynamics", "short-and-long-term-memory", "injury-prevention", "ramp-framework", "heart-rate-monitors", "water-intoxication", "fat-free-body-mass", "motor-fitness", "kinetics", "kinematics", "externally-and-self-paced-skills", "movement-analysis", "1rm-one-repetition-maximum", "30-metre-sprint-test", "abdominal-curl-test", "abduction", "abductor", "ability", "acceleration", "acclimatisation", "acetylcholine", "achievement-motivation", "acid-base-balance", "actin", "action-potential", "active-recovery", "active-stretching", "acute-exercise-response", "adams-closed-loop-theory", "adductor", "adenosine-diphosphate-adp", "adenosine-triphosphate-atp", "adipose-tissue", "adrenal-gland", "adrenaline-epinephrine", "aerobic-capacity", "aerobic-energy-system", "aerobic-system", "aerobic-threshold", "aerodynamics", "aggression", "agility", "agonist", "air-resistance", "alactic-system", "all-or-none-law", "altitude-training", "alveoli", "amino-acids", "anaerobic-capacity", "anaerobic-glycolysis", "anaerobic-threshold", "angle-of-release", "angular-acceleration", "angular-momentum", "angular-motion", "angular-velocity", "antagonist", "anterior-cruciate-ligament-acl", "anthropometry", "anticipatory-rise", "anxiety", "aorta", "appendicular-skeleton", "arousal", "arteriole", "arteriovenous-oxygen-difference", "artery", "articular-cartilage", "assertion", "associative-stage-of-learning", "astrand-test", "athlete-profiling", "atp-pc-system", "atrial-fibrillation", "atrioventricular-node-avn", "atrophy", "attentional-focus", "attribution-theory", "autogenic-inhibition", "autonomous-stage-of-learning", "axial-skeleton", "axon", "back-squat", "balance", "ball-and-socket-joint", "ballistic-stretching", "banduras-social-learning-theory", "baroreceptor", "barriers-to-participation", "basal-metabolic-rate-bmr", "base-of-support", "bench-press", "bernoulli-principle", "beta-oxidation", "bicarbonate-buffering", "biceps-brachii", "bilateral-deficit", "bilateral-transfer", "bioelectrical-impedance-analysis-bia", "bleep-test-multistage-fitness-test", "block-periodisation", "blood-cholesterol", "blood-doping", "blood-lactate", "blood-pressure", "blood-redistribution", "blood-viscosity", "body-composition", "body-fat-percentage", "body-mass-index-bmi", "bohr-effect", "bone-density", "bone-remodelling", "borg-scale", "brachial-artery", "bradycardia", "breathing-rate", "bruce-protocol", "buffer", "bursa", "caffeine", "calcium", "capillarisation", "capillary", "carbohydrate", "carbohydrate-loading", "carbon-dioxide-co2", "cardiac-hypertrophy", "cardiac-output", "cardiovascular-disease", "cardiovascular-drift", "cartilage", "catastrophe-theory", "centering", "centre-of-gravity", "centre-of-mass", "chaining", "chemoreceptor", "chester-step-test", "chronic-adaptation", "circuit-training", "circumduction", "closed-loop-control", "closed-skill", "cns-training", "coaching-styles", "coactivation", "coefficient-of-friction", "cognitive-anxiety", "cognitive-stage-of-learning", "commercialisation", "complex-skill", "complex-training", "components-of-fitness", "concentric-contraction", "conconi-test", "concussion", "conduction-heat-loss", "connective-tissue", "continuous-serial-and-discrete-continuum", "continuous-training", "controlled-variable", "contusion", "convection-heat-loss", "cool-down", "cooper-test", "coordination", "core-stability", "coronary-artery", "correlation", "cortisol", "cramp", "creatine", "creatine-phosphate-pcr", "cross-training", "cryotherapy", "csai-2", "cue-utilisation", "dead-space", "deadlift", "decision-making", "dehydration", "delayed-onset-muscle-soreness-doms", "deltoid", "dependent-variable", "detraining", "deviance-in-sport", "diastolic-blood-pressure", "diffusion", "diffusion-gradient", "discrete-skill", "dislocation", "displacement", "distance", "distributed-practice", "dominant-response", "doping", "dorsiflexion", "drag", "drive-theory", "dynamic-stretching", "dynamometer", "eccentric-contraction", "ecological-validity", "ectomorph", "effector", "ejection-fraction", "elastic-energy", "elastic-strength", "electrolytes", "electron-transport-chain", "endocrine-system", "endomorph", "endurance", "energy-balance", "energy-continuum", "energy-systems", "epiphyseal-plate", "epoc-excess-post-exercise-oxygen-consumption", "ergogenic-aid", "ergometer", "erythrocytes", "ethics-in-sport", "evaluation", "evaluation-apprehension", "evaporation-heat-loss", "eversion", "exercise-intensity", "extension", "external-feedback", "extrinsic-feedback", "extrinsic-motivation", "fartlek-training", "fast-twitch-fibres-type-ii", "fat-lipid", "fatigue", "fatigue-index", "feedback", "fine-motor-skill", "first-class-lever", "fitness-testing", "fitt-principle", "fitts-and-posners-stages-of-learning", "fixator", "fixed-practice", "flexed-arm-hang-test", "flexibility", "flexion", "flow-state", "force", "force-time-curve", "fracture", "free-body-diagram", "frequency-training-principle", "friction", "frontal-plane", "fuel-utilisation", "fulcrum", "gamesmanship", "gas-exchange", "gastrocnemius", "general-adaptation-syndrome-gas", "glucagon", "glucose", "gluteus-maximus", "glycaemic-index", "glycogen", "glycogen-depletion", "glycolysis", "goal-orientation", "goal-setting", "golgi-tendon-organ-gto", "grassroots-sport", "grip-strength-test", "gross-motor-skill", "ground-reaction-force", "group-cohesion", "growth-hormone", "guidance", "haemoglobin", "hamstrings", "harvard-step-test", "health-related-fitness", "heart-rate", "heart-rate-reserve", "hicks-law", "hiit-high-intensity-interval-training", "hinge-joint", "homeostasis", "hormone", "hydration-strategy", "hypertension", "hypertonic-drink", "hypertrophy", "hypothesis", "hypotonic-drink", "illinois-agility-test", "imagery", "impulse", "independent-variable", "individual-differences", "individualisation", "inertia", "information-processing-model", "insertion-muscle", "insulin", "intensity-training-principle", "interval-training", "intrinsic-motivation", "inverted-u-hypothesis", "iron", "isokinetic-contraction", "isometric-contraction", "isotonic-contraction", "isotonic-drink", "joint", "joint-capsule", "kinaesthesia", "kinetic-chain", "kinetic-energy", "knowledge-of-performance-kp", "knowledge-of-results-kr", "kolbs-learning-cycle", "krebs-cycle", "lactate", "lactate-inflection-point", "lactate-shuttle", "lactate-threshold", "lactic-acid-system", "latissimus-dorsi", "law-of-acceleration", "law-of-inertia", "law-of-reaction", "leadership", "lean-body-mass", "learned-helplessness", "learning-styles", "levers", "lifestyle-choice", "lift-force", "ligament", "line-of-gravity", "linear-motion", "long-term-athlete-development-ltad", "macrocycle", "macronutrient", "magnus-effect", "margaria-kalamen-test", "massed-practice", "maximum-heart-rate-hrmax", "mean", "mechanical-advantage", "mechanoreceptor", "mental-rehearsal", "mental-toughness", "mesocycle", "mesomorph", "metabolism", "microcycle", "micronutrient", "minute-ventilation", "mitochondria", "moment-of-inertia", "momentum", "motivation", "motor-learning", "motor-neurone", "motor-unit", "multistage-abdominal-test", "muscle-fibre", "muscle-fibre-recruitment", "muscle-imbalance", "muscle-spindle", "muscular-endurance", "muscular-strength", "myocardium", "myoglobin", "national-governing-body", "negative-feedback", "negative-transfer", "net-force", "neuromuscular-junction", "newtons-laws-of-motion", "normative-data", "nutrition", "obesity", "officiating", "olympic-lift", "onset-of-blood-lactate-accumulation-obla", "open-and-closed-continuum", "open-loop-control", "open-skill", "optimum-arousal", "origin-muscle", "osmosis", "ossification", "osteoporosis", "outcome-goal", "overload", "overtraining", "overuse-injury", "oxygen-debt", "oxyhaemoglobin-dissociation-curve", "parasympathetic-nervous-system", "part-practice", "passive-stretching", "peak-flow-experience", "pectoralis-major", "perception", "performance-goal", "performance-profiling", "periodisation", "personality", "phosphocreatine-pcr", "phosphocreatine-recovery", "physical-activity-guidelines", "pivot-joint", "planes-of-movement", "plantar-flexion", "plasma", "plyometric-training", "poms-profile-of-mood-states", "positive-transfer", "power", "price", "principle-of-progression", "process-goal", "progressive-muscle-relaxation", "projectile", "pronation", "proprioception", "proprioceptive-neuromuscular-facilitation-pnf", "proprioceptor", "protein", "protein-synthesis", "pulmonary-ventilation", "pyruvate", "quadriceps", "qualitative-analysis", "quantitative-analysis", "radiation-heat-loss", "ramp-protocol", "random-error", "range-of-motion-rom", "rate-of-force-development", "rating-of-perceived-exertion-rpe", "reaction-time", "reciprocal-inhibition", "recovery", "recovery-oxygen-consumption", "recovery-position", "rectus-abdominis", "red-s", "reflex", "reliability", "reliability-of-data", "residual-volume", "resistance-training", "respiratory-pump", "resting-heart-rate", "resting-metabolic-rate", "reversibility", "rice", "ringelmann-effect", "rockport-walk-test", "rotation", "rotator-cuff", "ruler-drop-test", "sagittal-plane", "sarcomere", "scalar-quantity", "scat-sports-competition-anxiety-test", "schema-theory", "second-class-lever", "sedentary-lifestyle", "self-confidence", "self-determination-theory", "self-efficacy", "self-talk", "serial-skill", "shaping", "shin-splints", "simple-skill", "sinoatrial-node-san", "sit-and-reach-test", "skeletal-muscle", "skeletal-muscle-pump", "skill", "skill-related-fitness", "sliding-filament-theory", "slow-twitch-fibres-type-i", "smart-goals", "social-facilitation", "social-loafing", "somatic-anxiety", "somatotype", "spatial-summation", "specificity", "speed", "speed-agility-quickness-saq", "sponsorship", "sports-massage", "sportsmanship", "sprain", "stability", "standard-deviation", "standing-broad-jump", "standing-stork-test", "starlings-law", "state-anxiety", "static-stretching", "strain", "streamlining", "strength", "stress-fracture", "stretch-reflex", "stroke-volume", "summation-of-force", "supercompensation", "supination", "sympathetic-nervous-system", "synergist", "synovial-fluid", "synovial-joint", "systematic-error", "systolic-blood-pressure", "tabata-protocol", "tachycardia", "talent-identification", "talent-pathway", "tapering", "task-cohesion", "tendinitis", "tendon", "tendon-sheath", "testosterone", "thermoreceptor", "thermoregulation", "third-class-lever", "tidal-volume", "torque", "training-principle", "trait-anxiety", "transfer-of-learning", "transverse-plane", "trapezius", "triceps-brachii", "triglyceride", "type-2-diabetes", "undulating-periodisation", "validity", "variable-practice", "vascular-shunt", "vasoconstriction", "vasodilation", "vector-quantity", "vein", "velocity", "venoconstriction", "venous-return", "ventilation", "vertical-jump-test", "visual-imagery", "vital-capacity", "vitamins", "vo2-max", "volume-training", "wall-toss-test", "warm-up", "water", "wave-summation", "weight", "wellbeing", "whole-part-whole-practice", "whole-practice", "wingate-test", "work", "x-ray", "yerkes-dodson-law", "yo-yo-intermittent-recovery-test", "zero-transfer", "zone-of-optimal-functioning-zof", "absolute-strength", "acceleration-phase", "acclimatisation-to-altitude", "action-plan", "activation-energy", "active-transport", "acute-fatigue", "adaptation-energy", "addictive-behaviour-in-sport", "adenosine-triphosphatase-atpase", "adrenaline", "adrenocorticotropic-hormone-acth", "aerobic-decoupling", "aerobic-glycolysis", "aerobic-power", "afferent-nerves", "afterload", "agonist-antagonist-paired-sets", "alactic-anaerobic-system", "alcohol-in-sport", "aldosterone", "alveolar-membrane", "alveolar-partial-pressure", "american-college-of-sports-medicine-acsm", "amino-acid-pool", "amphiarthrosis", "anabolic-window", "anabolism", "anaerobic-power", "anatomical-position", "anatomy", "anchor-point", "angular-displacement", "angular-impulse", "anisometrics", "ankylosis", "anorexia-athletica", "anorexia-nervosa", "anterior-pelvic-tilt", "anterior-superior-iliac-spine-asis", "antidiuretic-hormone-adh", "anxiety-management", "aortic-valve", "apathy", "aponeurosis", "apoprotein", "aramid-fibres", "arousal-regulation", "arteriosclerosis", "articular-capsule", "asymmetrical-movement", "atherosclerosis", "athlete-centred-coaching", "athletic-identity", "female-athlete-triad", "atrioventricular-av-node", "atrioventricular-valves", "atrium", "attention-deficit", "attitudinal-body-image", "attribution-retraining", "augmented-feedback", "autonomic-nervous-system", "avascular-necrosis", "avulsion-fracture", "axon-terminal", "backspin", "ballistic-training", "baroreceptor-reflex", "basal-ganglia", "bicarbonate-buffer-system", "bicuspid-valve", "biliary-system", "bioavailability", "biochemical-markers", "bioenergetics", "biofeedback", "biological-age", "biomechanical-efficiency", "biomechanical-profiling", "biomechanics", "biomedical-model", "biphasic-sleep", "bipennate-muscle", "blister", "blood-glucose", "blood-plasma", "blood-volume", "behavioural-activation", "bmr-basal-metabolic-rate", "body-density", "bone-mineral-density-bmd", "bone-remodeling", "brachial-plexus", "brainstem", "brisk-walking", "broad-jump", "buffer-capacity", "bulimia-nervosa", "bursitis", "caloric-deficit", "caloric-surplus", "calorie", "cancellous-bone", "capillary-hydrostatic-pressure", "capillary-network", "carbohydrate-oxidation", "cardiac-cycle", "cardiac-reserve", "cardiorespiratory-endurance", "cardiovascular-system", "carotid-sinus", "catabolism", "catecholamines", "cavitation", "centre-of-buoyancy", "center-of-gravity", "centre-of-pressure", "central-fatigue", "central-governor-theory", "central-nervous-system-cns", "centrifugal-force", "centripetal-force", "cerebellum", "cerebral-cortex", "cerebrospinal-fluid", "chemical-energy", "chemoreceptor-reflex", "chondrocyte", "chronotropic-state", "circadian-rhythm", "closed-chain-kinematics", "closed-motor-skill", "cognitive-dissonance", "cognitive-evaluation-theory", "cognitive-restructuring", "cohesion", "cold-shock-response", "collagen", "collateral-circulation", "commotio-cordis", "compartment-syndrome", "concurrent-training", "conditioning", "conduction", "conservation-of-angular-momentum", "conservation-of-energy", "conservation-of-momentum", "contractility", "contrast-water-therapy", "convection", "co-operativity", "coronal-plane", "cortical-bone", "corticosteroids", "creatine-kinase", "criterion-referenced-test", "critical-power", "critical-velocity", "cross-sectional-area", "cumulative-trauma-disorder", "curvilinear-motion", "cytosol", "dendrite", "deoxyribonucleic-acid-dna", "depression", "depressor", "derotation", "diabetes-mellitus", "diaphysis", "diastole", "diarthrosis", "dietary-fibre", "dietary-reference-intake-dri", "diffusing-capacity", "direct-calorimetry", "disaccharide", "discounting-principle", "distal", "distraction-techniques"]);
 function termSlug(t){return t.toLowerCase().replace(/\u2082/g,'2').replace(/\u00b2/g,'2').replace(/['\u2019\u2018]/g,'').replace(/[()]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');}
 function render(){
+  updateTestUI();
   const visible = getVisible();
   document.getElementById("totalCount").textContent = terms.length.toLocaleString();
   document.getElementById("resultsCount").textContent = currentSearch||currentFilter!=="all"
@@ -1254,12 +1341,14 @@ function render(){
       </div>
       <div class="terms-grid">
         ${group.sort((a,b)=>a.t.localeCompare(b.t)).map(term=>`
-          <div class="term-card">
+          <div class="term-card st-${stOf(term)}" data-i="${term._i}">
             <div class="term-top">
-              <div class="term-name">${TERM_PAGES.has(termSlug(term.t))?`<a href="terms/term-${termSlug(term.t)}.html" style="color:inherit;text-decoration:none;">${term.t}</a>`:term.t}</div>
+              <div class="term-name">${TERM_PAGES.has(termSlug(term.t))?`<a href="terms/term-${termSlug(term.t)}.html" style="color:inherit;text-decoration:none;">${term.t}</a>`:term.t}<span class="term-badge">${stOf(term)===1?"Mastered":"Review"}</span></div>
               <div class="term-tags">${term.c.map(courseTag).join("")}</div>
             </div>
+            <button type="button" class="reveal-btn" aria-label="Reveal the definition of ${esc(term.t)}">👁 Tap to reveal definition</button>
             <div class="term-def">${term.d}</div>
+            <div class="mark-row"><button type="button" class="mark-btn m-ok${stOf(term)===1?" sel":""}" data-s="1">✓ Mastered</button><button type="button" class="mark-btn m-re${stOf(term)===2?" sel":""}" data-s="2">↻ Review again</button></div>
           </div>
         `).join("")}
       </div>
@@ -1275,6 +1364,35 @@ function setFilter(f, btn){
   render();
 }
 
+terms.forEach((t,i)=>{t._i=i;});
+document.getElementById("testToggle").addEventListener("click",()=>{
+  testMode=!testMode;try{localStorage.setItem(KEY_MODE,testMode?"1":"0");}catch(e){}
+  if(!testMode)statusFilter="all";
+  render();
+});
+document.querySelectorAll(".st-chip").forEach(b=>b.addEventListener("click",()=>{statusFilter=b.dataset.st;render();}));
+let resetArmed=null;
+document.getElementById("testReset").addEventListener("click",function(){
+  if(!resetArmed){this.textContent="Click again to confirm";resetArmed=setTimeout(()=>{resetArmed=null;this.textContent="Reset progress";},3500);return;}
+  clearTimeout(resetArmed);resetArmed=null;this.textContent="Reset progress";
+  progress={};saveProg();statusFilter="all";render();
+});
+document.getElementById("azContent").addEventListener("click",e=>{
+  const card=e.target.closest(".term-card");if(!card||!testMode)return;
+  if(e.target.closest(".reveal-btn")){card.classList.add("open");const m=card.querySelector(".m-ok");if(m)m.focus({preventScroll:true});return;}
+  const mb=e.target.closest(".mark-btn");
+  if(mb){
+    const t=terms[+card.dataset.i], v=+mb.dataset.s;
+    if(progress[t.t]===v)delete progress[t.t];else progress[t.t]=v;
+    saveProg();
+    const st=stOf(t);
+    card.className="term-card open st-"+st;
+    card.querySelector(".term-badge").textContent=st===1?"Mastered":"Review";
+    card.querySelector(".m-ok").classList.toggle("sel",st===1);
+    card.querySelector(".m-re").classList.toggle("sel",st===2);
+    updateTestUI();
+  }
+});
 document.getElementById("searchBox").addEventListener("input",e=>{
   currentSearch=e.target.value;
   render();
