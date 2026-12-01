@@ -254,6 +254,20 @@
   @media (prefers-reduced-motion:reduce){.old-site a,.old-site .os-arrow{transition:none;}.old-site a:hover{transform:none;}}
   @media (max-width:480px){.old-site a{padding:14px 18px;gap:10px;}.old-site .os-text{font-size:13px;letter-spacing:1px;}}
   @media(max-width:700px){.hero{padding-top:92px;}.old-site-hero{top:-64px;width:100%;}.old-site-hero a{padding:8px 14px;}.old-site-hero .os-text{font-size:12px;letter-spacing:1px;}}
+
+  .why{max-width:1100px;margin:0 auto;padding:0 24px 56px;}
+  .why-inner{background:linear-gradient(135deg,rgba(107,33,212,.30),rgba(192,38,211,.16) 55%,rgba(245,158,11,.10));border:1px solid rgba(155,89,232,.55);border-radius:22px;padding:34px 34px 30px;box-shadow:0 0 40px rgba(107,33,212,.22);}
+  .why-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .why-inner h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.2;margin-bottom:10px;background:linear-gradient(90deg,#fff,var(--gold-light) 70%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .why-inner>p{font-size:15px;line-height:1.7;color:var(--grey-light);max-width:780px;margin-bottom:22px;}
+  .why-inner>p a{color:var(--gold-light);text-decoration:none;font-weight:700;border-bottom:1px solid rgba(252,211,77,.4);}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+  .why-tile{display:flex;flex-direction:column;gap:4px;background:rgba(15,23,42,.55);border:1px solid var(--border);border-radius:14px;padding:16px 18px;text-decoration:none;color:#fff;transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .why-tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 24px rgba(245,158,11,.18);}
+  .why-tile b{font-size:15px;font-weight:800;}
+  .why-tile span{font-size:12.5px;color:var(--grey-light);line-height:1.5;}
+  .why-tile i{font-style:normal;font-size:20px;margin-bottom:2px;}
+  @media(max-width:640px){.why-inner{padding:24px 20px;}}
 </style>
 <link rel="canonical" href="https://www.simplysportscience.co.uk/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "url": "https://www.simplysportscience.co.uk/", "name": "Simply Sport Science", "inLanguage": "en-GB", "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}}, {"@type": "EducationalOrganization", "@id": "https://www.simplysportscience.co.uk/#org", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/", "logo": "https://www.simplysportscience.co.uk/apple-touch-icon.png", "description": "Free sport science and PE revision resources for IB SEHS, Cambridge AS Level PE and BTEC Sport students and teachers.", "sameAs": ["https://www.youtube.com/@SimplySportScience", "https://www.tiktok.com/@simplysportscienc", "https://x.com/simplysportsci"], "founder": {"@type": "Person", "name": "Phil Mathe", "jobTitle": "PE teacher and sport science educator"}}]}</script>
@@ -378,10 +392,20 @@
 </div>
 
 
-<section class="about-sss" style="max-width:860px;margin:0 auto;padding:8px 24px 48px;color:#CBD5E1;font-size:14px;line-height:1.7;">
-  <h2 style="font-size:22px;font-weight:900;color:#fff;margin-bottom:10px;">Free sport science revision for IB, A Level PE and BTEC</h2>
-  <p>Simply Sport Science is a free revision site built by a teacher with 20 years of PE and sport science experience. Whether you are revising <a href="ib-hub.html" style="color:#F5C866;">IB Sports, Exercise and Health Science (SEHS)</a>, <a href="cambridge-hub.html" style="color:#F5C866;">Cambridge International AS Level Sport &amp; PE (8386)</a> or <a href="btec-hub.html" style="color:#F5C866;">BTEC Sport</a>, every topic has clear notes, diagrams, exam tips and practice questions.</p>
-  <p style="margin-top:10px;">Use the <a href="revision.html" style="color:#F5C866;">Revision Hub</a> for 300 practice questions per course with model answers and self-marking, learn key vocabulary in the <a href="az-library.html" style="color:#F5C866;">A–Z of Sport Science</a>, and watch worked explanations on the <a href="youtube.html" style="color:#F5C866;">YouTube channel</a>. Teachers can find ready-made resources in the <a href="teacher-hub.html" style="color:#F5C866;">Teacher Hub</a>.</p>
+
+
+<section class="why">
+  <div class="why-inner">
+    <div class="why-label">Free · Built by a teacher</div>
+    <h2>Free sport science revision for IB, A Level PE and BTEC</h2>
+    <p>Whether you are revising <a href="ib-hub.html">IB Sports, Exercise and Health Science</a>, <a href="cambridge-hub.html">Cambridge AS Level Sport &amp; PE (8386)</a> or <a href="btec-hub.html">BTEC Sport</a>, every topic has clear notes, diagrams, exam tips and practice questions &mdash; written by a teacher with 20 years of PE and sport science experience.</p>
+    <div class="why-grid">
+      <a class="why-tile" href="revision.html"><i>&#127919;</i><b>Revision Hub</b><span>300 practice questions per course with model answers and self-marking.</span></a>
+      <a class="why-tile" href="az-library.html"><i>&#128218;</i><b>A&ndash;Z of Sport Science</b><span>Almost 1,000 key terms explained clearly.</span></a>
+      <a class="why-tile" href="youtube.html"><i>&#127916;</i><b>YouTube channel</b><span>Worked explanations you can watch and rewatch.</span></a>
+      <a class="why-tile" href="teacher-hub.html"><i>&#129489;&#8205;&#127979;</i><b>Teacher Hub</b><span>Ready-made resources for your classroom.</span></a>
+    </div>
+  </div>
 </section>
 
 <div class="social-row">
