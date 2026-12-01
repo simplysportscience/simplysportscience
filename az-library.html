@@ -109,6 +109,9 @@
   .test-toggle[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--pink));border-color:transparent;}
   .test-toggle[aria-pressed="true"] .sw{background:rgba(255,255,255,.35);}
   .test-toggle[aria-pressed="true"] .sw:after{transform:translateX(14px);}
+  .set-banner{display:none;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-bottom:10px;padding:10px 14px;border-radius:10px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);font-size:13px;font-weight:700;color:#A5F3FC;}
+  .set-banner button{margin-left:auto;padding:6px 12px;border-radius:6px;border:1px solid rgba(34,211,238,.5);background:transparent;color:#A5F3FC;font:700 12px 'Segoe UI',system-ui,sans-serif;cursor:pointer;}
+  .set-banner button:hover{background:rgba(34,211,238,.18);}
   .test-hint{font-size:11px;color:var(--grey);flex:1;min-width:220px;}
   .test-tools{display:none;width:100%;gap:8px;flex-wrap:wrap;align-items:center;}
   .test-on .test-tools{display:flex;}
@@ -217,6 +220,7 @@
 </div>
 
 <div class="test-wrap"><div class="test-inner">
+    <div class="set-banner" id="setBanner"><span id="setBannerText"></span><button type="button" id="setClear">Show all terms</button></div>
     <div class="test-row" id="testRow">
       <button type="button" class="test-toggle" id="testToggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span>🧠 Test yourself</button>
       <div class="test-hint" id="testHint">Hide the definitions, tap a card to reveal it, then mark it Mastered or Review again. Progress is saved on this device only.</div>
@@ -1272,7 +1276,7 @@ function keyOf(t){return /[A-Za-z]/.test(t.t[0])?t.t[0].toUpperCase():"0-9";}
 
 /* ---- Test yourself mode (progress is stored in this browser only) ---- */
 const KEY_PROG="sss_az_progress_v1", KEY_MODE="sss_az_test_v1";
-let testMode=false, statusFilter="all", progress={};
+let testMode=false, statusFilter="all", progress={}, setTerms=null, setName="", setLoading=false;
 try{progress=JSON.parse(localStorage.getItem(KEY_PROG)||"{}")||{};}catch(e){progress={};}
 try{testMode=localStorage.getItem(KEY_MODE)==="1";}catch(e){}
 try{if(new URLSearchParams(location.search).get("test")==="1")testMode=true;}catch(e){}
@@ -1287,23 +1291,29 @@ function getVisible(){
     const matchSearch = !q || t.t.toLowerCase().includes(q) || t.d.toLowerCase().includes(q);
     let matchStatus=true;
     if(testMode&&statusFilter!=="all"){const st=stOf(t);matchStatus=statusFilter==="new"?st===0:String(st)===statusFilter;}
-    return matchFilter && matchSearch && matchStatus;
+    const matchSet=!setTerms||setTerms.has(t.t);
+    return matchFilter && matchSearch && matchStatus && matchSet;
   });
 }
+function scopeTerms(){return setTerms?terms.filter(t=>setTerms.has(t.t)):terms;}
 function updateTestUI(){
   document.body.classList.toggle("test-on",testMode);
   const tg=document.getElementById("testToggle");
   tg.setAttribute("aria-pressed",testMode?"true":"false");
-  let ok=0,re=0;terms.forEach(t=>{const s=stOf(t);if(s===1)ok++;else if(s===2)re++;});
-  const n=terms.length, nw=n-ok-re;
+  const scope=scopeTerms();
+  let ok=0,re=0;scope.forEach(t=>{const s=stOf(t);if(s===1)ok++;else if(s===2)re++;});
+  const n=scope.length||1, nw=scope.length-ok-re;
   const set=(k,v)=>{const el=document.querySelector('[data-n="'+k+'"]');if(el)el.textContent="("+v+")";};
-  set("all",n);set("new",nw);set("2",re);set("1",ok);
+  set("all",scope.length);set("new",nw);set("2",re);set("1",ok);
   const bars=document.querySelectorAll("#testBar i");
   bars[0].style.width=(ok/n*100)+"%";bars[1].style.width=(re/n*100)+"%";
   document.getElementById("testBar").setAttribute("aria-label","Mastered "+ok+", Review again "+re+", Not marked "+nw);
   document.getElementById("testHint").textContent=testMode
     ?"Mastered "+ok+" · Review again "+re+" · Not marked "+nw+". Progress is saved on this device only."
     :"Hide the definitions, tap a card to reveal it, then mark it Mastered or Review again. Progress is saved on this device only.";
+  const bn=document.getElementById("setBanner");
+  bn.style.display=setTerms?"flex":"none";
+  if(setTerms)document.getElementById("setBannerText").textContent="🎯 Topic set: "+setName+" · "+setTerms.size+" key terms";
   document.querySelectorAll(".st-chip").forEach(b=>b.classList.toggle("on",b.dataset.st===statusFilter));
 }
 
@@ -1311,6 +1321,7 @@ const TERM_PAGES=new Set(["acidosis", "bundle-of-his", "purkinje-fibres", "cellu
 function termSlug(t){return t.toLowerCase().replace(/\u2082/g,'2').replace(/\u00b2/g,'2').replace(/['\u2019\u2018]/g,'').replace(/[()]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');}
 function render(){
   updateTestUI();
+  if(setLoading){document.getElementById("azContent").innerHTML='<div class="no-results"><p>Loading topic set…</p></div>';return;}
   const visible = getVisible();
   document.getElementById("totalCount").textContent = terms.length.toLocaleString();
   document.getElementById("resultsCount").textContent = currentSearch||currentFilter!=="all"
@@ -1365,6 +1376,17 @@ function setFilter(f, btn){
 }
 
 terms.forEach((t,i)=>{t._i=i;});
+(function(){
+  let q;try{q=new URLSearchParams(location.search);}catch(e){return;}
+  const c=q.get("course");
+  if(["ib","cam","btec","gen"].includes(c)){currentFilter=c;document.querySelectorAll(".filter-btn").forEach(b=>{b.className="filter-btn";});const b=document.getElementById("btn-"+c);if(b)b.classList.add("active-"+c);}
+  const sp=q.get("set");
+  if(sp&&/^[a-z0-9-]+$/.test(sp)){
+    testMode=true;setLoading=true;
+    fetch("topic-sets.json").then(r=>r.json()).then(d=>{const x=d[sp];if(x&&x.t&&x.t.length){setTerms=new Set(x.t);setName=x.n;}setLoading=false;render();}).catch(()=>{setLoading=false;render();});
+  }
+})();
+document.getElementById("setClear").addEventListener("click",()=>{setTerms=null;statusFilter="all";try{history.replaceState(null,"","az-library.html"+(testMode?"?test=1":""));}catch(e){}render();});
 document.getElementById("testToggle").addEventListener("click",()=>{
   testMode=!testMode;try{localStorage.setItem(KEY_MODE,testMode?"1":"0");}catch(e){}
   if(!testMode)statusFilter="all";
