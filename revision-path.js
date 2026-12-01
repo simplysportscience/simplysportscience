@@ -65,7 +65,7 @@ function badges(){
 
 var main=document.querySelector(".page-inner");
 var secs=[].slice.call(document.querySelectorAll(".page-inner > section.section[id]"));
-var isTopic=!!main&&secs.length>=3&&/^(ib-[a-d]\d|cam-\d+-|btec-learn-u|btec-u\d\d-)/.test(slug);
+var isTopic=!!main&&secs.length>=3&&/^(ib-[a-d]\d|cam-\d+-|btec-learn-u|btec-u\d\d-|cnat-r\d{3}-\d)/.test(slug);
 function boot(){
   if(!isTopic){badges();return;}
   var rec=store[slug]||(store[slug]={r:{},q:{},t:0,pct:0});

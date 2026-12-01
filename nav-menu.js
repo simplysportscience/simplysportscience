@@ -35,6 +35,16 @@
     }
   }
 
+  /* Add CNAT Sport Science after BTEC if missing */
+  if(!list.querySelector('a[href$="cnat-hub.html"]')){
+    var bt=list.querySelector('a[href$="btec-hub.html"]');
+    if(bt&&bt.parentNode&&bt.parentNode.parentNode===list){
+      var li2=document.createElement('li'), a2=document.createElement('a');
+      a2.href=bt.getAttribute('href').replace(/btec-hub\.html$/,'cnat-hub.html'); a2.textContent='CNAT Sport';
+      li2.appendChild(a2); list.insertBefore(li2,bt.parentNode.nextSibling);
+    }
+  }
+
   if(!list.id) list.id='site-nav-links';
   var btn=document.createElement('button');
   btn.type='button'; btn.className='nav-toggle'; btn.setAttribute('aria-label','Open menu');
@@ -102,4 +112,11 @@
     if(ps.length)f.insertBefore(w,ps[ps.length-1]);else f.appendChild(w);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* Site-wide search: loads site-search.js from the same folder as this file (adds the magnifier button and the / shortcut). */
+(function(){
+  var cs=document.currentScript; if(!cs||!cs.src||window.__sssSearch) return;
+  var s=document.createElement('script'); s.src=cs.src.replace(/[^\/]*$/,'')+'site-search.js'; s.defer=true;
+  document.head.appendChild(s);
 })();

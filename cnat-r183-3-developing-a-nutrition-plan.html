@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>R183 TA3: Developing a nutrition plan | CNAT Sport Science</title>
+<meta name="description" content="OCR Cambridge National Sport Science R183 TA3: gathering client details, adapting a nutrition plan, creating a two-week plan and measuring its impact on performance."/>
+<link rel="icon" href="favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Simply Sport Science"/>
+<meta property="og:title" content="R183 TA3: Developing a nutrition plan | CNAT Sport Science"/>
+<meta property="og:description" content="OCR Cambridge National Sport Science R183 TA3: gathering client details, adapting a nutrition plan, creating a two-week plan and measuring its impact on performance."/>
+<meta property="og:url" content="https://www.simplysportscience.co.uk/cnat-r183-3-developing-a-nutrition-plan.html"/>
+<meta property="og:image" content="https://www.simplysportscience.co.uk/og-share-image.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://www.simplysportscience.co.uk/cnat-r183-3-developing-a-nutrition-plan.html"/>
+<style>
+  /* ═══ BRAND PALETTE — identical on every topic page ═══ */
+  :root{
+    --deep-purple:#3D1F8C; --indigo:#1A0F5C; --magenta:#C4218A; --violet:#6B2FC4; --amber:#E8A020;
+    --violet-light:#B38BFF; --magenta-light:#F07CC4; --amber-light:#F5C866; --cyan:#22D3EE;
+    --bg:#0E0A24; --bg-mid:#160F36; --card:#1C1442; --border:#33275F;
+    --white:#FFFFFF; --grey:#A39FC0; --grey-light:#D4D0EA; --green:#34D399;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;}
+
+  /* NAV */
+  nav{background:rgba(14,10,36,0.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+  .logo img{width:42px;height:42px;object-fit:contain;}
+  .logo-tagline{font-size:9px;color:var(--amber);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
+  .logo-name{font-size:14px;font-weight:900;line-height:1.3;}
+  .logo-name .c1{color:var(--cyan);}.logo-name .c2{color:var(--white);}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:7px;transition:all 0.2s;white-space:nowrap;}
+  .nav-links a:hover{color:var(--white);background:rgba(107,47,196,0.25);}
+  .nav-links a.active{color:var(--magenta-light);}
+  .nav-links a.teacher-link{color:var(--amber-light);}
+
+  .breadcrumb{font-size:12px;color:var(--grey);padding:10px 24px;background:var(--bg-mid);border-bottom:1px solid var(--border);}
+  .breadcrumb a{color:var(--grey-light);text-decoration:none;}
+  .breadcrumb a:hover{color:var(--magenta-light);}
+  .breadcrumb span{color:var(--magenta-light);margin:0 6px;}
+
+  /* TOPIC HEADER */
+  .topic-hero{background:linear-gradient(160deg,var(--bg) 0%,var(--indigo) 55%,#2A0F3E 100%);padding:40px 24px 34px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+  .topic-hero::before{content:'';position:absolute;top:-120px;right:-60px;width:520px;height:420px;background:radial-gradient(circle,rgba(196,33,138,0.22) 0%,transparent 70%);pointer-events:none;}
+  .topic-hero-inner{max-width:900px;margin:0 auto;position:relative;}
+  .topic-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .pill{font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:0.5px;}
+  .pill-code{background:linear-gradient(135deg,var(--deep-purple),var(--magenta));color:var(--white);}
+  .pill-theme{background:rgba(179,139,255,0.14);color:var(--violet-light);border:1px solid rgba(179,139,255,0.35);}
+  .pill-level{background:rgba(232,160,32,0.14);color:var(--amber-light);border:1px solid rgba(232,160,32,0.4);}
+  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.12;margin-bottom:10px;}
+  .topic-hero p{font-size:15px;color:var(--grey-light);max-width:640px;}
+
+  /* SECTION JUMP BAR */
+  .jump-bar{background:var(--bg-mid);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;overflow-x:auto;}
+  .jump-inner{max-width:900px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;min-width:max-content;}
+  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
+  .jump-inner a:hover{border-color:var(--magenta);color:var(--white);}
+  .jump-inner a b{color:var(--amber);margin-right:4px;}
+
+  /* SECTIONS */
+  .page-inner{max-width:900px;margin:0 auto;padding:30px 24px 56px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .section-num{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
+  .section-head h2{font-size:21px;font-weight:900;}
+  .section p{font-size:14.5px;color:var(--grey-light);margin-bottom:12px;}
+  .section p strong{color:var(--white);}
+  .section h3{font-size:16px;font-weight:900;color:var(--violet-light);margin:22px 0 10px;}
+  .section ul.points{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+  .section ul.points li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:22px;}
+  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:9px;position:absolute;left:2px;top:7px;}
+
+  /* Overview extras */
+  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:12px;padding:16px 18px;margin:14px 0;}
+  .learn-box h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-light);margin-bottom:8px;}
+  .key-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px;}
+  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .key-term b{display:block;font-size:13px;color:var(--magenta-light);margin-bottom:2px;}
+  .key-term span{font-size:12.5px;color:var(--grey-light);line-height:1.55;}
+
+  /* Presentation component */
+  .deck{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .deck-stage{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;}
+  .deck-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;}
+  .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bg-mid);}
+  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  .deck-btn:hover{border-color:var(--magenta);}
+  .deck-count{font-size:12px;color:var(--grey);}
+  .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:linear-gradient(135deg,rgba(61,31,140,0.35),rgba(196,33,138,0.18));}
+  .placeholder .ph-icon{font-size:40px;}
+  .placeholder h4{font-size:16px;font-weight:900;}
+  .placeholder p{font-size:13px;color:var(--grey-light);margin:0;max-width:380px;}
+
+  /* Diagrams & tables */
+  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;}
+  .diagram svg{width:100%;height:auto;display:block;}
+  .diagram-caption{font-size:12px;color:var(--grey);text-align:center;margin-top:8px;}
+  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
+  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:800;}
+  table.compare td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--grey-light);vertical-align:top;}
+  table.compare td:first-child{color:var(--amber-light);font-weight:700;white-space:nowrap;}
+  .table-wrap{overflow-x:auto;}
+
+  /* Exam tips */
+  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+  .tip-icon{font-size:20px;flex-shrink:0;}
+  .tip b{display:block;font-size:14px;color:var(--amber-light);margin-bottom:2px;}
+  .tip span{font-size:13.5px;color:var(--grey-light);}
+  .tip.warn{background:rgba(196,33,138,0.08);border-color:rgba(196,33,138,0.35);}
+  .tip.warn b{color:var(--magenta-light);}
+  .placeholder a{color:var(--amber-light);font-weight:700;}
+
+  /* Practice questions */
+  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .question summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:700;color:var(--white);}
+  .question summary::-webkit-details-marker{display:none;}
+  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:7px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+  .q-text{flex:1;}
+  .q-marks{font-size:11px;font-weight:800;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:99px;padding:3px 9px;flex-shrink:0;}
+  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:800;flex-shrink:0;}
+  .question[open] .q-toggle::after{content:' ▲';}
+  .question:not([open]) .q-toggle::after{content:' ▼';}
+  .answer{padding:0 18px 16px 58px;}
+  .answer h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+  .answer ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .answer li{font-size:13.5px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
+  .answer li::before{content:'✓';color:var(--green);font-weight:900;position:absolute;left:0;top:0;}
+
+  /* Prev / next */
+  .topic-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:800;transition:all 0.2s;}
+  .topic-nav a:hover{border-color:var(--magenta);}
+  .topic-nav a span{display:block;font-size:10px;color:var(--grey);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .topic-nav a.next{text-align:right;}
+
+  .hub-footer{background:#080617;padding:24px;text-align:center;border-top:1px solid var(--border);}
+  .hub-footer p{font-size:12px;color:var(--grey);}
+  .hub-footer a{color:var(--grey-light);text-decoration:none;margin:0 6px;}
+  .hub-footer a:hover{color:var(--magenta-light);}
+
+  @media(max-width:640px){
+    .nav-links{display:none;}
+    .topic-hero{padding:28px 16px 24px;}
+    .jump-inner{padding:10px 16px;}
+    .page-inner{padding:20px 14px 40px;}
+    .section{padding:22px 18px;}
+    .answer{padding:0 16px 14px 16px;}
+  }
+
+  
+  /* CNAT accent: orange, applied on top of the shared design */
+  .pill-code{background:linear-gradient(135deg,#9A3412,#F97316);}
+  .hero::before,.topic-hero::before{background:radial-gradient(circle,rgba(249,115,22,0.18) 0%,transparent 70%) !important;}
+  .section-num{background:linear-gradient(135deg,#C2410C,#F97316);}
+  .jump-bar a:hover{color:#FDBA74;}
+  .key-term{border-left:3px solid #F97316;}
+  .tip{border-left:3px solid #F97316;}
+  .learn-box{border-color:rgba(249,115,22,0.40);}
+  .topic-nav a:hover{border-color:rgba(249,115,22,0.6);}
+  .breadcrumb span{color:#FDBA74;}
+  .hub-footer a:hover{color:#FDBA74;}
+  table.compare th{background:rgba(154,52,18,0.6);}
+  table.compare td{vertical-align:top;}
+  .pill-cnat{background:rgba(249,115,22,0.14);color:#FDBA74;border:1px solid rgba(249,115,22,0.45);}
+  .deep h4{font-size:15px;font-weight:800;color:#FDBA74;margin:18px 0 6px;}
+  .deep ol.points{padding-left:22px;}
+  .deep ul.points ul.points{margin-top:6px;}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.simplysportscience.co.uk/cnat-r183-3-developing-a-nutrition-plan.html#page", "url": "https://www.simplysportscience.co.uk/cnat-r183-3-developing-a-nutrition-plan.html", "name": "R183 TA3: Developing a Balanced Nutrition Plan for a Sporting Activity", "description": "OCR Cambridge National Sport Science R183 TA3: gathering client details, adapting a nutrition plan, creating a two-week plan and measuring its impact on performance.", "inLanguage": "en-GB", "learningResourceType": "Study notes", "educationalLevel": "Level 1/Level 2 Cambridge National", "about": "Sport science", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "CNAT Sport Science", "item": "https://www.simplysportscience.co.uk/cnat-hub.html"}, {"@type": "ListItem", "position": 3, "name": "R183 TA3"}]}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">
+      <img src="sss-icon.png" alt="Simply Sport Science"/>
+      <div>
+        <div class="logo-tagline">Sport Science Sorted</div>
+        <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ib-hub.html">IB Sport Science</a></li>
+      <li><a href="cambridge-hub.html">AS Level PE</a></li>
+      <li><a href="btec-hub.html">BTEC Sport</a></li>
+      <li><a href="cnat-hub.html" class="active">CNAT Sport</a></li>
+      <li><a href="az-library.html">A–Z</a></li>
+      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div style="max-width:900px;margin:0 auto;">
+    <a href="index.html">Home</a><span>›</span><a href="cnat-hub.html">CNAT Sport Science</a><span>›</span><a href="cnat-hub.html#r183">R183</a><span>›</span>TA3
+  </div>
+</div>
+
+<div class="topic-hero">
+  <div class="topic-hero-inner">
+    <div class="topic-meta">
+      <span class="pill pill-code">R183 · TA3</span>
+      <span class="pill pill-theme">Optional coursework unit (NEA) · Nutrition and sports performance</span>
+      <span class="pill pill-cnat">Cambridge National J828</span>
+    </div>
+    <h1>Developing a Balanced Nutrition Plan for a Sporting Activity</h1>
+    <p>How to gather client details, review their current diet, create and adapt a two-week nutrition plan, and measure its impact on performance and training.</p>
+  </div>
+</div>
+
+<div class="jump-bar">
+  <div class="jump-inner">
+    <a href="#overview"><b>1</b>Overview</a>
+    <a href="#deep-dive"><b>2</b>Learn</a>
+    <a href="#exam-tips"><b>3</b>Coursework Tips</a>
+    <a href="#practice"><b>4</b>Practice Questions</a>
+  </div>
+</div>
+
+<div class="page-inner">
+
+  <section class="section" id="overview">
+    <div class="section-head"><div class="section-num">1</div><h2>Overview</h2></div>
+    <p>In this topic area you act like a sports nutrition adviser. You gather information about a <strong>client</strong>, review their <strong>current diet</strong>, design and adapt a <strong>two-week nutrition plan</strong> for their sport, and then <strong>measure its impact</strong>. This is the main practical part of your R183 coursework.</p>
+    <div class="learn-box">
+      <h4>Specification content covered in this topic</h4>
+      <ul class="points"><li>3.1 Gathering client details: age range, allergies, cultural beliefs, food budget, cooking skills, activity, current intake</li><li>3.1 Adapting a plan: nutrients, timings, portion sizes, number of meals</li><li>3.2 Factors affecting success: nutritional changes, suitability and organisation of the plan</li><li>3.2 Impact on performance and training</li></ul>
+    </div>
+    <h3>Key Terms</h3>
+    <div class="key-terms"><div class="key-term"><b>Client</b><span>The person you are designing the nutrition plan for.</span></div><div class="key-term"><b>Food diary</b><span>A record of everything a person eats and drinks, with times and amounts.</span></div><div class="key-term"><b>Portion size</b><span>The amount of a food eaten at one time.</span></div><div class="key-term"><b>Meal timing</b><span>When meals and snacks are eaten in relation to training and competition.</span></div><div class="key-term"><b>Calorie intake</b><span>The total energy taken in from food and drink each day.</span></div><div class="key-term"><b>Impact</b><span>The effect of the nutrition plan on the client&#x27;s energy, weight, training and performance.</span></div></div>
+  </section>
+
+  <section class="section deep" id="deep-dive">
+    <div class="section-head"><div class="section-num">2</div><h2>Learn</h2></div>
+
+<h3>3.1 Gathering client details</h3>
+<p>Before you plan anything, find out about the client. Useful methods are a <strong>questionnaire</strong>, an <strong>interview</strong> and a <strong>food diary</strong> of what they currently eat. Gather:</p>
+<ul class="points">
+<li><strong>Age range</strong> and gender, which affect energy needs.</li>
+<li><strong>Allergies and intolerances</strong>, such as nuts or lactose.</li>
+<li><strong>Cultural and religious beliefs</strong>, such as vegetarian, vegan, halal or kosher diets, or fasting periods.</li>
+<li><strong>Food budget</strong> and <strong>cooking skills</strong>, so the plan is realistic.</li>
+<li><strong>Activity</strong>: their sport, position, training timetable and goals.</li>
+<li><strong>Current intake</strong>: any unbalanced eating, such as too much sugar, too little protein or skipped breakfasts.</li>
+</ul>
+
+<h3>Reviewing and adapting the plan</h3>
+<p>Compare the client's current diet with what their sport requires (see TA2). Then adapt it by changing:</p>
+<ul class="points">
+<li><strong>Nutrients</strong>: add or remove foods, for example more protein for a rugby player or more complex carbohydrate for a runner.</li>
+<li><strong>Timings</strong>: plan meals and snacks around training, such as a carbohydrate meal 2 to 3 hours before and protein soon after.</li>
+<li><strong>Portion sizes</strong>: increase for heavy training days, reduce if weight loss is a goal.</li>
+<li><strong>Number of meals</strong>: for example, 5 to 7 smaller meals for a strength athlete.</li>
+</ul>
+<div class="learn-box"><h4>Example: one day of a plan for a 15-year-old footballer (training at 5 pm)</h4>
+<div class="table-wrap"><table class="compare"><tr><th>Time</th><th>Meal</th><th>Reason</th></tr>
+<tr><td>7:30 am</td><td>Porridge with banana, glass of milk, water</td><td>Complex carbohydrate and protein to start the day</td></tr>
+<tr><td>10:30 am</td><td>Yoghurt and an apple</td><td>Snack to maintain energy</td></tr>
+<tr><td>1:00 pm</td><td>Wholemeal chicken wrap, salad, water</td><td>Protein, carbohydrate, fibre, vitamins</td></tr>
+<tr><td>3:30 pm</td><td>Wholegrain toast with peanut butter, water</td><td>Pre-training carbohydrate, about 1.5 hours before</td></tr>
+<tr><td>6:45 pm</td><td>Pasta with lean mince and vegetables, water</td><td>Post-training carbohydrate to refuel and protein to repair</td></tr>
+</table></div></div>
+
+<h3>3.2 Measuring impact and success</h3>
+<p>To judge whether the plan worked, measure:</p>
+<ul class="points">
+<li><strong>Energy levels</strong> and how the client feels in training, using a daily rating.</li>
+<li><strong>Weight changes</strong>, if weight gain or loss was a goal.</li>
+<li><strong>Fitness test results</strong> for relevant components, such as the multi-stage fitness test.</li>
+<li><strong>Fluid intake</strong> and urine colour, to check hydration.</li>
+<li>Whether the client <strong>followed the plan</strong>: portions, meal timings and number of meals.</li>
+</ul>
+<p>Then reflect on the factors that affected success: how big the nutritional changes were, whether the plan suited the client's routine and budget, how well it was organised, and its effect on their training and performance.</p>
+
+  </section>
+
+  <section class="section" id="exam-tips">
+    <div class="section-head"><div class="section-num">3</div><h2>Coursework Tips</h2></div>
+    <div class="tip"><div class="tip-icon">📋</div><div><b>Start with the client</b><span>The top mark band asks for a plan that meets all the needs identified in the client's goals. Show clearly how each part of your plan responds to something in the client's details.</span></div></div><div class="tip"><div class="tip-icon">📏</div><div><b>Measure comprehensively</b><span>Measure the plan's impact in several ways, such as energy ratings, weight, test results and food diaries, and reflect on most of the client's needs.</span></div></div><div class="tip"><div class="tip-icon">🎯</div><div><b>Make improvements specific</b><span>Suggestions for improvement must be specific to the sport and the individual, with detailed justification.</span></div></div><div class="tip"><div class="tip-icon">🧾</div><div><b>Keep evidence</b><span>Keep the client's questionnaire, food diaries and your two-week plan. They are your evidence.</span></div></div>
+  </section>
+
+  <style>.tyc{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:26px 0;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,#6B21D4 0%,#C026D3 100%);border:2px solid #22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,.18),0 14px 36px rgba(192,38,211,.45)}.tyc-ic{font-size:38px;line-height:1}.tyc-tx{flex:1;min-width:220px}.tyc-tx strong{display:block;font-size:19px;font-weight:900;color:#fff}.tyc-tx span{display:block;font-size:14px;line-height:1.5;color:#F5E9FF;margin-top:3px}.tyc-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;background:#22D3EE;color:#0F172A!important;font-weight:900;font-size:15px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,background .15s}.tyc-go:hover{transform:translateY(-2px);background:#67E8F9}@keyframes tycPulse{0%,100%{box-shadow:0 0 0 4px rgba(250,204,21,.12),0 14px 36px rgba(192,38,211,.45)}50%{box-shadow:0 0 0 8px rgba(250,204,21,.38),0 14px 44px rgba(250,204,21,.35)}}@keyframes tycBtn{0%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 0 rgba(250,204,21,.75)}70%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 14px rgba(250,204,21,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 0 rgba(250,204,21,0)}}.tyc{animation:tycPulse 2.6s ease-in-out infinite;border-color:#FDE047!important}.tyc-go{animation:tycBtn 2.2s ease-out infinite}.tyc:hover,.tyc-go:hover{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.tyc,.tyc-go{animation:none}}</style>
+  <section class="section" id="practice">
+    <div class="section-head"><div class="section-num">4</div><h2>Practice Questions</h2></div>
+    <p>Write your answer first, then open the model answer to check it.</p>
+    <details class="question">
+      <summary><span class="q-num">1</span><span class="q-text">Describe four pieces of information you should gather from a client before designing a nutrition plan.</span><span class="q-marks">4 marks</span><span class="q-toggle">Answer</span></summary>
+      <div class="answer"><h5>Model answer</h5><ul><li>Allergies or intolerances.</li><li>Cultural or religious beliefs about food.</li><li>Food budget and cooking skills.</li><li>Their activity, training timetable and current diet (also accept: age range).</li></ul></div>
+    </details>
+    <details class="question">
+      <summary><span class="q-num">2</span><span class="q-text">Explain why a food diary is useful when designing a nutrition plan.</span><span class="q-marks">2 marks</span><span class="q-toggle">Answer</span></summary>
+      <div class="answer"><h5>Model answer</h5><ul><li>It shows exactly what the client currently eats and drinks, and when.</li><li>This helps identify unbalanced eating that needs to change.</li></ul></div>
+    </details>
+    <details class="question">
+      <summary><span class="q-num">3</span><span class="q-text">Describe four ways a nutrition plan can be adapted for a client.</span><span class="q-marks">4 marks</span><span class="q-toggle">Answer</span></summary>
+      <div class="answer"><h5>Model answer</h5><ul><li>Add or remove nutrients.</li><li>Change the timing of meals around training.</li><li>Change portion sizes.</li><li>Change the number of meals per day.</li></ul></div>
+    </details>
+    <details class="question">
+      <summary><span class="q-num">4</span><span class="q-text">Explain why meal timing is important for a performer who trains in the evening.</span><span class="q-marks">2 marks</span><span class="q-toggle">Answer</span></summary>
+      <div class="answer"><h5>Model answer</h5><ul><li>A carbohydrate-based meal or snack 2 to 3 hours before gives energy for training.</li><li>Protein and carbohydrate soon after training help recovery.</li></ul></div>
+    </details>
+    <details class="question">
+      <summary><span class="q-num">5</span><span class="q-text">Describe three ways to measure the impact of a two-week nutrition plan.</span><span class="q-marks">3 marks</span><span class="q-toggle">Answer</span></summary>
+      <div class="answer"><h5>Model answer</h5><ul><li>Daily ratings of energy levels in training.</li><li>Changes in body weight, if relevant to the goal.</li><li>Fitness test results or performance data (also accept: urine colour or fluid intake records).</li></ul></div>
+    </details>
+    <details class="question">
+      <summary><span class="q-num">6</span><span class="q-text">Explain why a client&#x27;s food budget and cooking skills should be considered.</span><span class="q-marks">2 marks</span><span class="q-toggle">Answer</span></summary>
+      <div class="answer"><h5>Model answer</h5><ul><li>If the plan is too expensive or too difficult to prepare, the client will not follow it.</li><li>A realistic plan is more likely to be successful.</li></ul></div>
+    </details>
+    <div class="tyc"><div class="tyc-ic" aria-hidden="true">🎯</div><div class="tyc-tx"><strong>Want more practice?</strong><span>Check your R183 knowledge in the Revision Hub, with model answers and self-marking. Then use the coursework guide to plan your tasks.</span></div><a class="tyc-go" href="cnat-revision.html">Open the Revision Hub →</a></div>
+  </section>
+
+  <div class="topic-nav">
+    <a href="cnat-r183-2-dietary-requirements-for-sport.html"><span>Previous topic</span>← TA2: Dietary requirements</a>
+    <a href="cnat-r183-4-managing-nutritional-behaviours.html" class="next"><span>Next topic</span>TA4: Nutritional behaviours →</a>
+  </div>
+
+</div>
+
+<div class="hub-footer">
+  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+  <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
+</div>
+
+<p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7cd9bad1-ea4d-4965-888b-45c656ca5ea4"></script>
+<script src="chat-widget.js" defer></script>
+<script src="revision-path.js" defer></script>
+<script src="exam-mode.js" defer></script>
+<script src="recall.js" defer></script>
+<script src="nav-menu.js" defer></script>
+</body>
+</html>

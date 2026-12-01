@@ -190,7 +190,7 @@
   .courses-heading p{font-size:13px;color:#CBD5E1;}
 
   /* ── COURSE CARDS (cloud artwork) ── */
-  .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
   .cc{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#1C1442 0%,#15102F 100%);border:1px solid #33275F;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
   .cc:hover{transform:translateY(-6px);}
   .cc-ib:hover{border-color:rgba(79,163,247,.6);box-shadow:0 18px 40px rgba(79,163,247,.22);}
@@ -213,6 +213,8 @@
   .cc-ib{--accent:#4FA3F7;--glow:rgba(79,163,247,.18);}
   .cc-cam{--accent:#F87171;--glow:rgba(239,68,68,.18);}
   .cc-btec{--accent:#34D399;--glow:rgba(16,185,129,.18);}
+  .cc-cnat{--accent:#FB923C;--glow:rgba(249,115,22,.18);}
+  .cc-cnat:hover{border-color:rgba(249,115,22,.6);box-shadow:0 18px 40px rgba(249,115,22,.22);}
 
   /* ── FOOTER ── */
   .social-row{display:flex;justify-content:center;gap:16px;padding:32px 24px;border-top:1px solid var(--border);}
@@ -385,6 +387,20 @@
         </div>
       </div>
     </a>
+    <a href="cnat-hub.html" class="cc cc-cnat">
+      <div class="cc-artwrap">
+        <img class="cc-logo" src="cnat-logo.png" alt="CNAT – Cambridge National in Sport Science" width="176" height="176" decoding="async">
+      </div>
+      <div class="cc-body">
+        <span class="cc-tag">OCR Cambridge National</span>
+        <h3 class="cc-title">CNAT Sport Science</h3>
+        <p class="cc-desc">Level 1/2 Cambridge National in Sport Science (J828). Notes for all four units (R180 to R183), coursework guides and 410 practice questions.</p>
+        <div class="cc-foot">
+          <span class="cc-status">● New</span>
+          <span class="cc-cta">Explore →</span>
+        </div>
+      </div>
+    </a>
   </div>
   <div class="old-site">
     <a href="https://old.simplysportscience.co.uk" target="_blank" rel="noopener" aria-label="Old Simply Sport Science website"><span class="os-text">LOOKING FOR THE OLD WEBSITE?</span><span class="os-arrow" aria-hidden="true">→</span></a>
@@ -457,7 +473,8 @@
     <button class="wn-x" id="wnClose" aria-label="Close what's new">&times;</button>
   </div>
   <ul class="wn-list">
-    <li><span class="wn-ico">&#128293;</span><div><b>900 practice questions.</b> 300 for each of IB SEHS, AS Level PE and BTEC Sport, with model answers and self-marking.</div></li>
+    <li><span class="wn-ico">&#127381;</span><div><b>New course: CNAT Sport Science.</b> OCR Cambridge National notes for all four units, coursework guides and 410 practice questions.</div></li>
+    <li><span class="wn-ico">&#128293;</span><div><b>1,310 practice questions.</b> 300 each for IB SEHS, AS Level PE and BTEC Sport, plus 410 for CNAT, with model answers and self-marking.</div></li>
     <li><span class="wn-ico">&#129302;</span><div><b>AI exam marking.</b> Write a full answer, get instant, examiner-style feedback on every course.</div></li>
     <li><span class="wn-ico">&#129504;</span><div><b>Active recall &amp; spaced repetition.</b> The site now reminds you to revisit what you&rsquo;re about to forget.</div></li>
     <li><span class="wn-ico">&#128269;</span><div><b>Search the whole site.</b> Find any topic, term or question in seconds.</div></li>
