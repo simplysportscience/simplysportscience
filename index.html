@@ -402,5 +402,57 @@
 <p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
 <script src="recall.js" defer></script>
 <script src="nav-menu.js" defer></script>
+
+<!-- What's new pop-up -->
+<style>
+  .wn{position:fixed;right:22px;bottom:22px;z-index:9998;width:370px;max-width:calc(100vw - 32px);background:linear-gradient(160deg,#1A2540 0%,#162032 100%);border:2px solid #F59E0B;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.55);color:#fff;font-family:inherit;animation:wnIn .6s cubic-bezier(.2,.9,.3,1.2) both,wnPulse 2.4s ease-in-out 0.8s infinite;}
+  .wn.wn-hide{display:none;}
+  @keyframes wnIn{from{opacity:0;transform:translateY(24px) scale(.96);}to{opacity:1;transform:none;}}
+  @keyframes wnPulse{0%,100%{box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 0 rgba(245,158,11,.55);}50%{box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 10px rgba(245,158,11,0);}}
+  .wn-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #2D3F5E;}
+  .wn-title{font-size:18px;font-weight:900;letter-spacing:.2px;}
+  .wn-title span{color:#FCD34D;}
+  .wn-badge{display:inline-block;background:#F59E0B;color:#0F172A;font-size:10px;font-weight:900;letter-spacing:.8px;padding:3px 8px;border-radius:99px;margin-left:8px;vertical-align:2px;animation:wnBlink 1.6s ease-in-out infinite;}
+  @keyframes wnBlink{0%,100%{opacity:1;}50%{opacity:.55;}}
+  .wn-x{background:rgba(255,255,255,.08);border:1px solid #2D3F5E;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s;}
+  .wn-x:hover{background:#F59E0B;border-color:#F59E0B;color:#0F172A;}
+  .wn-list{list-style:none;margin:0;padding:10px 16px 6px;max-height:min(60vh,440px);overflow:auto;}
+  .wn-list li{display:flex;gap:10px;padding:8px 0;font-size:13px;line-height:1.45;color:#CBD5E1;border-bottom:1px dashed rgba(45,63,94,.8);}
+  .wn-list li:last-child{border-bottom:0;}
+  .wn-list b{color:#FCD34D;font-weight:800;}
+  .wn-ico{flex:0 0 auto;width:24px;text-align:center;font-size:16px;}
+  .wn-foot{padding:6px 16px 14px;}
+  .wn-cta{display:block;text-align:center;background:linear-gradient(90deg,#F59E0B,#FCD34D);color:#0F172A;font-weight:900;font-size:13px;padding:10px;border-radius:10px;text-decoration:none;}
+  .wn-cta:hover{filter:brightness(1.07);}
+  @media(max-width:520px){.wn{right:16px;left:16px;bottom:16px;width:auto;}}
+  @media(prefers-reduced-motion:reduce){.wn,.wn-badge{animation:none;}}
+</style>
+<aside class="wn wn-hide" id="whatsnew" role="dialog" aria-label="What's new on Simply Sport Science">
+  <div class="wn-head">
+    <div class="wn-title">What&rsquo;s <span>new</span><span class="wn-badge">NEW</span></div>
+    <button class="wn-x" id="wnClose" aria-label="Close what's new">&times;</button>
+  </div>
+  <ul class="wn-list">
+    <li><span class="wn-ico">&#128293;</span><div><b>900 practice questions.</b> 300 for each of IB SEHS, AS Level PE and BTEC Sport, with model answers and self-marking.</div></li>
+    <li><span class="wn-ico">&#129302;</span><div><b>AI exam marking.</b> Write a full answer, get instant, examiner-style feedback on every course.</div></li>
+    <li><span class="wn-ico">&#129504;</span><div><b>Active recall &amp; spaced repetition.</b> The site now reminds you to revisit what you&rsquo;re about to forget.</div></li>
+    <li><span class="wn-ico">&#128269;</span><div><b>Search the whole site.</b> Find any topic, term or question in seconds.</div></li>
+    <li><span class="wn-ico">&#128200;</span><div><b>Revision Path.</b> Track your progress topic by topic and see exactly what to revise next.</div></li>
+    <li><span class="wn-ico">&#9889;</span><div><b>Brighter &ldquo;Test yourself&rdquo; cards.</b> Quick checks that are impossible to miss.</div></li>
+  </ul>
+  <div class="wn-foot"><a class="wn-cta" href="revision.html">Start revising &rarr;</a></div>
+</aside>
+<script>
+(function(){
+  var KEY='sss_whatsnew_2026_12_01',box=document.getElementById('whatsnew');
+  function seen(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function mark(){try{localStorage.setItem(KEY,'1');}catch(e){}}
+  if(!box||seen())return;
+  setTimeout(function(){box.classList.remove('wn-hide');},1200);
+  document.getElementById('wnClose').addEventListener('click',function(){box.classList.add('wn-hide');mark();});
+  box.querySelector('.wn-cta').addEventListener('click',mark);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.classList.contains('wn-hide')){box.classList.add('wn-hide');mark();}});
+})();
+</script>
 </body>
 </html>
