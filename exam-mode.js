@@ -127,7 +127,7 @@ function open_(allQs){
   function mark(q,ans){
     if(ans.trim().split(/\s+/).filter(Boolean).length<2)return Promise.resolve({marks:0,max:q.max,hit:[],missed:[],feedback:"No answer given for this question.",tip:"Always attempt every question: a partial answer can still earn marks.",none:true});
     return fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"mark",question:q.q,max:q.max,scheme:q.scheme,answer:ans})})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||j.error)throw new Error(j.error||"err");return j;});});
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.error)throw new Error((j.error||"err")+(j.detail?": "+j.detail:""));return j;});});
   }
   function submit(timeUp){
     clearInterval(timer);finished=true;
@@ -153,7 +153,7 @@ function open_(allQs){
       var pct=Math.round(100*tt/mx),b=band(pct),R=2*Math.PI*52;
       var hist=load()[slug]||[];
       var h='';
-      if(failed){h+='<div class="ex-note">'+(failed==="limit"||failed==="slow"?"The AI marker is busy right now, so some questions could not be marked automatically.":"The AI marker could not be reached for some questions.")+' Compare your answer with the mark scheme and give yourself a mark for each one below.</div>';}
+      if(failed){h+='<div class="ex-note">'+(failed==="limit"||failed==="slow"?"The AI marker is busy right now, so some questions could not be marked automatically.":"The AI marker could not be reached for some questions.")+' Compare your answer with the mark scheme and give yourself a mark for each one below.<br><small style="opacity:.7">Error: '+esc(failed)+'</small></div>';}
       h+='<div class="ex-score"><div class="ex-ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2A1F57" stroke-width="11"/><circle class="fg" cx="60" cy="60" r="52" fill="none" stroke="'+b[1]+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+R.toFixed(1)+'" stroke-dashoffset="'+R.toFixed(1)+'"/></svg><div>'+tt+'/'+mx+'<small>'+pct+'%</small></div></div>'+
         '<div style="flex:1;min-width:200px"><span class="ex-band" style="background:'+b[1]+';color:'+b[2]+'">'+b[0]+(pend?" (so far)":"")+'</span><div style="font-size:15px;color:#D4D0EA;line-height:1.55">'+(pend?"Mark the remaining questions below to see your final score.":(pct>=85?"Superb. You are exam-ready on this topic.":pct>=50?"Solid. Review the points you missed, then retry.":"Use the feedback below, then try the weak spots again."))+'</div>'+
         '<div style="font-size:12.5px;color:#8C87AD;margin-top:6px">Time used: '+fmt(used)+'</div></div></div>';
