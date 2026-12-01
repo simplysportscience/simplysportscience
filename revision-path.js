@@ -5,6 +5,8 @@
 "use strict";
 var KEY="sss_rp_v1",KEY_AZ="sss_az_progress_v1",DAY=864e5;
 var slug=(location.pathname.split("/").pop()||"index").replace(/\.html$/,"");
+var SR_KEY="sss_sr_v1";
+function srOf(s){try{return (JSON.parse(localStorage.getItem(SR_KEY)||"{}")||{})[s]||null;}catch(e){return null;}}
 var store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){store={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
@@ -52,6 +54,8 @@ function badges(){
     if(a.querySelector(".rp-badge")||a.closest(".rp")||a.closest(".topic-nav"))return;
     var h=a.getAttribute("href")||"";if(/^https?:|^#|^mailto:/.test(h))return;
     var s=h.split("#")[0].split("?")[0].replace(/\.html$/,"").split("/").pop();
+    var sr=srOf(s),dn=0;if(sr&&sr.c)Object.keys(sr.c).forEach(function(k){if(sr.c[k].d<=Date.now())dn++;});
+    if(dn&&!a.querySelector(".rp-due")){var t0=a.querySelector("h3,h2,strong,.topic-title,.tc-title")||a;var db=document.createElement("span");db.className="rp-badge rp-due";db.style.cssText="background:rgba(250,204,21,.2);color:#FDE047";db.textContent="🔔 "+dn+" due";t0.appendChild(db);}
     var d=store[s];if(!d||!d.pct||d.pct<5)return;
     var b=document.createElement("span");b.className="rp-badge"+(d.pct>=90?" max":d.pct>=75?" hi":"");
     b.textContent=d.pct>=90?"★ Mastered":d.pct+"%";
@@ -101,15 +105,20 @@ function boot(){
     var cn=0,cm=0,cr=0;
     if(cardSet){cn=cardSet.length;cardSet.forEach(function(t){var v=az[t]||0;if(v===2)cm++;else if(v===1)cr++;});}
     var cf=cn?(cm+cr*.25)/cn:0;
-    var w={r:.35,q:qn?.4:0,c:cn?.25:0};var tw=w.r+w.q+w.c;
-    var pct=Math.round(100*(w.r*rf+w.q*qf+w.c*cf)/tw);
-    return{reads:reads,readTot:readTot,qn:qn,qdone:qdone,weak:weak,cn:cn,cm:cm,cr:cr,pct:pct};
+    var sr=srOf(slug),rn=sr&&sr._n||0,rsum=0,rdone=0,rdue=0,now=Date.now();
+    if(rn&&sr.c)Object.keys(sr.c).forEach(function(k){var e=sr.c[k];rdone++;var m=e.m||0;if(e.d<now){rdue++;m*= (now-e.d>7*864e5)?.6:.85;}rsum+=m;});
+    var rcf=rn?Math.min(1,rsum/rn):0;
+    var w={r:.30,q:qn?.30:0,c:cn?.20:0,rc:rn?.20:0};var tw=w.r+w.q+w.c+w.rc;
+    var pct=Math.round(100*(w.r*rf+w.q*qf+w.c*cf+w.rc*rcf)/tw);
+    return{reads:reads,readTot:readTot,qn:qn,qdone:qdone,weak:weak,cn:cn,cm:cm,cr:cr,rn:rn,rdone:rdone,rdue:rdue,pct:pct};
   }
   function nextAction(c){
+    if(c.rdue)return{t:"Recall review due: "+c.rdue+" section"+(c.rdue>1?"s":"")+" ready to lock in",go:function(){if(window.__sssRecall)window.__sssRecall();},b:"Start recall →"};
     for(var i=0;i<steps.length;i++){var s=steps[i];
       if(s.type==="read"&&!isRead(s.sec))return{t:"Read: "+s.name,go:function(sec){return function(){scrollTo_(sec);};}(s.sec),b:"Go →"};
       if(s.type==="group"){var u=s.secs.filter(function(x){return !isRead(x);})[0];if(u)return{t:"Keep learning: "+(u.querySelector("h2")?u.querySelector("h2").textContent.trim():"next section"),go:function(sec){return function(){scrollTo_(sec);};}(u),b:"Go →"};}
     }
+    if(c.rn&&c.rdone<c.rn)return{t:"Cover & recall: "+(c.rn-c.rdone)+" section"+(c.rn-c.rdone>1?"s":"")+" still to try",go:function(){if(window.__sssRecall)window.__sssRecall();},b:"Start recall →"};
     for(var j=0;j<qs.length;j++){if(!rec.q[j])return{t:"Try practice question "+(j+1)+" of "+qs.length,go:function(k){return function(){openQ(k);};}(j),b:"Open it →"};}
     if(c.weak.length)return{t:"Retry the "+c.weak.length+" question"+(c.weak.length>1?"s":"")+" you found tricky",go:function(){openQ(c.weak[0]);},b:"Retry →"};
     if(c.cn&&c.cm<c.cn)return{t:"Flashcards: "+(c.cn-c.cm)+" of "+c.cn+" key terms still to master",href:"az-library.html?test=1&set="+slug,b:"Start flashcards →"};
@@ -134,6 +143,7 @@ function boot(){
       else{var n=s.secs.filter(isRead).length;d=n===s.secs.length;sm=n+" of "+s.secs.length+" sections";}
       h+='<button type="button" class="rp-step'+(d?" done":"")+'" data-s="'+i+'"><span class="dot">✓</span><span>'+esc(s.name)+(sm?'<small>'+sm+'</small>':'')+'</span></button>';
     });
+    if(c.rn)h+='<button type="button" class="rp-step'+(c.rdone>=c.rn&&!c.rdue?" done":c.rdone?" part":"")+'" data-p="rc"><span class="dot">✓</span><span>Active recall<small>'+c.rdone+' of '+c.rn+' sections recalled'+(c.rdue?' · '+c.rdue+' due now':'')+'</small></span></button>';
     if(c.qn)h+='<button type="button" class="rp-step'+(c.qdone===c.qn?" done":c.qdone?" part":"")+'" data-p="q"><span class="dot">✓</span><span>Practice questions<small>'+c.qdone+' of '+c.qn+' answered'+(c.qdone?' · '+(c.qn-c.weak.length-(c.qn-c.qdone))+' secure':'')+'</small></span></button>';
     if(c.cn)h+='<a class="rp-step'+(c.cm===c.cn?" done":c.cm?" part":"")+'" href="az-library.html?test=1&set='+slug+'" style="text-decoration:none"><span class="dot">✓</span><span>Key-term flashcards<small>'+c.cm+' of '+c.cn+' mastered'+(c.cr?' · '+c.cr+' to review':'')+'</small></span></a>';
     h+='</div><div class="rp-foot"><span>Saved on this device only. Sections tick off as you read them; tap a circle to tick manually.</span><button type="button" id="rpReset">Reset this topic</button></div>';
@@ -146,6 +156,7 @@ function boot(){
         else{var all=s.secs.every(isRead);s.secs.forEach(function(x){if(all)delete rec.r[x.id];else rec.r[x.id]=1;});}
         render();ticks();return;}
       scrollTo_(s.type==="read"?s.sec:(s.secs.filter(function(x){return !isRead(x);})[0]||s.secs[0]));};});
+    var prc=panel.querySelector("[data-p=rc]");if(prc)prc.onclick=function(){if(window.__sssRecall)window.__sssRecall();};
     var pq=panel.querySelector("[data-p=q]");if(pq)pq.onclick=function(){var t=document.getElementById("practice");if(t)scrollTo_(t);};
     panel.querySelectorAll("a[data-q]").forEach(function(a){a.onclick=function(){openQ(+a.dataset.q);};});
     panel.querySelector("#rpReset").onclick=function(){if(confirm("Reset your progress on this topic?")){rec.r={};rec.q={};rec.t=0;rec.pct=0;save();qs.forEach(paintQ);render();ticks();}};
@@ -181,6 +192,7 @@ function boot(){
     paintQ(q,i);
   });
 
+  window.addEventListener("sss-recall",function(){touch();render();});
   /* results coming back from Exam Mode */
   window.addEventListener("sss-exam-done",function(e){
     var res=(e.detail&&e.detail.results)||[];
