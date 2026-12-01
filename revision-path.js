@@ -180,6 +180,13 @@ function boot(){
     paintQ(q,i);
   });
 
+  /* results coming back from Exam Mode */
+  window.addEventListener("sss-exam-done",function(e){
+    var res=(e.detail&&e.detail.results)||[];
+    res.forEach(function(x){if(qs[x.i])rec.q[x.i]=x.r;});
+    touch();qs.forEach(paintQ);render();ticks();
+  });
+
   /* reading detection: dwell time + scrolled to bottom */
   var vis=new Set();
   if("IntersectionObserver" in window){
