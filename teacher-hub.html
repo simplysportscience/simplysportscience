@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Teacher Hub | Simply Sport Science</title>
-<meta name="description" content="Lesson presentations, course structure and assessment guidance for IB Sport Science, Cambridge AS Level PE and BTEC Sport teachers."/>
+<meta name="description" content="Lesson presentations, course structure and assessment guidance for IB Sport Science, Cambridge AS Level PE, BTEC Sport and CNAT Sport Science teachers."/>
 <link rel="icon" href="favicon.ico"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"/>
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Simply Sport Science"/>
 <meta property="og:title" content="Teacher Hub | Simply Sport Science"/>
-<meta property="og:description" content="Lesson presentations, course structure and assessment guidance for IB Sport Science, Cambridge AS Level PE and BTEC Sport teachers."/>
+<meta property="og:description" content="Lesson presentations, course structure and assessment guidance for IB Sport Science, Cambridge AS Level PE, BTEC Sport and CNAT Sport Science teachers."/>
 <meta property="og:url" content="https://www.simplysportscience.co.uk/teacher-hub.html"/>
 <meta property="og:image" content="https://www.simplysportscience.co.uk/og-share-image.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -20,7 +20,7 @@
   :root{
     --deep-purple:#3D1F8C; --indigo:#1A0F5C; --magenta:#C4218A; --violet:#6B2FC4; --amber:#E8A020;
     --violet-light:#B38BFF; --magenta-light:#F07CC4; --amber-light:#F5C866; --cyan:#22D3EE;
-    --ib:#4FA3E8; --cam:#E04B5A; --btec:#34C77B;
+    --ib:#4FA3E8; --cam:#E04B5A; --btec:#34C77B; --cnat:#F97316;
     --bg:#0E0A24; --bg-mid:#160F36; --card:#1C1442; --border:#33275F;
     --white:#FFFFFF; --grey:#A39FC0; --grey-light:#D4D0EA;
   }
@@ -57,16 +57,19 @@
   .section-heading p{font-size:13px;color:var(--grey);}
 
   .course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:44px;}
+  @media(min-width:761px){.course-grid{grid-template-columns:repeat(2,1fr);}}
   .course-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;}
   .course-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
   .c-ib::before{background:linear-gradient(90deg,var(--deep-purple),var(--ib));}
   .c-cam::before{background:linear-gradient(90deg,var(--deep-purple),var(--cam));}
   .c-btec::before{background:linear-gradient(90deg,var(--deep-purple),var(--btec));}
+  .c-cnat::before{background:linear-gradient(90deg,var(--deep-purple),var(--cnat));}
   .course-top{display:flex;align-items:center;gap:12px;}
   .course-badge{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--white);flex-shrink:0;}
   .c-ib .course-badge{background:linear-gradient(135deg,var(--deep-purple),var(--ib));}
   .c-cam .course-badge{background:linear-gradient(135deg,var(--deep-purple),var(--cam));}
   .c-btec .course-badge{background:linear-gradient(135deg,var(--deep-purple),var(--btec));}
+  .c-cnat .course-badge{background:linear-gradient(135deg,var(--deep-purple),var(--cnat));font-size:19px;}
   .course-title{font-size:18px;font-weight:900;}
   .course-sub{font-size:11px;color:var(--grey);font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
   .course-desc{font-size:13px;color:var(--grey-light);line-height:1.6;}
@@ -75,6 +78,7 @@
   .c-ib .course-links a:hover{border-color:var(--ib);}
   .c-cam .course-links a:hover{border-color:var(--cam);}
   .c-btec .course-links a:hover{border-color:var(--btec);}
+  .c-cnat .course-links a:hover{border-color:var(--cnat);}
   .course-links a span.arrow{color:var(--amber-light);}
   .planned-tag{font-size:10px;font-weight:700;color:var(--grey);background:rgba(163,159,192,0.12);border:1px solid var(--border);border-radius:99px;padding:2px 9px;}
 
@@ -105,7 +109,7 @@
   @media(max-width:640px){.nav-links{display:none;}.hero{padding:38px 16px 32px;}.page-inner{padding:30px 16px 40px;}}
 </style>
 <link rel="canonical" href="https://www.simplysportscience.co.uk/teacher-hub.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.simplysportscience.co.uk/teacher-hub.html#page", "url": "https://www.simplysportscience.co.uk/teacher-hub.html", "name": "Teacher Hub | Simply Sport Science", "description": "Lesson presentations, course structure and assessment guidance for IB Sport Science, Cambridge AS Level PE and BTEC Sport teachers.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Teacher Hub"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.simplysportscience.co.uk/teacher-hub.html#page", "url": "https://www.simplysportscience.co.uk/teacher-hub.html", "name": "Teacher Hub | Simply Sport Science", "description": "Lesson presentations, course structure and assessment guidance for IB Sport Science, Cambridge AS Level PE, BTEC Sport and CNAT Sport Science teachers.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Teacher Hub"}]}]}</script>
 </head>
 <body>
 
@@ -197,6 +201,22 @@
       <div class="course-links">
         <a href="btec-hub.html">Browse unit presentations <span class="arrow">→</span></a>
         <a href="btec-teacher-hub.html">Course structure &amp; assessment <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="course-card c-cnat">
+      <div class="course-top">
+        <div class="course-badge">CN</div>
+        <div>
+          <div class="course-sub">OCR Cambridge National · J828</div>
+          <div class="course-title">CNAT Sport Science</div>
+        </div>
+      </div>
+      <p class="course-desc">Slide decks and notes for all 17 topic areas across R180 to R183, coursework guides and full R180 mock exams.</p>
+      <div class="course-links">
+        <a href="cnat-hub.html">Browse topic presentations <span class="arrow">→</span></a>
+        <a href="cnat-teacher-hub.html">Course structure &amp; assessment <span class="arrow">→</span></a>
+        <a href="cnat-r181-coursework-guide.html">R181 coursework guide <span class="arrow">→</span></a>
       </div>
     </div>
   </div>

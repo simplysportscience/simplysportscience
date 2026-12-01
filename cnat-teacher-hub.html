@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CNAT Teacher Hub | Cambridge National Sport Science J828 | Simply Sport Science</title>
+<meta name="description" content="Teacher guide to OCR Cambridge National Sport Science (J828): units, exam and NEA rules, feedback, resubmission, grading and planning."/>
+<link rel="icon" href="favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Simply Sport Science"/>
+<meta property="og:title" content="CNAT Teacher Hub | Cambridge National Sport Science J828"/>
+<meta property="og:description" content="Teacher guide to OCR Cambridge National Sport Science (J828): units, exam and NEA rules, feedback, resubmission, grading and planning."/>
+<meta property="og:url" content="https://www.simplysportscience.co.uk/cnat-teacher-hub.html"/>
+<meta property="og:image" content="https://www.simplysportscience.co.uk/og-share-image.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<style>
+  /* ═══ BRAND PALETTE — identical on every topic page ═══ */
+  :root{
+    --deep-purple:#3D1F8C; --indigo:#1A0F5C; --magenta:#C4218A; --violet:#6B2FC4; --amber:#E8A020;
+    --violet-light:#B38BFF; --magenta-light:#F07CC4; --amber-light:#F5C866; --cyan:#22D3EE;
+    --bg:#0E0A24; --bg-mid:#160F36; --card:#1C1442; --border:#33275F;
+    --white:#FFFFFF; --grey:#A39FC0; --grey-light:#D4D0EA; --green:#34D399;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;}
+
+  /* NAV */
+  nav{background:rgba(14,10,36,0.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+  .logo img{width:42px;height:42px;object-fit:contain;}
+  .logo-tagline{font-size:9px;color:var(--amber);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
+  .logo-name{font-size:14px;font-weight:900;line-height:1.3;}
+  .logo-name .c1{color:var(--cyan);}.logo-name .c2{color:var(--white);}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:7px;transition:all 0.2s;white-space:nowrap;}
+  .nav-links a:hover{color:var(--white);background:rgba(107,47,196,0.25);}
+  .nav-links a.active{color:var(--magenta-light);}
+  .nav-links a.teacher-link{color:var(--amber-light);}
+
+  .breadcrumb{font-size:12px;color:var(--grey);padding:10px 24px;background:var(--bg-mid);border-bottom:1px solid var(--border);}
+  .breadcrumb a{color:var(--grey-light);text-decoration:none;}
+  .breadcrumb a:hover{color:var(--magenta-light);}
+  .breadcrumb span{color:var(--magenta-light);margin:0 6px;}
+
+  /* TOPIC HEADER */
+  .topic-hero{background:linear-gradient(160deg,var(--bg) 0%,var(--indigo) 55%,#2A0F3E 100%);padding:40px 24px 34px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+  .topic-hero::before{content:'';position:absolute;top:-120px;right:-60px;width:520px;height:420px;background:radial-gradient(circle,rgba(196,33,138,0.22) 0%,transparent 70%);pointer-events:none;}
+  .topic-hero-inner{max-width:900px;margin:0 auto;position:relative;}
+  .topic-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .pill{font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:0.5px;}
+  .pill-code{background:linear-gradient(135deg,var(--deep-purple),var(--magenta));color:var(--white);}
+  .pill-theme{background:rgba(179,139,255,0.14);color:var(--violet-light);border:1px solid rgba(179,139,255,0.35);}
+  .pill-level{background:rgba(232,160,32,0.14);color:var(--amber-light);border:1px solid rgba(232,160,32,0.4);}
+  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.12;margin-bottom:10px;}
+  .topic-hero p{font-size:15px;color:var(--grey-light);max-width:640px;}
+
+  /* SECTION JUMP BAR */
+  .jump-bar{background:var(--bg-mid);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;overflow-x:auto;}
+  .jump-inner{max-width:900px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;min-width:max-content;}
+  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
+  .jump-inner a:hover{border-color:var(--magenta);color:var(--white);}
+  .jump-inner a b{color:var(--amber);margin-right:4px;}
+
+  /* SECTIONS */
+  .page-inner{max-width:900px;margin:0 auto;padding:30px 24px 56px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .section-num{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
+  .section-head h2{font-size:21px;font-weight:900;}
+  .section p{font-size:14.5px;color:var(--grey-light);margin-bottom:12px;}
+  .section p strong{color:var(--white);}
+  .section h3{font-size:16px;font-weight:900;color:var(--violet-light);margin:22px 0 10px;}
+  .section ul.points{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+  .section ul.points li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:22px;}
+  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:9px;position:absolute;left:2px;top:7px;}
+
+  /* Overview extras */
+  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:12px;padding:16px 18px;margin:14px 0;}
+  .learn-box h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-light);margin-bottom:8px;}
+  .key-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px;}
+  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .key-term b{display:block;font-size:13px;color:var(--magenta-light);margin-bottom:2px;}
+  .key-term span{font-size:12.5px;color:var(--grey-light);line-height:1.55;}
+
+  /* Presentation component */
+  .deck{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .deck-stage{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;}
+  .deck-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;}
+  .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bg-mid);}
+  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  .deck-btn:hover{border-color:var(--magenta);}
+  .deck-count{font-size:12px;color:var(--grey);}
+  .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:linear-gradient(135deg,rgba(61,31,140,0.35),rgba(196,33,138,0.18));}
+  .placeholder .ph-icon{font-size:40px;}
+  .placeholder h4{font-size:16px;font-weight:900;}
+  .placeholder p{font-size:13px;color:var(--grey-light);margin:0;max-width:380px;}
+
+  /* Diagrams & tables */
+  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;}
+  .diagram svg{width:100%;height:auto;display:block;}
+  .diagram-caption{font-size:12px;color:var(--grey);text-align:center;margin-top:8px;}
+  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
+  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:800;}
+  table.compare td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--grey-light);vertical-align:top;}
+  table.compare td:first-child{color:var(--amber-light);font-weight:700;white-space:nowrap;}
+  .table-wrap{overflow-x:auto;}
+
+  /* Exam tips */
+  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+  .tip-icon{font-size:20px;flex-shrink:0;}
+  .tip b{display:block;font-size:14px;color:var(--amber-light);margin-bottom:2px;}
+  .tip span{font-size:13.5px;color:var(--grey-light);}
+  .tip.warn{background:rgba(196,33,138,0.08);border-color:rgba(196,33,138,0.35);}
+  .tip.warn b{color:var(--magenta-light);}
+
+  .placeholder a{color:var(--amber-light);font-weight:700;}
+
+  /* Practice questions */
+  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .question summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:700;color:var(--white);}
+  .question summary::-webkit-details-marker{display:none;}
+  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:7px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+  .q-text{flex:1;}
+  .q-marks{font-size:11px;font-weight:800;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:99px;padding:3px 9px;flex-shrink:0;}
+  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:800;flex-shrink:0;}
+  .question[open] .q-toggle::after{content:' ▲';}
+  .question:not([open]) .q-toggle::after{content:' ▼';}
+  .answer{padding:0 18px 16px 58px;}
+  .answer h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+  .answer ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .answer li{font-size:13.5px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
+  .answer li::before{content:'✓';color:var(--green);font-weight:900;position:absolute;left:0;top:0;}
+
+  /* Prev / next */
+  .topic-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:800;transition:all 0.2s;}
+  .topic-nav a:hover{border-color:var(--magenta);}
+  .topic-nav a span{display:block;font-size:10px;color:var(--grey);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .topic-nav a.next{text-align:right;}
+
+  .hub-footer{background:#080617;padding:24px;text-align:center;border-top:1px solid var(--border);}
+  .hub-footer p{font-size:12px;color:var(--grey);}
+  .hub-footer a{color:var(--grey-light);text-decoration:none;margin:0 6px;}
+  .hub-footer a:hover{color:var(--magenta-light);}
+
+  @media(max-width:640px){
+    .nav-links{display:none;}
+    .topic-hero{padding:28px 16px 24px;}
+    .jump-inner{padding:10px 16px;}
+    .page-inner{padding:20px 14px 40px;}
+    .section{padding:22px 18px;}
+    .answer{padding:0 16px 14px 16px;}
+  }
+
+  :root{
+    --deep-purple:#3D1F8C; --indigo:#1A0F5C; --magenta:#C4218A; --violet:#6B2FC4; --amber:#E8A020;
+    --violet-light:#B38BFF; --magenta-light:#F07CC4; --amber-light:#F5C866; --cyan:#22D3EE;
+    --bg:#0E0A24; --bg-mid:#160F36; --card:#1C1442; --border:#33275F;
+    --white:#FFFFFF; --grey:#A39FC0; --grey-light:#D4D0EA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;}
+
+  nav{background:rgba(14,10,36,0.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+  .logo img{width:42px;height:42px;object-fit:contain;}
+  .logo-tagline{font-size:9px;color:var(--amber);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
+  .logo-name{font-size:14px;font-weight:900;}
+  .logo-name .c1{color:var(--cyan);}.logo-name .c2{color:var(--white);}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:7px;transition:all 0.2s;white-space:nowrap;}
+  .nav-links a:hover{color:var(--white);background:rgba(107,47,196,0.25);}
+  .nav-links a.active{color:var(--magenta-light);}
+  .nav-links a.teacher-link{color:var(--amber-light);}
+
+  .breadcrumb{font-size:12px;color:var(--grey);padding:10px 24px;background:var(--bg-mid);border-bottom:1px solid var(--border);}
+  .breadcrumb a{color:var(--grey-light);text-decoration:none;}
+  .breadcrumb a:hover{color:var(--magenta-light);}
+  .breadcrumb span{color:var(--magenta-light);margin:0 6px;}
+
+  .hero{background:linear-gradient(160deg,var(--bg) 0%,var(--indigo) 55%,#2A0F3E 100%);padding:44px 24px 38px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-120px;right:-80px;width:520px;height:420px;background:radial-gradient(circle,rgba(196,33,138,0.2) 0%,transparent 70%);pointer-events:none;}
+  .hero-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:22px;position:relative;}
+  .hero-letter{width:76px;height:76px;border-radius:18px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;flex-shrink:0;box-shadow:0 8px 26px rgba(196,33,138,0.4);}
+  .hero-label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--amber-light);margin-bottom:4px;}
+  .hero h1{font-size:clamp(24px,4.5vw,34px);font-weight:900;line-height:1.15;margin-bottom:6px;}
+  .hero p{font-size:14px;color:var(--grey-light);line-height:1.65;}
+
+  .page-inner{max-width:900px;margin:0 auto;padding:36px 24px 56px;}
+
+  .group{margin-bottom:34px;}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .group-code{font-size:15px;font-weight:900;color:var(--amber);}
+  .group-name{font-size:18px;font-weight:900;}
+
+  .topic-list{display:flex;flex-direction:column;gap:10px;}
+  .topic{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:18px;text-decoration:none;transition:all 0.2s;}
+  .topic:hover{border-color:var(--magenta);transform:translateX(5px);box-shadow:0 8px 26px rgba(196,33,138,0.18);}
+  .topic-code{min-width:62px;height:48px;padding:0 10px;border-radius:11px;background:linear-gradient(135deg,var(--deep-purple),var(--violet));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:var(--white);flex-shrink:0;}
+  .topic-text{flex:1;min-width:0;}
+  .topic-text h3{font-size:15px;font-weight:800;color:var(--white);margin-bottom:2px;}
+  .topic-text p{font-size:12px;color:var(--grey-light);line-height:1.5;}
+  .hl-badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(232,160,32,0.16);color:var(--amber-light);border:1px solid rgba(232,160,32,0.4);flex-shrink:0;}
+  .topic-arrow{color:var(--magenta-light);font-size:16px;flex-shrink:0;}
+
+  .theme-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+  .theme-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:13px;font-weight:700;transition:all 0.2s;}
+  .theme-nav a:hover{border-color:var(--violet);}
+  .theme-nav a span{display:block;font-size:10px;color:var(--grey);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .theme-nav a.next{text-align:right;}
+
+  .hub-footer{background:#080617;padding:24px;text-align:center;border-top:1px solid var(--border);}
+  .hub-footer p{font-size:12px;color:var(--grey);}
+  .hub-footer a{color:var(--grey-light);text-decoration:none;margin:0 6px;}
+  .hub-footer a:hover{color:var(--magenta-light);}
+
+  @media(max-width:640px){
+    .nav-links{display:none;}
+    .hero{padding:30px 16px 26px;}
+    .hero-inner{flex-direction:column;align-items:flex-start;}
+    .page-inner{padding:26px 16px 40px;}
+    .topic{gap:12px;padding:14px;}
+    .topic-arrow{display:none;}
+  }
+
+  .theme-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 22px 20px;display:flex;align-items:flex-start;gap:20px;text-decoration:none;color:var(--white);transition:all 0.2s;}
+  .theme-card:hover{border-color:var(--magenta);transform:translateY(-3px);box-shadow:0 10px 30px rgba(196,33,138,0.2);}
+  .theme-letter{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;flex-shrink:0;box-shadow:0 6px 20px rgba(196,33,138,0.35);}
+  .theme-body{flex:1;min-width:0;}
+  .theme-count{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-light);margin-bottom:3px;}
+  .theme-body h3{font-size:20px;font-weight:900;margin-bottom:5px;}
+  .theme-body p{font-size:13.5px;color:var(--grey-light);line-height:1.6;margin-bottom:12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(179,139,255,0.14);color:var(--violet-light);border:1px solid rgba(179,139,255,0.35);}
+  .theme-go{color:var(--magenta-light);font-size:20px;flex-shrink:0;align-self:center;}
+  .theme-stack{display:flex;flex-direction:column;gap:14px;}
+  .section-title{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--amber-light);margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .tool{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--white);transition:all 0.2s;}
+  .tool:hover{border-color:var(--violet);}
+  .tool b{display:block;font-size:14px;font-weight:800;margin-bottom:2px;}
+  .tool span{font-size:12px;color:var(--grey-light);}
+  @media(max-width:640px){
+    .theme-card{flex-direction:column;gap:14px;padding:18px;}
+    .theme-go{display:none;}
+    .tool-grid{grid-template-columns:1fr;}
+  }
+
+  /* CNAT accent: subtle orange on the shared design */
+  .hero::before{background:radial-gradient(circle,rgba(249,115,22,0.15) 0%,transparent 70%) !important;}
+  .hero-letter.cnat{background:linear-gradient(135deg,#C2410C,#F97316);}
+  .section-num{background:linear-gradient(135deg,#C2410C,#F97316);}
+  .breadcrumb span{color:#FDBA74;}
+  .hub-footer a:hover{color:#FDBA74;}
+  .key-term{border-left:3px solid #F97316;}
+  .table-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(249,115,22,0.35);box-shadow:0 0 22px rgba(249,115,22,0.12);margin:12px 0 20px;}
+  table.compare{border-radius:16px;overflow:hidden;background:rgba(14,10,36,0.6);}
+  table.compare th{background:linear-gradient(90deg,rgba(249,115,22,0.30),rgba(107,47,196,0.32));color:#FFF4EC;font-weight:800;letter-spacing:0.3px;border-bottom:1px solid rgba(249,115,22,0.45);}
+  table.compare td{border-top:1px solid rgba(51,39,95,0.8);}
+  table.compare td.c{text-align:center;}
+  .tool:hover{border-color:rgba(249,115,22,0.5);}
+  .unit-group{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px;margin-bottom:20px;}
+  .group-top{display:flex;gap:16px;align-items:center;margin-bottom:6px;}
+  .group-badge{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#C2410C,#F97316);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;flex-shrink:0;}
+  .group-label{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#F5C866;}
+  .group-top h2{font-size:20px;font-weight:900;margin:2px 0 0;}
+  .group-desc{font-size:13px;color:var(--grey-light);margin:4px 0 14px;}
+  .unit-list{display:flex;flex-direction:column;gap:8px;}
+  .unit-row{display:flex;gap:14px;align-items:flex-start;background:rgba(14,10,36,0.55);border:1px solid var(--border);border-radius:12px;padding:13px 16px;}
+  .unit-num{min-width:42px;height:34px;border-radius:9px;background:rgba(249,115,22,0.15);color:#FDBA74;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;}
+  .unit-body{flex:1;min-width:0;}
+  .unit-title{font-size:14.5px;font-weight:800;color:var(--white);margin-bottom:4px;}
+  .unit-desc{font-size:12.5px;color:var(--grey-light);line-height:1.6;margin-bottom:8px;}
+  .unit-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .utag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(148,163,184,0.12);color:var(--grey-light);border:1px solid rgba(148,163,184,0.25);}
+  .utag.set{background:rgba(249,115,22,0.14);color:#FDBA74;border-color:rgba(249,115,22,0.4);}
+  .utag.mand{background:rgba(232,160,32,0.12);color:#F5C866;border-color:rgba(232,160,32,0.4);}
+  .note{font-size:12px;color:var(--grey);margin-top:6px;}
+  .unit-title a{color:var(--white);text-decoration:none;}
+  .unit-title a:hover{color:#FDBA74;}
+  .six-dot{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB3E6,#F472B6 45%,#DB2777);box-shadow:0 0 14px rgba(244,114,182,0.55),0 0 2px rgba(244,114,182,0.9);color:#2A0A1E;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .unit-row.six{border-color:rgba(244,114,182,0.35);}
+  .unit-num.six{background:rgba(244,114,182,0.14);color:#F9A8D4;}
+  .utag.six{background:rgba(244,114,182,0.14);color:#F9A8D4;border-color:rgba(244,114,182,0.45);}
+  .group-badge.six{background:radial-gradient(circle at 35% 30%,#FFB3E6,#F472B6 45%,#DB2777);box-shadow:0 0 16px rgba(244,114,182,0.5);color:#2A0A1E;}
+  .callout{border-radius:12px;padding:14px 16px;margin:14px 0 4px;font-size:14px;color:var(--grey-light);border:1px solid rgba(249,115,22,0.38);border-left:4px solid #F97316;background:rgba(249,115,22,0.08);}
+  .callout b{display:block;color:#FDBA74;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:4px;}
+  .callout.warn{border-color:rgba(196,33,138,0.4);border-left-color:var(--magenta);background:rgba(196,33,138,0.08);}
+  .callout.warn b{color:var(--magenta-light);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 6px;}
+  .two-col .col{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+  .two-col .col h4{font-size:13px;font-weight:900;margin-bottom:8px;}
+  .two-col .col.ok h4{color:#34D399;} .two-col .col.no h4{color:var(--magenta-light);}
+  .two-col .col ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .two-col .col li{font-size:13.5px;color:var(--grey-light);position:relative;padding-left:20px;line-height:1.55;}
+  .two-col .col.ok li::before{content:'✓';color:#34D399;font-weight:900;position:absolute;left:0;}
+  .two-col .col.no li::before{content:'✕';color:var(--magenta-light);font-weight:900;position:absolute;left:0;}
+  .timeline{display:flex;flex-direction:column;gap:10px;margin:12px 0 6px;}
+  .tl{display:flex;gap:14px;align-items:flex-start;background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+  .tl-when{min-width:150px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#FDBA74;padding-top:2px;}
+  .tl-what{font-size:14px;color:var(--grey-light);}
+  .tl-what strong{color:var(--white);}
+  .section h3.sub{color:#FDBA74;}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr;}.tl{flex-direction:column;gap:4px;}.tl-when{min-width:0;}}
+</style>
+<link rel="canonical" href="https://www.simplysportscience.co.uk/cnat-teacher-hub.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.simplysportscience.co.uk/cnat-teacher-hub.html#page", "url": "https://www.simplysportscience.co.uk/cnat-teacher-hub.html", "name": "CNAT Teacher Hub | Simply Sport Science", "description": "Teacher guide to OCR Cambridge National Sport Science (J828): units, exam and NEA rules, feedback, resubmission, grading and planning.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "CNAT Sport Science", "item": "https://www.simplysportscience.co.uk/cnat-hub.html"}, {"@type": "ListItem", "position": 3, "name": "Teacher Hub"}]}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">
+      <img src="sss-icon.png" alt="Simply Sport Science"/>
+      <div>
+        <div class="logo-tagline">Sport Science Sorted</div>
+        <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ib-hub.html">IB Sport Science</a></li>
+      <li><a href="cambridge-hub.html">AS Level PE</a></li>
+      <li><a href="btec-hub.html">BTEC Sport</a></li>
+      <li><a href="az-library.html">A–Z</a></li>
+      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div style="max-width:900px;margin:0 auto;">
+    <a href="index.html">Home</a><span>›</span><a href="cnat-hub.html">CNAT Sport Science</a><span>›</span>Teacher Hub
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-letter cnat">T</div>
+    <div>
+      <div class="hero-label">CNAT Sport Science · J828</div>
+      <h1>Teacher Hub</h1>
+      <p>How the Cambridge National in Sport Science is structured, assessed and graded, the rules for the exam and coursework, and how to plan the course.</p>
+    </div>
+  </div>
+</div>
+
+<div class="page-inner">
+
+  <section class="section" id="overview">
+    <div class="section-head"><div class="section-num">1</div><h2>Qualification overview</h2></div>
+    <p>The OCR Level 1/Level 2 Cambridge National in Sport Science (J828) is a vocational qualification for 14 to 16 year olds, taught alongside GCSEs. It was first taught in September 2022. Students take one exam and two pieces of coursework, which OCR calls non-examined assessment (NEA).</p>
+    <div class="table-wrap"><table class="compare">
+      <tr><th>Qualification</th><td>OCR Level 1/Level 2 Cambridge National in Sport Science</td></tr>
+      <tr><th>Code</th><td>J828 (qualification number 603/7106/7)</td></tr>
+      <tr><th>Guided learning hours</th><td>120 (total qualification time 150)</td></tr>
+      <tr><th>Units</th><td>Three: R180 and R181, plus R182 or R183</td></tr>
+      <tr><th>Assessment</th><td>Exam 40%, NEA 60%</td></tr>
+      <tr><th>Grades</th><td>Level 1 Pass to Level 2 Distinction*</td></tr>
+      <tr><th>Exam series</th><td>January and June</td></tr>
+    </table></div>
+    <div class="callout"><b>Check the current documents</b>This page summarises the OCR specification. OCR updates its guidance and publishes a new set of NEA assignments each year, so check the J828 page on the OCR website for the current specification, assignments and key dates before you plan.</div>
+  </section>
+
+  <section class="section" id="units">
+    <div class="section-head"><div class="section-num">2</div><h2>Units and assessment</h2></div>
+    <div class="table-wrap"><table class="compare">
+      <tr><th>Unit</th><th>Title</th><th>Assessment</th><th>Marks</th><th>GLH</th><th>Weighting</th></tr>
+      <tr><td>R180</td><td>Reducing the risk of sports injuries and dealing with common medical conditions</td><td>Mandatory. Written exam, 1 hour 15 minutes, set and marked by OCR.</td><td class="c">70</td><td class="c">48</td><td class="c">40%</td></tr>
+      <tr><td>R181</td><td>Applying the principles of training: fitness and how it affects skill performance</td><td>Mandatory. NEA: an OCR-set assignment with 5 tasks, marked by you and moderated by OCR.</td><td class="c">80</td><td class="c">48</td><td class="c">40%</td></tr>
+      <tr><td>R182</td><td>The body's response to physical activity and how technology informs this</td><td>Optional. NEA: an OCR-set assignment with 3 tasks.</td><td class="c">40</td><td class="c">24</td><td class="c">20%</td></tr>
+      <tr><td>R183</td><td>Nutrition and sports performance</td><td>Optional. NEA: an OCR-set assignment with 4 tasks.</td><td class="c">40</td><td class="c">24</td><td class="c">20%</td></tr>
+    </table></div>
+    <p>Students take R180 and R181, then <strong>one</strong> of R182 or R183. The R180 exam has two sections: Section A (25 marks) is multiple-choice and short-answer questions, and Section B (45 marks) is context-based questions, including extended answers.</p>
+    <h3 class="sub">Performance objectives</h3>
+    <div class="table-wrap"><table class="compare">
+      <tr><th>Objective</th><th>What it assesses</th><th>Exam</th><th>NEA</th><th>Overall</th></tr>
+      <tr><td>PO1</td><td>Recall knowledge and show understanding</td><td class="c">17–21%</td><td class="c">0%</td><td class="c">17–21%</td></tr>
+      <tr><td>PO2</td><td>Apply knowledge and understanding</td><td class="c">14–16%</td><td class="c">22%</td><td class="c">36–38%</td></tr>
+      <tr><td>PO3</td><td>Analyse and evaluate information</td><td class="c">5–7%</td><td class="c">20%</td><td class="c">25–27%</td></tr>
+      <tr><td>PO4</td><td>Demonstrate and apply sporting skills</td><td class="c">0%</td><td class="c">18%</td><td class="c">18%</td></tr>
+    </table></div>
+    <div class="callout"><b>Planning tip</b>Most of the exam is recall and application, so regular low-stakes quizzing pays off for R180. The NEA rewards analysis and evaluation, so teach students to explain why results came out as they did, not just to report them.</div>
+  </section>
+
+  <section class="section" id="exam">
+    <div class="section-head"><div class="section-num">3</div><h2>The R180 exam and the terminal rule</h2></div>
+    <p>The R180 exam <strong>must be taken in the final series</strong> before students are awarded the qualification. This is the terminal assessment rule. NEA units can be submitted in an earlier series or in the same series as the exam, but not after it.</p>
+    <ul class="points">
+      <li>If a student sits the exam before submitting their NEA, the exam only counts as a practice attempt. They must sit it again in their final series.</li>
+      <li>Students can resit the exam. Once they certificate, the <strong>last</strong> exam result counts, even if it is lower than an earlier one.</li>
+      <li>Resubmitting an NEA unit in a later series makes that the final series, so the student must also sit the exam again in that series.</li>
+      <li>Students need a certification entry for J828 in their final series, or no overall grade can be awarded.</li>
+    </ul>
+    <div class="callout warn"><b>Common pitfall</b>Entering students for the R180 exam in January of Year 11 and then submitting NEA in June means the January exam does not count. Plan entries with your exams officer from the start of the course.</div>
+  </section>
+
+  <section class="section" id="nea">
+    <div class="section-head"><div class="section-num">4</div><h2>Coursework (NEA)</h2></div>
+    <p>OCR sets the assignments for R181, R182 and R183. Each assignment is live for one year, and the dates are on its front cover. Students must use the live assignment and submit within its live period. You mark the work, and OCR moderates a sample.</p>
+    <div class="table-wrap"><table class="compare">
+      <tr><th>Unit</th><th>Tasks</th><th>Marks</th><th>Suggested time</th></tr>
+      <tr><td>R181</td><td class="c">5</td><td class="c">80</td><td>About 16 hours</td></tr>
+      <tr><td>R182</td><td class="c">3</td><td class="c">40</td><td>About 8 to 10 hours</td></tr>
+      <tr><td>R183</td><td class="c">4</td><td class="c">40</td><td>About 8 to 10 hours</td></tr>
+    </table></div>
+    <p class="note">Timings are guidance only. You can decide how time is split between tasks and spread the work across lessons.</p>
+    <h3 class="sub">Supervision and authentication</h3>
+    <ul class="points">
+      <li>NEA must be completed in normal lesson time, supervised and marked by you.</li>
+      <li>Use enough supervision or checks to be sure the work is the student's own. You can question students to confirm their understanding.</li>
+      <li>Students and teachers sign declarations, and you complete form CCS160 for each unit. If a student cannot confirm that the work is their own, it must get a mark of zero.</li>
+      <li>Teacher Observation Records can support evidence for R181 Tasks 1 and 2, alongside the student's report or presentation. They cannot be the evidence for a whole unit.</li>
+      <li>Follow JCQ's guidance on AI use in assessments. Using AI without acknowledging it counts as plagiarism.</li>
+    </ul>
+    <h3 class="sub">What feedback you can give</h3>
+    <div class="two-col">
+      <div class="col ok"><h4>You can</h4><ul>
+        <li>Give supportive, encouraging, positive feedback.</li>
+        <li>Say which task or part could be improved, without saying how.</li>
+        <li>Tell students which mark band their work is in.</li>
+        <li>Give generic guidance to the whole class.</li>
+      </ul></div>
+      <div class="col no"><h4>You cannot</h4><ul>
+        <li>Point out specific gaps or what to add.</li>
+        <li>Give model answers, templates or writing frames.</li>
+        <li>Give step-by-step guidance or talk students through a task.</li>
+        <li>Tell students where to find the evidence.</li>
+      </ul></div>
+    </div>
+    <h3 class="sub">Reattempts and resubmission</h3>
+    <ul class="points">
+      <li><strong>Reattempt:</strong> before you submit marks, students can rework their evidence after generic feedback, which you record. It is not an ongoing cycle of drafting.</li>
+      <li><strong>Resubmission:</strong> after moderation, each NEA assignment can be resubmitted <strong>once</strong>, using an assignment that is live for that series. The better of the two results counts.</li>
+      <li>Remember the terminal rule: resubmitting in a later series means the exam must be retaken in that series.</li>
+    </ul>
+    <h3 class="sub">Moderation and entries</h3>
+    <p>You submit marks first, then OCR chooses a sample covering the range of marks. Work is uploaded through Submit for Assessment or sent by post. Keep copies of all work until results are issued and any reviews or appeals are finished.</p>
+    <div class="table-wrap"><table class="compare">
+      <tr><th>Entry</th><th>Code</th><th>Component</th></tr>
+      <tr><td>Qualification (certification)</td><td>J828</td><td>Needed in the final series</td></tr>
+      <tr><td>R180 exam</td><td>R180</td><td>01: written paper</td></tr>
+      <tr><td>R181, R182, R183</td><td>R181, R182, R183</td><td>01: moderated, upload · 02: moderated, postal</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section" id="grading">
+    <div class="section-head"><div class="section-num">5</div><h2>Grading</h2></div>
+    <p>Each unit's raw mark is converted to a uniform mark. The overall grade comes from the total uniform mark out of 200: R180 is worth 80, R181 80, and R182 or R183 40.</p>
+    <div class="table-wrap"><table class="compare">
+      <tr><th>Level</th><th>Grades (highest first)</th><th>On results files</th></tr>
+      <tr><td>Level 2</td><td>Distinction*, Distinction, Merit, Pass</td><td>*2, D2, M2, P2</td></tr>
+      <tr><td>Level 1</td><td>Distinction, Merit, Pass</td><td>D1, M1, P1</td></tr>
+      <tr><td>Below Level 1 Pass</td><td>Unclassified</td><td>U (not shown on the certificate)</td></tr>
+    </table></div>
+    <p class="note">Unit results are shown as a uniform mark out of the unit maximum, for example 52/80. OCR publishes grade boundaries after each series.</p>
+  </section>
+
+  <section class="section" id="planning">
+    <div class="section-head"><div class="section-num">6</div><h2>Planning the course</h2></div>
+    <p>Many schools teach J828 over Years 10 and 11. One sequence that meets the terminal rule:</p>
+    <div class="timeline">
+      <div class="tl"><div class="tl-when">Year 10, term 1</div><div class="tl-what"><strong>Teach R181 content:</strong> components of fitness, fitness tests and principles of training. Fitness testing is practical, so it suits the start of the course.</div></div>
+      <div class="tl"><div class="tl-when">Year 10, terms 2–3</div><div class="tl-what"><strong>R181 NEA:</strong> students plan, deliver and evaluate their training programme using the live assignment.</div></div>
+      <div class="tl"><div class="tl-when">Year 11, term 1</div><div class="tl-what"><strong>Optional unit:</strong> teach R182 or R183, then complete its NEA. Submit NEA marks in an earlier series or the same series as the exam.</div></div>
+      <div class="tl"><div class="tl-when">Year 11, terms 1–3</div><div class="tl-what"><strong>R180:</strong> teach the five topic areas, with regular retrieval practice, then sit the exam in June of Year 11 as the final series.</div></div>
+    </div>
+    <ul class="points">
+      <li><strong>Choosing R182 or R183:</strong> R182 suits classes with access to heart rate monitors or other sports technology. R183 suits students interested in diet, and needs less equipment.</li>
+      <li><strong>Links between units:</strong> the specification shows how R180 content links to R181 and R182, for example injury risk factors, warm ups and the body's response to exercise. Teaching these close together helps students make the links.</li>
+      <li><strong>Command words:</strong> teach them early. They decide how much students need to write in the exam.</li>
+      <li><strong>Past papers:</strong> use OCR's sample assessment materials, past papers, mark schemes and examiner reports to check the standard expected.</li>
+    </ul>
+  </section>
+
+  <section class="section" id="terms">
+    <div class="section-head"><div class="section-num">7</div><h2>Key terms</h2></div>
+    <div class="key-terms">
+      <div class="key-term"><b>NEA</b><span>Non-examined assessment: the coursework units, set by OCR, marked by the teacher and moderated by OCR.</span></div>
+      <div class="key-term"><b>Terminal rule</b><span>The R180 exam must be taken in the final series before the qualification is awarded.</span></div>
+      <div class="key-term"><b>Live assignment</b><span>The OCR-set NEA assignment valid for the current submission period.</span></div>
+      <div class="key-term"><b>Reattempt</b><span>Reworking NEA evidence after generic feedback, before marks are submitted.</span></div>
+      <div class="key-term"><b>Resubmission</b><span>Submitting an NEA unit a second time after moderation. Allowed once; the better result counts.</span></div>
+      <div class="key-term"><b>Uniform mark</b><span>The converted mark used to combine units into the overall grade, out of 200.</span></div>
+    </div>
+  </section>
+
+  <div class="section-title">Course resources</div>
+  <div class="tool-grid">
+    <a href="cnat-hub.html" class="tool"><b>CNAT hub</b><span>All four units and 17 topic pages, each with a slide deck, notes and practice questions.</span></a>
+    <a href="cnat-r180-mock-exam.html" class="tool"><b>R180 mock exams</b><span>Two full 70-mark papers with a timer, AI marking and a grade estimate.</span></a>
+    <a href="cnat-revision.html" class="tool"><b>Practice questions</b><span>410 questions across all four units, with model answers.</span></a>
+    <a href="cnat-command-words.html" class="tool"><b>Command words</b><span>What each command word asks for, with R180 examples and a quiz.</span></a>
+    <a href="cnat-r181-coursework-guide.html" class="tool"><b>R181 coursework guide</b><span>Each task, the mark bands and a checklist for students.</span></a>
+    <a href="teacher-hub.html" class="tool"><b>Main Teacher Hub</b><span>Resources for all courses.</span></a>
+  </div>
+
+</div>
+
+<div class="hub-footer">
+  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+  <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
+</div>
+
+<p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7cd9bad1-ea4d-4965-888b-45c656ca5ea4"></script>
+<script src="chat-widget.js" defer></script>
+<script src="nav-menu.js" defer></script>
+</body>
+</html>

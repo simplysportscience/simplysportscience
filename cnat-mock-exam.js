@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 var WORKER_URL="https://sss-chat.simply-sport-sci.workers.dev";
-var KEY="sss_cnat_mock_v1", PAPER="p1", DURATION=75*60, GAP=window.MX_GAP||5600;
+var KEY="sss_cnat_mock_v1", PAPER=window.MX_PAPER||"p1", OTHER=window.MX_OTHER||null, DURATION=75*60, GAP=window.MX_GAP||5600;
 var root=document.getElementById("mx-root");
 if(!root||!window.MX_Q)return;
 var Q=window.MX_Q, CTX=window.MX_CTX, TA=window.MX_TA;
@@ -47,7 +47,7 @@ function intro(){
     '</div>'+
     '<div class="mx-panel"><h2>What this paper covers</h2><ul class="mx-list">'+
     Object.keys(TA).map(function(k){return '<li><a href="'+TA[k].u+'" style="color:#FDBA74">'+k+': '+esc(TA[k].n)+'</a></li>';}).join("")+
-    '</ul><p style="font-size:13.5px;color:var(--grey)">Not ready yet? Revise with the <a href="cnat-command-words.html" style="color:#FDBA74">command words guide</a> and the <a href="cnat-revision.html" style="color:#FDBA74">R180 practice questions</a> first.</p></div>';
+    '</ul>'+(OTHER?'<p style="font-size:13.5px;color:var(--grey)">Want another paper? Try <a href="'+OTHER.u+'" style="color:#FDBA74">'+esc(OTHER.n)+'</a>, with all new questions.</p>':'')+'<p style="font-size:13.5px;color:var(--grey)">Not ready yet? Revise with the <a href="cnat-command-words.html" style="color:#FDBA74">command words guide</a> and the <a href="cnat-revision.html" style="color:#FDBA74">R180 practice questions</a> first.</p></div>';
   root.innerHTML=h;
   var b=document.getElementById("mxNew");
   b.onclick=function(){
@@ -190,7 +190,7 @@ function results(){
     }
     h+='</div></details>';
   });
-  h+='</div><div class="mx-foot mx-noprint"><button class="mx-btn sec" id="mxPrint" type="button">Print results</button><button class="mx-btn sec" id="mxAgain" type="button">Sit the paper again</button><a class="mx-btn" href="cnat-hub.html#r180" style="text-decoration:none">Back to R180 →</a></div>';
+  h+='</div><div class="mx-foot mx-noprint"><button class="mx-btn sec" id="mxPrint" type="button">Print results</button><button class="mx-btn sec" id="mxAgain" type="button">Sit the paper again</button>'+(OTHER?'<a class="mx-btn" href="'+OTHER.u+'" style="text-decoration:none">Try '+esc(OTHER.n)+' →</a>':'<a class="mx-btn" href="cnat-hub.html#r180" style="text-decoration:none">Back to R180 →</a>')+'</div>';
   root.innerHTML=h;
   var fg=root.querySelector(".mx-ring .fg");if(fg)setTimeout(function(){fg.style.strokeDashoffset=(R*(1-pct/100)).toFixed(1);},80);
   root.querySelectorAll(".mx-self").forEach(function(box){box.onclick=function(e){var bt=e.target.closest("button");if(!bt)return;self[box.dataset.q]=+bt.dataset.v;store();results();};});
