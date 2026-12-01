@@ -38,7 +38,7 @@ var css=
 ".rp-rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #33275F;font-size:13px;color:#A39FC0}"+
 ".rp-rate button{padding:7px 13px;border-radius:99px;border:1px solid #3a2d70;background:#150F38;color:#D4D0EA;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}"+
 ".rp-rate button:hover{border-color:#B38BFF}.rp-rate button.on3{background:#34D399;border-color:#34D399;color:#062b1d}.rp-rate button.on2{background:#F5C866;border-color:#F5C866;color:#2a1a00}.rp-rate button.on1{background:#F87171;border-color:#F87171;color:#2d0606}"+
-"details.question[data-rp='3']{border-left:4px solid #34D399!important}details.question[data-rp='2']{border-left:4px solid #F5C866!important}details.question[data-rp='1']{border-left:4px solid #F87171!important}"+
+"#practice .ex-card[data-rp='3']{border-left:4px solid #34D399!important}#practice .ex-card[data-rp='2']{border-left:4px solid #F5C866!important}#practice .ex-card[data-rp='1']{border-left:4px solid #F87171!important}details.question[data-rp='3']{border-left:4px solid #34D399!important}details.question[data-rp='2']{border-left:4px solid #F5C866!important}details.question[data-rp='1']{border-left:4px solid #F87171!important}"+
 ".jump-inner a.rp-ok b{background:#34D399!important;color:#062b1d!important}"+
 ".rp-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(34,211,238,.18);color:#22D3EE;vertical-align:middle}.rp-badge.hi{background:rgba(52,211,153,.22);color:#34D399}.rp-badge.max{background:linear-gradient(135deg,#F5C866,#E8A020);color:#2a1a00}"+
 "section.section{scroll-margin-top:130px}"+
@@ -68,6 +68,7 @@ function boot(){
   rec.r=rec.r||{};rec.q=rec.q||{};
   var h1=document.querySelector("h1");rec.n=h1?h1.textContent.trim():slug;
   var qs=[].slice.call(document.querySelectorAll("details.question"));
+  if(!qs.length)qs=[].slice.call(document.querySelectorAll("#practice .ex-card"));
   var cardSet=null,az={};
   try{az=JSON.parse(localStorage.getItem(KEY_AZ)||"{}")||{};}catch(e){}
 
@@ -171,7 +172,7 @@ function boot(){
     [].forEach.call(r.querySelectorAll("button"),function(b){b.className=(+b.dataset.v===v)?"on"+b.dataset.v:"";});
   }
   qs.forEach(function(q,i){
-    var ans=q.querySelector(".answer");if(!ans)return;
+    var ans=q.querySelector(".answer")||q.querySelector(".ex-model");if(!ans)return;
     var r=document.createElement("div");r.className="rp-rate";
     r.innerHTML='<span>How did your answer compare?</span><button type="button" data-v="3">✅ Got it</button><button type="button" data-v="2">🟡 Partly</button><button type="button" data-v="1">❌ Missed it</button>';
     ans.appendChild(r);
