@@ -1,6 +1,22 @@
 /* Simply Sport Science: responsive navigation menu.
    Shows a menu button at 1100px and below, and adds a Revision link if the page's nav lacks one.
    One shared file: edit here and every page updates. */
+/* Shared accessibility and styling safety net (runs on every page).
+   - marks the main content area as the page's main landmark for screen readers
+   - makes breadcrumb links distinguishable without relying on colour
+   - gives any unstyled link the site's amber link colour instead of the browser's default blue */
+(function(){
+  try{
+    if(!document.querySelector('main,[role="main"]')){
+      var m=document.querySelector('.page-inner,.hub-inner,.az-main,.term-main,.lesson-inner,.rv-wrap,.ab-wrap,.error-main,#courses,.content,.wrap,.container');
+      if(m) m.setAttribute('role','main');
+    }
+    var st=document.createElement('style');
+    st.textContent='.breadcrumb a[href]{text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:3px}'+
+      ':where(a:not([class])){color:#F5C866}';
+    (document.head||document.documentElement).insertBefore(st,(document.head||document.documentElement).firstChild);
+  }catch(e){}
+})();
 (function(){
   var nav=document.querySelector('nav .nav-inner'), list=nav&&nav.querySelector('.nav-links');
   if(!nav||!list||nav.querySelector('.nav-toggle')) return;
