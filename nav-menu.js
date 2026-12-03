@@ -32,14 +32,30 @@
   '.nav-toggle[aria-expanded="true"] span{background:transparent;}'+
   '.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg);}'+
   '.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg);}'+
-  '@media(max-width:1100px){'+
-    '.nav-toggle{display:inline-flex;}'+
-    'nav .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 16px 16px;background:#0F172A;border-bottom:1px solid rgba(148,163,184,.25);box-shadow:0 18px 40px rgba(0,0,0,.45);max-height:calc(100vh - 70px);overflow-y:auto;}'+
-    'nav .nav-links.open{display:flex!important;}'+
-    'nav .nav-links li{width:100%;}'+
-    'nav .nav-links a{display:block;font-size:16px;padding:13px 14px;white-space:normal;}'+
-  '}';
+  'nav .nav-links a{transition:color .2s,background-color .2s!important;}'+
+  '@media(min-width:1101px){nav .nav-inner .nav-links{gap:0;}nav .nav-inner .nav-links a{padding:7px 7px;font-size:12.5px;}nav.nav-tight .nav-inner .nav-links a{padding:7px 5px;font-size:12px;}}'+
+  '@media(max-width:1100px){'+collapsed('nav')+'}'+collapsed('nav.nav-collapsed');
+  /* The same menu-button layout is used below 1100px, and also on wider screens whenever the links do not fit on one line. */
+  function collapsed(n){
+    return n+' .nav-toggle{display:inline-flex;}'+
+    n+' .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 16px 16px;background:#0F172A;border-bottom:1px solid rgba(148,163,184,.25);box-shadow:0 18px 40px rgba(0,0,0,.45);max-height:calc(100vh - 70px);overflow-y:auto;}'+
+    n+' .nav-links.open{display:flex!important;}'+
+    n+' .nav-links li{width:100%;}'+
+    n+' .nav-links a{display:block;font-size:16px;padding:13px 14px;white-space:normal;}';
+  }
   document.head.appendChild(css);
+  var navEl=nav.parentNode;
+  if(navEl&&getComputedStyle(navEl).position==='static')navEl.style.position='relative';
+
+  /* Add the Fitness Lab after the A-Z link if missing */
+  if(!list.querySelector('a[href$="fitness-lab.html"]')){
+    var az=list.querySelector('a[href$="az-library.html"]');
+    if(az&&az.parentNode&&az.parentNode.parentNode===list){
+      var li3=document.createElement('li'), a3=document.createElement('a');
+      a3.href=az.getAttribute('href').replace(/az-library\.html$/,'fitness-lab.html'); a3.textContent='Fitness Lab';
+      li3.appendChild(a3); list.insertBefore(li3,az.parentNode.nextSibling);
+    }
+  }
 
   /* Add Revision if missing (relative to the same folder as the other nav links) */
   if(!list.querySelector('a[href$="revision.html"]')){
@@ -77,7 +93,24 @@
   list.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&list.classList.contains('open')){set(false);btn.focus();}});
   document.addEventListener('click',function(e){if(list.classList.contains('open')&&!e.target.closest('nav'))set(false);});
-  window.addEventListener('resize',function(){if(window.innerWidth>1100)set(false);});
+  /* Collapse to the menu button when the links overflow the bar (checked on load, resize and when the search button arrives). */
+  var raf=0;
+  function fit(){
+    raf=0;
+    if(window.innerWidth<=1100){navEl.classList.remove('nav-collapsed','nav-tight');return;}
+    var was=navEl.classList.contains('nav-collapsed');
+    navEl.classList.remove('nav-collapsed','nav-tight');
+    var over=nav.scrollWidth>nav.clientWidth+1;
+    if(over){navEl.classList.add('nav-tight');over=nav.scrollWidth>nav.clientWidth+1;}
+    navEl.classList.toggle('nav-collapsed',over);
+    if(was&&!over)set(false);
+  }
+  function queue(){if(!raf)raf=requestAnimationFrame(fit);}
+  fit();
+  window.addEventListener('resize',function(){queue();if(window.innerWidth>1100&&!navEl.classList.contains('nav-collapsed'))set(false);});
+  window.addEventListener('load',queue);
+  if(window.MutationObserver)new MutationObserver(queue).observe(nav,{childList:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queue);
 })();
 
 /* Social icons: official brand marks (Simple Icons, CC0), added to every page footer and to any <div data-social> */
