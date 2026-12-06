@@ -154,7 +154,7 @@ function barChart(items,unit,dp,title){
   items.forEach(function(i,k){var y=T+k*rowH,by=st?y+18:y+6,bw=Math.max(2,w*i.v/max);
     s+=st?t(0,y+12,i.l,{size:12,fill:i.hi?C.you:C.txt,weight:i.hi?800:400}):t(L-10,y+20,i.l,{size:12,anchor:'end',fill:i.hi?C.you:C.txt,weight:i.hi?800:400});
     s+='<rect x="'+L+'" y="'+by+'" width="'+r(bw,1)+'" height="20" rx="4" fill="'+(i.hi?C.you:(i.col||C.line))+'" opacity="'+(i.hi?1:0.85)+'"/>';
-    s+=t(L+bw+8,by+15,fmt(i.v,dp)+(unit?' '+unit:''),{size:12,weight:700,fill:i.hi?C.you:C.txt});});
+    s+=t(L+bw+8,by+15,i.txt||(fmt(i.v,dp)+(unit?' '+unit:'')),{size:12,weight:700,fill:i.hi?C.you:C.txt});});
   return svg(W,H,title||'Bar chart',s);
 }
 /* Heart-rate zones from resting to maximum, with the target marked. */
@@ -695,6 +695,95 @@ CALC.skinfold={name:'Skinfold body fat calculator',unit:'%',main:'Estimated body
   }
 };
 
+/* ───────────────────────── Phase 3: training and energy ───────────────────────── */
+function hms(sec){sec=Math.round(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
+var RACES=[['1500 m',1.5],['1 mile',1.609344],['3 km',3],['5 km',5],['10 km',10],['Half marathon',21.0975],['Marathon',42.195]];
+CALC.pace={name:'Running pace and race predictor',unit:'min/km',main:'Average pace',dp:2,fv:function(v){return hms(v*60)+' /km';},
+  init:function(){var s=$('fl-race');if(!s)return;var u=function(){document.querySelectorAll('[data-custom]').forEach(function(e){e.hidden=s.value!=='custom';});};s.addEventListener('change',u);u();},
+  compute:function(){
+    var rv=sel('fl-race'),km=rv==='custom'?val('fl-km'):parseFloat(rv),h=val('fl-h')||0,mi=val('fl-min')||0,se=val('fl-sec')||0,T=h*3600+mi*60+se;
+    if(!(km>=0.1&&km<=100))return {err:'Choose a race distance, or enter a distance between 0.1 and 100 km.'};
+    if(!(h>=0&&mi>=0&&se>=0&&mi<60&&se<60))return {err:'Enter the time as hours, minutes (0–59) and seconds (0–59).'};
+    var v=km*1000/T;if(!(T>0)||v>10.5||v<1||(km>=1.5&&v>7.5))return {err:'That time gives an impossible running speed for '+fmt(km,2)+' km. Check the distance and time.'};
+    var pk=T/km,pm=pk*1.609344,tmin=T/60,vmm=v*60;
+    var dg=null;if(tmin>=3.5&&tmin<=300&&vmm>=134){var vo=-4.60+0.182258*vmm+0.000104*vmm*vmm,pct=0.8+0.1894393*Math.exp(-0.012778*tmin)+0.2989558*Math.exp(-0.1932605*tmin);dg=vo/pct;}
+    var okP=km>=1.5&&km<=42.2&&tmin>=3.5&&tmin<=230;var preds=RACES.map(function(rc){return {l:rc[0],d:rc[1],t:T*Math.pow(rc[1]/km,1.06)};}).filter(function(p){return p.t>=210&&p.t<=230*60||Math.abs(p.d-km)<0.01;}),cut=preds.length<RACES.length;
+    var rows=[['Distance',fmt(km,2)+' km ('+fmt(km/1.609344,2)+' miles)'],['Time',hms(T)],['Average pace',hms(pk)+' per km'],['Average pace per mile',hms(pm)+' per mile'],['Average speed',fmt(v*3.6,2)+' km/h ('+fmt(v,2)+' m/s)'],['400 m lap at this pace',hms(pk*0.4)]];
+    if(dg)rows.push(['Performance VO₂max estimate (Daniels and Gilbert, 1979)',fmt(dg,1)+' mL/kg/min']);
+    var tbl=!okP?'<p class="fl-note">Race predictions are shown only for races from 1500 m to the marathon lasting between 3.5 minutes and about 4 hours, the range Riegel’s formula was built on.</p>':'<h3 class="fl-ch">Predicted race times (Riegel, 1977, 1981)</h3><div class="fl-table-wrap"><table class="fl-table"><thead><tr><th>Race</th><th>Predicted time</th><th>Pace per km</th></tr></thead><tbody>'+preds.map(function(p){var near=Math.abs(p.d-km)<0.01;return '<tr'+(near?' style="font-weight:800"':'')+'><td>'+p.l+(near?' (your race)':'')+'</td><td>'+hms(p.t)+'</td><td>'+hms(p.t/p.d)+'</td></tr>';}).join('')+'</tbody></table></div>'+(okP&&cut?'<p class="fl-note">Distances whose predicted time falls outside 3.5 minutes to about 4 hours are left out.</p>':'');
+    var spl=[],step=km<=10?1:5;for(var d=step;d<km-1e-9;d+=step)spl.push([fmt(d,0)+' km',hms(pk*d)]);spl.push([fmt(km,2)+' km (finish)',hms(T)]);
+    var st='<h3 class="fl-ch">Even-pace splits</h3><div class="fl-table-wrap"><table class="fl-table"><thead><tr><th>Distance</th><th>Elapsed time</th></tr></thead><tbody>'+spl.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+    var bars=!okP?'':barChart(preds.map(function(p){return {l:p.l,v:p.t/p.d/60,hi:Math.abs(p.d-km)<0.01,txt:hms(p.t/p.d)+' /km'};}),'',2,'Predicted average pace for each race distance');
+    return {main:pk/60,mainTxt:hms(pk),unit:'per km',rating:null,chart:(okP?'<h3 class="fl-ch">Predicted pace by race distance</h3>'+bars:'')+tbl+st,
+      ptxt:(okP?'Predictions use Riegel’s formula, which assumes you are equally well trained for every distance. They are usually most accurate for distances close to the one you raced; predicting a marathon from a 5 km race tends to be optimistic unless you have done the long training.':'Race predictions need a race from 1500 m to the marathon lasting 3.5 minutes to about 4 hours.')+(dg?' The VO₂max figure is a performance estimate from your race, not a laboratory measurement.':' A VO₂max estimate needs a race lasting between 3.5 minutes and 5 hours, run faster than about 8 km/h.'),
+      rows:rows,inputs:[['Distance (km)',r(km,3)],['Time',hms(T)]],
+      method:'Pace = time ÷ distance. Predicted time T₂ = T₁ × (D₂ ÷ D₁)^1.06 (Riegel, 1977, 1981).'+(dg?' Performance VO₂max from the Daniels and Gilbert (1979) equations.':''),
+      refs:['riegel77','riegel'].concat(dg?['danielsg']:[]),short:fmt(km,2)+' km in '+hms(T)};
+  }
+};
+
+CALC.sweat={name:'Sweat rate and hydration',unit:'L/h',main:'Sweat rate',dp:2,
+  compute:function(){
+    var pre=val('fl-pre'),post=val('fl-post'),fl=val('fl-drink')||0,ur=val('fl-urine')||0,min=val('fl-dur');
+    if(!(pre>=20&&pre<=250&&post>=20&&post<=250))return {err:'Enter your body mass before and after exercise in kg (20 to 250).'};
+    if(Math.abs(pre-post)>pre*0.08)return {err:'Before and after masses differ by more than 8%. Check both readings.'};
+    if(!(min>=10&&min<=600))return {err:'Enter how long you exercised, in minutes (10 to 600).'};
+    if(!(fl>=0&&fl<=10000&&ur>=0&&ur<=5000))return {err:'Enter fluid drunk and urine passed in mL, or leave them at 0.'};
+    var loss=(pre-post)+fl/1000-ur/1000,rate=loss/(min/60),pc=(pre-post)/pre*100,rep=loss>0?fl/1000/loss*100:NaN;
+    if(loss<=0)return {err:'These values give no sweat loss. Check the masses and the fluid figures.'};
+    var bands=[{lo:-1,hi:0,t:'Gained',col:BC.amber},{lo:0,hi:1,t:'Under 1%',col:BC.green},{lo:1,hi:2,t:'1 to 2%',col:BC.orange},{lo:2,hi:4,t:'Over 2%',col:BC.red}];
+    var chart='<h3 class="fl-ch">Body mass change</h3>'+bandChart(clamp(pc,-1,4),bands,fmt(pc,1)+'% of body mass',0)+'<h3 class="fl-ch">Fluid in and out</h3>'+barChart([{l:'Sweat lost',v:loss,hi:true},{l:'Fluid drunk',v:fl/1000,col:C.acc}],'L',2,'Sweat lost compared with fluid drunk');
+    var msg=pc>2?'You lost more than 2% of your body mass. The American College of Sports Medicine advises drinking enough during exercise to avoid losing more than 2%, because larger losses impair performance, especially in the heat (Sawka et al., 2007).':pc<0?'You gained mass during exercise, which means you drank more than you sweated. Drinking well beyond your sweat losses is not advised, because it can lower blood sodium (hyponatraemia).':'Your loss stayed at or below the 2% level the American College of Sports Medicine uses as a guide (Sawka et al., 2007).';
+    return {main:rate,mainTxt:fmt(rate,2),unit:'L/h',rating:null,chart:chart,
+      ptxt:msg+' Sweat rates vary a lot between people and with heat, humidity and intensity, so test yourself in conditions like the ones you will compete in.',
+      rows:[['Body mass before',fmt(pre,2)+' kg'],['Body mass after',fmt(post,2)+' kg'],['Change in body mass',fmt(pre-post,2)+' kg ('+fmt(pc,1)+'%)'],['Fluid drunk',fmt(fl,0)+' mL'],['Urine passed',fmt(ur,0)+' mL'],['Total sweat loss',fmt(loss,2)+' L'],['Sweat rate',fmt(rate,2)+' L per hour ('+fmt(rate*1000/4,0)+' mL per 15 min)'],['Fluid replaced during exercise',isFinite(rep)?fmt(rep,0)+'%':'–']],
+      inputs:[['Mass before (kg)',pre],['Mass after (kg)',post],['Fluid drunk (mL)',fl],['Urine (mL)',ur],['Duration (min)',min]],
+      method:'Sweat loss (L) = mass before − mass after (kg) + fluid drunk (L) − urine (L), taking 1 kg of mass as 1 L of water. Sweat rate = sweat loss ÷ time (h).',
+      refs:['sawka'],short:fmt(rate,2)+' L/h'};
+  }
+};
+
+CALC.met={name:'METs and energy cost of activity',unit:'kcal',main:'Energy used',dp:0,
+  init:function(){var s=$('fl-act');if(!s)return;var u=function(){document.querySelectorAll('[data-custommet]').forEach(function(e){e.hidden=s.value!=='custom';});};s.addEventListener('change',u);u();},
+  compute:function(){
+    var s=$('fl-act'),cm=s.value==='custom',met=cm?val('fl-met'):parseFloat(s.value),name=cm?'Custom activity':s.options[s.selectedIndex].text,mass=val('fl-mass'),min=val('fl-dur'),age=val('fl-age');
+    if(!(met>=1&&met<=25))return {err:'Enter a MET value between 1 and 25.'};
+    if(!(mass>=20&&mass<=250))return {err:'Enter your body mass in kg (20 to 250).'};
+    if(!(min>=1&&min<=600))return {err:'Enter the duration in minutes (1 to 600).'};
+    var kcal=met*mass*min/60,band=met<1.6?'sedentary':met<3?'light':met<6?'moderate':'vigorous';
+    var refs=[['Sitting quietly',1.0],['Walking, moderate pace',3.8],['Cycling, leisure, moderate effort',8.0],['Running, 9.7 km/h',9.3],['Football, competitive',9.5]];
+    var items=refs.map(function(x){return {l:x[0],v:x[1]};});items.push({l:'Your activity',v:met,hi:true});items.sort(function(a,b){return a.v-b.v;});
+    return {main:kcal,mainTxt:fmt(kcal,0),unit:'kcal',rating:null,
+      chart:'<h3 class="fl-ch">MET values compared</h3>'+barChart(items,'METs',1,'MET value of your activity compared with others')+bandChart(met,[{lo:1,hi:1.6,t:'Sedentary',col:BC.slate},{lo:1.6,hi:3,t:'Light',col:BC.green},{lo:3,hi:6,t:'Moderate',col:BC.orange},{lo:6,hi:16,t:'Vigorous',col:BC.red}],fmt(met,1)+' METs',1),
+      ptxt:'At '+fmt(met,1)+' METs this activity is '+band+' intensity (light 1.6–2.9, moderate 3.0–5.9, vigorous 6 or more). One MET is the energy used sitting quietly, so this activity uses about '+fmt(met,1)+' times as much.'+(age<19?' The Compendium values are for adults. Children and teenagers have a higher resting metabolic rate per kg, so adult values are less accurate for them; a separate Youth Compendium covers ages 6 to 18.':''),
+      rows:[['Activity',name],[cm?'MET value (entered)':'MET value (2024 Adult Compendium)',fmt(met,1)],['Intensity',band.charAt(0).toUpperCase()+band.slice(1)],['Duration',fmt(min,0)+' min'],['MET-minutes',fmt(met*min,0)],['Energy used',fmt(kcal,0)+' kcal ('+fmt(kcal*4.184,0)+' kJ)'],['Energy per minute',fmt(kcal/min,1)+' kcal/min'],['Oxygen uptake',fmt(met*3.5,1)+' mL/kg/min']],
+      inputs:[['Activity',name],['METs',met],['Body mass (kg)',mass],['Duration (min)',min]],
+      method:'Energy (kcal) ≈ MET × body mass (kg) × time (h), using 1 MET ≈ 1 kcal/kg/h and 3.5 mL O₂/kg/min. MET values from the 2024 Adult Compendium of Physical Activities.',
+      refs:['compendium','cmo'],short:name.split(',')[0]+', '+fmt(min,0)+' min'};
+  }
+};
+
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+CALC.srpe={name:'Session RPE training load',unit:'AU',main:'Weekly training load',dp:0,
+  compute:function(){
+    var loads=[],rows=[],bad='';
+    DAYS.forEach(function(d,i){var rp=val('fl-r'+i),mn=val('fl-m'+i);if(isNaN(rp)&&isNaN(mn)){loads.push(0);return;}
+      if(!(rp>=0&&rp<=10))bad='Give each training day an RPE from 0 to 10.';if(!(mn>=0&&mn<=600))bad='Give each training day a duration in minutes (0 to 600).';
+      loads.push((rp||0)*(mn||0));});
+    if(bad)return {err:bad};
+    var tot=loads.reduce(function(a,b){return a+b;},0);if(!(tot>0))return {err:'Enter RPE and minutes for at least one session.'};
+    var mean=tot/7,sd=Math.sqrt(loads.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/6),mono=sd>0?mean/sd:NaN,strain=isFinite(mono)?tot*mono:NaN,days=loads.filter(function(x){return x>0;}).length;
+    rows.push(['Training days',days+' of 7']);DAYS.forEach(function(d,i){if(loads[i]>0)rows.push([d+' session load',fmt(loads[i],0)+' AU ('+val('fl-r'+i)+' × '+val('fl-m'+i)+' min)']);});
+    rows.push(['Weekly load',fmt(tot,0)+' AU']);rows.push(['Mean daily load',fmt(mean,0)+' AU']);rows.push(['Standard deviation of daily load',fmt(sd,0)+' AU']);rows.push(['Monotony (mean ÷ SD)',isFinite(mono)?fmt(mono,2):'–']);rows.push(['Strain (weekly load × monotony)',isFinite(strain)?fmt(strain,0)+' AU':'–']);
+    var chart='<h3 class="fl-ch">Daily training load</h3>'+barChart(DAYS.map(function(d,i){return {l:d,v:Math.max(loads[i],0.0001),hi:loads[i]===Math.max.apply(null,loads)};}),'AU',0,'Training load for each day of the week');
+    return {main:tot,mainTxt:fmt(tot,0),unit:'AU',rating:null,chart:chart,
+      ptxt:'Session load = RPE × minutes (Foster et al., 2001). Monotony shows how similar each day’s load is: easy days and rest days lower it. Foster (1998) found that weeks of high load combined with high monotony, and so high strain, were linked with illness in athletes, which is why programmes alternate hard and easy days. Compare your own weeks rather than other people’s, because RPE is personal.'+(isFinite(mono)?'':' Monotony cannot be calculated when every day has the same load (a standard deviation of zero), which is the most monotonous pattern possible.'),
+      rows:rows,inputs:DAYS.map(function(d,i){return [d+' load (AU)',loads[i]];}),
+      method:'Session RPE method: load (AU) = session RPE (0–10) × duration (min). Monotony = mean daily load ÷ standard deviation of the seven daily loads (rest days count as 0; this calculator uses the sample SD); strain = weekly load × monotony.',
+      refs:['foster01','foster98'],short:'Week: '+fmt(tot,0)+' AU'};
+  }
+};
+
 /* ───────────────────────── Page wiring ───────────────────────── */
 var root=document.querySelector('[data-fl-calc]');if(!root)return;
 var key=root.getAttribute('data-fl-calc'),K=CALC[key];if(!K)return;
@@ -772,7 +861,7 @@ function drawHistory(){
   if(!h.length){box.innerHTML='<p class="fl-muted">No saved attempts yet. Press <b>Save attempt</b> after a test to track your progress on this device.</p>';return;}
   var s=h.length>=2?historyChart(h.map(function(x){return {v:x.v,d:x.d.slice(5)};}),K.unit||K.main):'';
   s+='<div class="fl-table-wrap"><table class="fl-table"><thead><tr><th>Date</th><th>Attempt</th><th>'+esc(K.main)+'</th><th><span class="fl-sr">Delete</span></th></tr></thead><tbody>'+
-    h.map(function(x,i){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.s)+'</td><td>'+fmt(x.v,DP)+'</td><td><button type="button" class="fl-del" data-i="'+i+'" aria-label="Delete attempt from '+esc(x.d)+'">×</button></td></tr>';}).reverse().join('')+'</tbody></table></div>'+
+    h.map(function(x,i){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.s)+'</td><td>'+(K.fv?K.fv(x.v):fmt(x.v,DP))+'</td><td><button type="button" class="fl-del" data-i="'+i+'" aria-label="Delete attempt from '+esc(x.d)+'">×</button></td></tr>';}).reverse().join('')+'</tbody></table></div>'+
     '<button type="button" class="fl-btn fl-ghost" id="fl-clear">Clear all saved attempts</button>';
   box.innerHTML=s;
   box.querySelectorAll('.fl-del').forEach(function(b){b.onclick=function(){var l=store();l.splice(+b.getAttribute('data-i'),1);save(l);drawHistory();};});

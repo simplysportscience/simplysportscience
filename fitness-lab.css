@@ -198,3 +198,8 @@ table.fl-rows td{padding:8px 0;border-bottom:1px solid var(--border);color:#fff;
 .fl-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--grey-light);line-height:1.45;cursor:pointer;}
 .fl-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--fl);flex-shrink:0;}
 @media print{#fl-class-card{display:none!important;}}
+table.fl-week{width:100%;border-collapse:collapse;}
+table.fl-week th{font-size:12px;color:var(--grey);text-align:left;padding:4px 4px 6px;font-weight:800;}
+table.fl-week tbody th{color:var(--grey-light);font-size:13px;width:44px;}
+table.fl-week td{padding:3px 4px;}
+.fl-form table.fl-week input{min-height:40px;padding:8px 10px;}
