@@ -183,7 +183,7 @@ function historyChart(pts,unit){
 var CALC={};
 
 /* 20 m multistage fitness test */
-CALC.msft={name:'20 m multistage fitness test',unit:'mL/kg/min',main:'VO₂max estimate',
+CALC.msft={name:'20 m multistage fitness test',unit:'mL/kg/min',main:'VO₂max estimate',group:{better:'high',label:'shuttles',dp:0},
   init:function(){
     var lv=$('fl-level'),sh=$('fl-shuttle');if(!lv||!sh)return;
     function fill(){var n=N.msftShuttles[(+lv.value||1)-1],cur=+sh.value||1;sh.innerHTML='';for(var i=1;i<=n;i++){var o=document.createElement('option');o.value=i;o.textContent=i;sh.appendChild(o);}sh.value=Math.min(cur,n);}
@@ -212,7 +212,7 @@ CALC.msft={name:'20 m multistage fitness test',unit:'mL/kg/min',main:'VO₂max e
       ref='loe';
     }
     return {
-      main:leger,mainTxt:fmt(leger,1),unit:'mL/kg/min',rating:rt,ptxt:ptxt,chart:chart,
+      main:leger,gv:laps,mainTxt:fmt(leger,1),unit:'mL/kg/min',rating:rt,ptxt:ptxt,chart:chart,
       rows:[['Score','Level '+L+', shuttle '+S],['Total shuttles',laps],['Distance covered',fmt(dist,0)+' m'],['Speed at last completed level','Level '+done+': '+fmt(spd,1)+' km/h'],
         ['VO₂max: Léger et al. (1988) '+(ageI<=17?'child and youth equation':'adult equation'),fmt(leger,1)+' mL/kg/min'],
         ['VO₂max: Ramsbottom protocol (Flouris et al., 2005)',fmt(flouris,1)+' mL/kg/min'],['Compared with',grp],['Rating',rt.t]],
@@ -224,7 +224,7 @@ CALC.msft={name:'20 m multistage fitness test',unit:'mL/kg/min',main:'VO₂max e
 };
 
 /* Cooper 12-minute run */
-CALC.cooper={name:'Cooper 12-minute run test',unit:'mL/kg/min',main:'VO₂max estimate',
+CALC.cooper={name:'Cooper 12-minute run test',unit:'mL/kg/min',main:'VO₂max estimate',group:{better:'high',label:'distance (m)',dp:0},
   compute:function(){
     var d=val('fl-dist'),u=sel('fl-dunit'),age=val('fl-age'),sex=sel('fl-sex');
     if(!(d>0))return {err:'Enter the distance covered in 12 minutes.'};
@@ -236,7 +236,7 @@ CALC.cooper={name:'Cooper 12-minute run test',unit:'mL/kg/min',main:'VO₂max es
     var rt=rating(R.o.p),need=44.73*R.p50+504.9;
     var chart=stripChart(R.o.p,(R.o.below?'< ':R.o.above?'> ':'')+ord(R.o.p)+' percentile')+(R.kind==='normal'?bellChart(R.mu,R.sd,vo2,'mL/kg/min',R.group):curveChart(N.srtVO2[sex],ageI,vo2,'VO₂ (mL/kg/min)',R.group));
     var pm=Math.floor(pace),ps=Math.round((pace-pm)*60);if(ps===60){pm++;ps=0;}
-    return {main:vo2,mainTxt:fmt(vo2,1),unit:'mL/kg/min',rating:rt,chart:chart,
+    return {main:vo2,gv:m,mainTxt:fmt(vo2,1),unit:'mL/kg/min',rating:rt,chart:chart,
       ptxt:'Your estimated VO₂max of '+fmt(vo2,1)+' mL/kg/min is '+pctText(R.o)+' for '+R.group+'. The median for this group is '+fmt(R.p50,1)+' mL/kg/min, which equals about '+fmt(Math.round(need/10)*10,0)+' m in 12 minutes. '+R.note,
       rows:[['Distance',fmt(m,0)+' m ('+fmt(m/1609.344,2)+' miles)'],['Average speed',fmt(kmh,1)+' km/h'],['Average pace',pm+':'+(ps<10?'0':'')+ps+' per km'],['VO₂max: Cooper (1968)',fmt(vo2,1)+' mL/kg/min'],['Compared with',R.group],['Rating',rt.t]],
       inputs:[['Age',ageI],['Sex',sexWord(sex)],['Distance (m)',Math.round(m)]],
@@ -287,7 +287,7 @@ var RMF=[
   ["O'Connor et al. (1989)",function(w,r){return w*(1+0.025*r);}],
   ['Wathen (1994)',function(w,r){return 100*w/(48.8+53.8*Math.exp(-0.075*r));}]
 ];
-CALC.onerm={name:'One-rep max (1RM) calculator',unit:'kg',main:'Estimated 1RM',
+CALC.onerm={name:'One-rep max (1RM) calculator',unit:'kg',main:'Estimated 1RM',group:{better:'high',label:'estimated 1RM'},
   compute:function(){
     var w=val('fl-load'),reps=val('fl-reps'),u=sel('fl-wunit'),bm=val('fl-bm'),ex=sel('fl-ex')||'Lift';
     if(!(w>0&&w<=1000))return {err:'Enter the load you lifted.'};
@@ -305,7 +305,7 @@ CALC.onerm={name:'One-rep max (1RM) calculator',unit:'kg',main:'Estimated 1RM',
     if(bm>0){var ratio=mean/bm;rows.push(['Relative strength (1RM ÷ body mass)',fmt(ratio,2)+' × body mass']);rel=' Your relative strength is '+fmt(ratio,2)+' times your body mass, which lets you compare with people of a different size.';}
     var note=reps>10?'Above 10 reps the equations disagree more and become less accurate (Mayhew et al., 2008), so use a heavier load for 3\u201310 reps if you can.':'With 10 or fewer reps the equations usually agree closely. The spread above shows how much they differ for your lift.';
     var lt='<div class="fl-table-wrap"><table class="fl-table"><thead><tr><th>% of 1RM</th><th>Load</th></tr></thead><tbody>'+loads.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
-    return {main:mean,mainTxt:fmt(mean,1),unit:u,rating:null,chart:chart+'<h3 class="fl-ch">Training loads from your estimate</h3>'+lt,
+    return {main:mean,gv:mean,mainTxt:fmt(mean,1),unit:u,rating:null,chart:chart+'<h3 class="fl-ch">Training loads from your estimate</h3>'+lt,
       ptxt:note+rel+' There are no reliable published percentile norms that cover every lift, age and training background, so this calculator compares the equations rather than rating your score.',
       rows:rows,inputs:[['Exercise',ex],['Load ('+u+')',w],['Reps',reps]].concat(bm>0?[['Body mass ('+u+')',bm]]:[]),
       method:'Repetitions-to-fatigue test. 1RM estimated with seven published equations and averaged. '+(reps===1?'A single repetition is already a 1RM, so every equation returns the load lifted.':''),
@@ -353,11 +353,353 @@ CALC.bmr={name:'BMR and daily energy calculator',unit:'kcal/day',main:'Basal met
   }
 };
 
+/* ───────────────────────── Phase 2: normative data ───────────────────────── */
+/* Tomkinson GR et al. (2018) Br J Sports Med 52:1445-1456. European Eurofit centiles, ages 9-17. */
+N.eurGrip={
+  m:{9:[8.6,10.1,11.9,13.2,14.3,15.3,16.4,17.5,18.8,20.6,22.1],10:[9.5,11.1,13.0,14.5,15.7,16.8,18.0,19.2,20.6,22.6,24.2],11:[10.8,12.6,14.8,16.4,17.7,19.0,20.3,21.6,23.2,25.4,27.2],12:[13.1,15.2,17.7,19.6,21.2,22.6,24.1,25.7,27.6,30.1,32.3],13:[16.9,19.4,22.5,24.7,26.6,28.4,30.2,32.1,34.3,37.4,39.9],14:[21.6,24.5,27.9,30.4,32.6,34.6,36.6,38.7,41.2,44.7,47.6],15:[25.9,28.9,32.5,35.2,37.4,39.5,41.6,43.9,46.5,50.1,53.2],16:[29.1,32.1,35.8,38.5,40.7,42.9,45.0,47.2,49.9,53.6,56.7],17:[31.3,34.3,38.0,40.6,42.9,45.0,47.1,49.4,52.1,55.7,58.8]},
+  f:{9:[7.2,8.7,10.4,11.6,12.6,13.6,14.6,15.6,16.8,18.5,19.9],10:[8.0,9.6,11.5,12.9,14.1,15.2,16.3,17.5,18.8,20.7,22.3],11:[9.4,11.2,13.4,14.9,16.3,17.5,18.8,20.1,21.7,23.9,25.6],12:[12.0,13.9,16.2,17.9,19.3,20.6,21.9,23.3,25.0,27.3,29.1],13:[16.1,18.0,20.3,21.9,23.3,24.6,25.9,27.3,29.0,31.2,33.1],14:[18.5,20.4,22.7,24.3,25.7,27.1,28.4,29.8,31.4,33.7,35.6],15:[19.1,21.1,23.5,25.2,26.7,28.0,29.4,30.8,32.5,34.9,36.8],16:[19.3,21.2,23.6,25.4,26.9,28.2,29.6,31.1,32.8,35.2,37.2],17:[19.4,21.4,23.8,25.5,27.0,28.4,29.8,31.3,33.0,35.5,37.4]}
+};
+/* Eurofit sit-and-reach (cm), where 15 cm = reaching the toes. */
+N.eurSR={
+  m:{9:[6.0,8.1,10.7,12.7,14.4,16.0,17.6,19.4,21.4,24.3,26.8],10:[6.0,8.1,10.8,12.7,14.4,16.1,17.7,19.4,21.5,24.5,26.9],11:[6.0,8.1,10.8,12.7,14.4,16.1,17.7,19.4,21.5,24.5,26.9],12:[6.0,8.2,10.8,12.8,14.5,16.1,17.8,19.6,21.7,24.6,27.1],13:[6.1,8.3,11.1,13.1,14.8,16.5,18.2,20.0,22.2,25.2,27.7],14:[6.7,9.1,12.1,14.3,16.2,18.0,19.9,21.9,24.2,27.5,30.3],15:[7.7,10.3,13.7,16.1,18.3,20.3,22.4,24.6,27.2,30.9,34.0],16:[8.4,11.1,14.6,17.1,19.3,21.4,23.6,25.9,28.6,32.4,35.6],17:[9.1,11.9,15.5,18.1,20.4,22.6,24.8,27.2,30.0,33.9,37.2]},
+  f:{9:[7.9,10.2,13.1,15.2,16.9,18.6,20.3,22.1,24.2,27.2,29.6],10:[8.5,10.8,13.7,15.7,17.5,19.2,20.9,22.7,24.8,27.7,30.1],11:[9.4,11.7,14.5,16.6,18.4,20.1,21.7,23.5,25.6,28.6,31.0],12:[10.6,12.9,15.8,17.9,19.7,21.4,23.1,24.9,27.1,30.0,32.5],13:[11.9,14.4,17.3,19.5,21.3,23.1,24.8,26.7,28.9,31.9,34.4],14:[13.1,15.6,18.6,20.8,22.7,24.5,26.3,28.2,30.4,33.5,36.1],15:[13.9,16.4,19.5,21.7,23.6,25.4,27.2,29.1,31.3,34.4,37.0],16:[14.4,16.9,20.0,22.2,24.1,25.9,27.6,29.5,31.8,34.9,37.5],17:[14.7,17.2,20.3,22.5,24.4,26.1,27.9,29.8,32.1,35.2,37.8]}
+};
+/* Dodds RM et al. (2014) PLoS ONE 9(12):e113637 (CC BY). Grip strength centiles 10,25,50,75,90 (kg) by age. */
+N.doddsP=[10,25,50,75,90];
+N.dodds={
+  m:{5:[6,7,8,9,10],10:[12,15,17,20,22],15:[21,25,29,33,38],20:[30,35,40,46,52],25:[36,41,48,55,61],30:[38,44,51,58,64],35:[39,45,51,58,64],40:[38,44,50,57,63],45:[36,42,49,56,61],50:[35,41,48,54,60],55:[34,40,47,53,59],60:[33,39,45,51,56],65:[31,37,43,48,53],70:[29,34,39,44,49],75:[26,31,35,41,45],80:[23,27,32,37,42],85:[19,24,29,33,38],90:[16,20,25,29,33]},
+  f:{5:[6,7,8,9,10],10:[12,14,16,19,21],15:[17,20,24,27,30],20:[21,24,28,32,36],25:[23,26,30,35,38],30:[24,27,31,35,39],35:[23,27,31,35,39],40:[23,27,31,35,39],45:[22,26,30,34,38],50:[21,25,29,33,37],55:[19,23,28,32,35],60:[18,22,27,31,34],65:[17,21,25,29,33],70:[16,20,24,27,31],75:[14,18,21,25,28],80:[13,16,19,23,26],85:[11,14,17,20,23],90:[9,11,14,17,20]}
+};
+function doddsAt(sex,age){
+  var a=clamp(age,5,90);if(a>=18&&a<20)a=20;var lo=Math.floor(a/5)*5,hi=Math.min(90,lo+5),A=N.dodds[sex][lo],B=N.dodds[sex][hi];
+  if(lo===hi)return A.slice();var f=(a-lo)/5;return A.map(function(v,i){return v+(B[i]-v)*f;});
+}
+
+/* ───────────────────────── Phase 2: charts ───────────────────────── */
+/* Value on a scale of labelled bands. bands:[{lo,hi,t,col}] lo/hi are the drawn domain limits of each band. */
+function bandChart(v,bands,lab,dp){
+  var W=CW,H=118,L=16,R=16,w=W-L-R,y=38,h=24,s='',mn=bands[0].lo,mx=bands[bands.length-1].hi;
+  var X=function(x){return L+w*(clamp(x,mn,mx)-mn)/(mx-mn);};
+  bands.forEach(function(b,i){var a=X(b.lo),c=X(b.hi),fs=CW<480?9.5:11;s+='<rect x="'+r(a,1)+'" y="'+y+'" width="'+r(Math.max(1,c-a-2),1)+'" height="'+h+'" rx="4" fill="'+b.col+'"/>';
+    if(c-a>b.t.length*fs*0.56+4)s+=t((a+c)/2,y+h+(i%2&&CW<480?28:16),b.t,{size:fs,anchor:'middle',fill:C.dim});
+    else if(c-a>18)s+=t((a+c)/2,y+h+(i%2?30:16),b.t,{size:fs,anchor:'middle',fill:C.dim});
+    if(b.lo>mn)s+=t(a,y-5,fmt(b.lo,dp),{size:10,anchor:'middle',fill:C.dim});});
+  var x=X(v);s+='<path d="M'+x+' '+(y-2)+' l-7 -12 h14z" fill="'+C.you+'"/><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+h)+'" stroke="'+C.you+'" stroke-width="3"/>';
+  s+=t(clamp(x,60,W-60),14,lab,{size:12,anchor:'middle',weight:800,fill:C.you});
+  return svg(W,H,lab+' on a scale of '+bands.map(function(b){return b.t;}).join(', '),s);
+}
+/* General centile curves. o={xs,p10,p50,p90,lo,hi,you:{x,y},xlab,ylab,group,bandLab} */
+function curve2(o){
+  var W=CW,H=300,L=44,R=CW<480?40:56,T=44,B=40,w=W-L-R,h=H-T-B,xs=o.xs,x0=xs[0],x1=xs[xs.length-1];
+  var max=0;o.p90.concat([o.you.y]).forEach(function(v){max=Math.max(max,v);});max*=1.1;
+  var X=function(a){return L+w*(a-x0)/(x1-x0);},Y=function(v){return T+h-h*v/max;},s='';
+  var step=max>120?40:max>60?20:max>30?10:5;for(var g=0;g<=max;g+=step){s+='<line x1="'+L+'" y1="'+Y(g)+'" x2="'+(L+w)+'" y2="'+Y(g)+'" style="stroke:'+C.grid+'"/>'+t(L-8,Y(g)+4,g,{size:10,anchor:'end',fill:C.dim});}
+  var lstep=xs.length>12?2:1;xs.forEach(function(a,i){if(i%lstep===0||i===xs.length-1)s+=t(X(a),T+h+16,a,{size:10,anchor:'middle',fill:C.dim});});
+  s+=t(L+w/2,H-6,o.xlab||'Age (years)',{size:11,anchor:'middle',fill:C.dim});
+  s+='<text transform="translate(13 '+(T+h/2)+') rotate(-90)" style="fill:'+C.dim+'" font-size="11" text-anchor="middle">'+esc(o.ylab)+'</text>';
+  var area='';xs.forEach(function(a,i){area+=(i?'L':'M')+r(X(a),1)+' '+r(Y(o.hi[i]),1);});xs.slice().reverse().forEach(function(a,j){area+='L'+r(X(a),1)+' '+r(Y(o.lo[xs.length-1-j]),1);});
+  s+='<path d="'+area+'Z" fill="rgba(179,139,255,.16)"/>';
+  [[o.p10,'P10',C.dim,1],[o.p50,'P50',C.line,0],[o.p90,'P90',C.dim,1]].forEach(function(c){var d='';xs.forEach(function(a,i){d+=(i?'L':'M')+r(X(a),1)+' '+r(Y(c[0][i]),1);});s+='<path d="'+d+'" fill="none" style="stroke:'+c[2]+'" stroke-width="'+(c[3]?1.5:2.5)+'"'+(c[3]?' stroke-dasharray="4 4"':'')+'/>'+t(X(x1)+6,Y(c[0][xs.length-1])+4,c[1],{size:10.5,fill:c[2],weight:700});});
+  var lg=T-26;s+='<line x1="'+L+'" y1="'+lg+'" x2="'+(L+18)+'" y2="'+lg+'" style="stroke:'+C.line+'" stroke-width="2.5"/>'+t(L+22,lg+4,'Median',{size:11,fill:C.dim});
+  s+='<rect x="'+(L+78)+'" y="'+(lg-5)+'" width="16" height="10" fill="rgba(179,139,255,.3)"/>'+t(L+98,lg+4,o.bandLab||'Middle 60%',{size:11,fill:C.dim});
+  s+='<circle cx="'+(L+176)+'" cy="'+lg+'" r="5" fill="'+C.you+'"/>'+t(L+185,lg+4,'You',{size:11,fill:C.dim});
+  var ya=clamp(o.you.x,x0,x1);s+='<circle cx="'+X(ya)+'" cy="'+Y(o.you.y)+'" r="7" fill="'+C.you+'" stroke="#0E0A24" stroke-width="2"/>';
+  return svg(W,H,'Centile curves for '+o.group+' with your result plotted',s);
+}
+function curveFromTable(tbl,ages,iLo,iHi){var o={xs:ages,p10:[],p50:[],p90:[],lo:[],hi:[]};ages.forEach(function(a){var v=tbl[a];o.p10.push(v[1]);o.p50.push(v[5]);o.p90.push(v[9]);o.lo.push(v[iLo]);o.hi.push(v[iHi]);});return o;}
+/* Class comparison: each value as a dot, you highlighted. */
+function classChart(vals,you,better,unit,dp){
+  var W=CW,H=120,L=24,R=24,w=W-L-R,y=62,s='',all=vals.concat([you]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*0.08||Math.abs(mx)*0.05||1;mn-=pad;mx+=pad;
+  var X=function(v){return L+w*(v-mn)/(mx-mn);},mean=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+  s+='<line x1="'+L+'" y1="'+y+'" x2="'+(L+w)+'" y2="'+y+'" style="stroke:'+C.grid+'" stroke-width="2"/>';
+  var seen={};vals.forEach(function(v){var k=r(X(v),0),n=seen[k]=(seen[k]||0)+1;s+='<circle cx="'+X(v)+'" cy="'+(y-(n-1)*9)+'" r="5" fill="'+C.line+'" opacity=".85"/>';});
+  s+='<line x1="'+X(mean)+'" y1="'+(y-34)+'" x2="'+X(mean)+'" y2="'+(y+12)+'" style="stroke:'+C.acc+'" stroke-width="2" stroke-dasharray="4 3"/>'+t(clamp(X(mean),40,W-40),y+28,'Class mean '+fmt(mean,dp),{size:11,anchor:'middle',fill:C.acc});
+  s+='<circle cx="'+X(you)+'" cy="'+y+'" r="8" fill="'+C.you+'" stroke="#0E0A24" stroke-width="2"/>'+t(clamp(X(you),30,W-30),y-40,'You: '+fmt(you,dp),{size:12,anchor:'middle',weight:800,fill:C.you});
+  s+=t(L,H-6,(better==='low'?'Faster / better ←':'')+fmt(mn+pad,dp),{size:10,fill:C.dim});s+=t(L+w,H-6,fmt(mx-pad,dp)+(better==='high'?' → better':''),{size:10,fill:C.dim,anchor:'end'});
+  return svg(W,H,'Class results with your result highlighted',s);
+}
+var BC={red:'#7F1D1D',orange:'#9A3412',slate:'#3F3F77',green:'#065F46',green2:'#047857',amber:'#92400E'};
+function pctRating(o){return rating(o.p);}
+
+/* Youth (Eurofit) or adult (Dodds) comparison for grip strength. */
+function gripRef(g,age,sex){
+  if(age>=9&&age<=17){var a=Math.floor(age),vs=N.eurGrip[sex][a],o=pctFrom(g,P11,vs);var grp=(sex==='f'?'girls':'boys')+' aged '+a;
+    return {o:o,group:grp,p50:vs[5],src:'tomk18',chart:curve2(Object.assign(curveFromTable(N.eurGrip[sex],[9,10,11,12,13,14,15,16,17],2,8),{you:{x:a,y:g},ylab:'Grip strength (kg)',group:grp}))};}
+  var vs2=doddsAt(sex,age),o2=pctFrom(g,N.doddsP,vs2),xs=[],p10=[],p50=[],p90=[],lo=[],hi=[];
+  for(var x=20;x<=90;x+=5){var v=N.dodds[sex][x];xs.push(x);p10.push(v[0]);lo.push(v[1]);p50.push(v[2]);hi.push(v[3]);p90.push(v[4]);}
+  var grp2=(sex==='f'?'women':'men')+' aged '+(age<20?'20 (used for ages 18\u201319)':Math.floor(age));
+  return {o:o2,group:grp2,p50:vs2[2],src:'dodds',chart:curve2({xs:xs,p10:p10,p50:p50,p90:p90,lo:lo,hi:hi,bandLab:'Middle 50%',you:{x:Math.max(20,age),y:g},ylab:'Grip strength (kg)',group:grp2})};
+}
+function minsec(m){var mm=Math.floor(m),ss=Math.round((m-mm)*60);if(ss===60){mm++;ss=0;}return mm+':'+(ss<10?'0':'')+ss;}
+function parseList(s){return String(s||'').split(/[\s,;]+/).map(function(x){return parseFloat(x);}).filter(function(x){return isFinite(x);});}
+
+/* ───────────────────────── Phase 2: calculators ───────────────────────── */
+var HSB=[{lo:40,hi:55,t:'Poor',col:BC.red},{lo:55,hi:65,t:'Low average',col:BC.orange},{lo:65,hi:80,t:'High average',col:BC.slate},{lo:80,hi:90,t:'Good',col:BC.green},{lo:90,hi:110,t:'Excellent',col:BC.green2}];
+CALC.harvard={name:'Harvard step test',unit:'',main:'Fitness index',dp:1,group:{better:'high',label:'fitness index'},
+  init:function(){var s=$('fl-form');if(!s)return;var u=function(){var lng=sel('fl-form')==='long';document.querySelectorAll('[data-long]').forEach(function(e){e.hidden=!lng;});};s.addEventListener('change',u);u();},
+  compute:function(){
+    var d=val('fl-dur'),lng=sel('fl-form')==='long',p1=val('fl-p1'),p2=val('fl-p2'),p3=val('fl-p3');
+    if(!(d>=10&&d<=300))return {err:'Enter how long you stepped, from 10 to 300 seconds (5 minutes is the full test).'};
+    if(!(p1>=20&&p1<=120))return {err:'Enter the 30-second pulse count from 1 to 1.5 minutes after stopping (usually 30 to 90 beats).'};
+    if(lng&&(!(p2>=20&&p2<=120)||!(p3>=20&&p3<=120)))return {err:'Enter all three 30-second pulse counts for the long form.'};
+    var sum=lng?p1+p2+p3:p1,fi=lng?100*d/(2*sum):100*d/(5.5*p1),fiR=r(fi,1);
+    var b=null;HSB.forEach(function(x){if(fiR>=x.lo&&(fiR<x.hi||x.hi===110))b=x;});if(fiR>=110)b=HSB[4];if(fiR<55)b=HSB[0];
+    var rt=lng?{t:b.t,c:b===HSB[0]?'q1':b===HSB[1]?'q2':b===HSB[2]?'q3':b===HSB[3]?'q4':'q5'}:null;
+    var rows=[['Time stepping',fmt(d,0)+' s ('+minsec(d/60)+')'],['Pulse count 1–1.5 min',fmt(p1,0)+' beats (about '+fmt(p1*2,0)+' bpm)']];
+    if(lng){rows.push(['Pulse count 2–2.5 min',fmt(p2,0)+' beats']);rows.push(['Pulse count 3–3.5 min',fmt(p3,0)+' beats']);rows.push(['Sum of the three counts',fmt(sum,0)+' beats']);}
+    rows.push(['Fitness index ('+(lng?'long':'short')+' form)',fmt(fi,1)]);if(rt)rows.push(['Rating (Brouha classification)',rt.t]);
+    return {main:fi,mainTxt:fmt(fi,1),unit:'',rating:rt,gv:fi,
+      chart:lng?bandChart(fi,HSB,'Fitness index '+fmt(fi,1),0):'',
+      ptxt:lng?'A fitness index of '+fmt(fi,1)+' is rated '+rt.t.toLowerCase()+' on the classification usually attributed to Brouha (1943), developed with young men. A faster heart rate recovery gives smaller pulse counts and a higher index. Some textbooks use a different scale, so state which one you use.':'The short form uses only the first pulse count, so its index is not on the same scale as the long form and the long-form ratings do not apply. Use it to compare your own attempts or a class.',
+      rows:rows,inputs:[['Form',lng?'long':'short'],['Duration (s)',d],['Pulse 1–1.5 min',p1]].concat(lng?[['Pulse 2–2.5 min',p2],['Pulse 3–3.5 min',p3]]:[]),
+      method:'Harvard step test. Fitness index = 100 × duration (s) ÷ '+(lng?'(2 × sum of three 30-second recovery pulse counts)':'(5.5 × 30-second pulse count at 1–1.5 min)')+' (Brouha, 1943).',
+      refs:['brouha'],short:'FI '+fmt(fi,1)};
+  }
+};
+
+CALC.queens={name:'Queens College step test',unit:'mL/kg/min',main:'VO₂max estimate',dp:1,group:{better:'high',label:'VO₂max'},
+  compute:function(){
+    var sex=sel('fl-sex'),age=val('fl-age'),mode=sel('fl-hrmode'),x=val('fl-hr'),hr=mode==='c15'?x*4:x;
+    if(!(age>=9&&age<=90))return {err:'Enter an age from 9 to 90.'};
+    if(!(hr>=80&&hr<=220))return {err:mode==='c15'?'Enter the number of beats you counted in 15 seconds (usually 25 to 50).':'Enter a recovery heart rate between 80 and 220 bpm.'};
+    var ageI=Math.floor(age),vo2=sex==='f'?65.81-0.1847*hr:111.33-0.42*hr;
+    if(vo2<10)return {err:'That heart rate gives an estimate below 10 mL/kg/min, which is outside the equation’s range. Check the count.'};
+    var R=vo2Ref(vo2,ageI,sex),rt=rating(R.o.p);
+    var chart=stripChart(R.o.p,(R.o.below?'< ':R.o.above?'> ':'')+ord(R.o.p)+' percentile')+(R.kind==='normal'?bellChart(R.mu,R.sd,vo2,'mL/kg/min',R.group):curveChart(N.srtVO2[sex],ageI,vo2,'VO₂ (mL/kg/min)',R.group));
+    return {main:vo2,mainTxt:fmt(vo2,1),unit:'mL/kg/min',rating:rt,gv:vo2,chart:chart,
+      ptxt:'Your estimated VO₂max of '+fmt(vo2,1)+' mL/kg/min is '+pctText(R.o)+' for '+R.group+'. '+R.note+' The equations come from college-age adults, so they are less accurate for children and older adults.',
+      rows:[['Recovery heart rate',fmt(hr,0)+' bpm'+(mode==='c15'?' ('+fmt(x,0)+' beats in 15 s × 4)':'')],['Step rate used',sex==='f'?'22 steps per minute (women)':'24 steps per minute (men)'],['VO₂max: '+(sex==='f'?'McArdle et al. (1972)':'McArdle, Katch and Katch'),fmt(vo2,1)+' mL/kg/min'],['Compared with',R.group],['Rating',rt.t]],
+      inputs:[['Age',ageI],['Sex',sexWord(sex)],['Recovery HR (bpm)',Math.round(hr)]],
+      method:'Queens College step test: 3 minutes on a 41.3 cm step; recovery heart rate counted for 15 s from 5 s after stopping. VO₂max = '+(sex==='f'?'65.81 − 0.1847 × HR (women; McArdle et al., 1972).':'111.33 − 0.42 × HR (men; McArdle, Katch and Katch).'),
+      refs:[sex==='f'?'mcardle72':'katch',R.src],short:fmt(hr,0)+' bpm'};
+  }
+};
+
+CALC.rockport={name:'Rockport one-mile walk test',unit:'mL/kg/min',main:'VO₂max estimate',dp:1,group:{better:'high',label:'VO₂max'},
+  compute:function(){
+    var sex=sel('fl-sex'),age=val('fl-age'),u=sel('fl-wunit'),m=val('fl-mass'),mi=val('fl-min'),se=val('fl-sec')||0,hr=val('fl-hr');
+    if(!(age>=13&&age<=90))return {err:'Enter an age from 13 to 90.'};
+    var lb=u==='lb'?m:m/0.45359237;if(!(lb>=66&&lb<=440))return {err:'Enter a body mass between 30 and 200 kg (66 to 440 lb).'};
+    var T=mi+se/60;if(!(mi>=0&&se>=0&&se<60&&T>=8&&T<=30))return {err:'Enter your walking time in minutes and seconds (between 8 and 30 minutes).'};
+    if(!(hr>=60&&hr<=220))return {err:'Enter your heart rate at the end of the walk (60 to 220 bpm).'};
+    var ageI=Math.floor(age),vo2=132.853-0.0769*lb-0.3877*ageI+6.315*(sex==='f'?0:1)-3.2649*T-0.1565*hr;
+    if(vo2<10)return {err:'Those values give an estimate below 10 mL/kg/min, outside the equation’s range. Check the inputs.'};
+    var R=vo2Ref(vo2,ageI,sex),rt=rating(R.o.p),warn=ageI<30||ageI>69?' The equation was developed on adults aged 30 to 69, so treat this estimate with caution at your age.':'';
+    var chart=stripChart(R.o.p,(R.o.below?'< ':R.o.above?'> ':'')+ord(R.o.p)+' percentile')+(R.kind==='normal'?bellChart(R.mu,R.sd,vo2,'mL/kg/min',R.group):curveChart(N.srtVO2[sex],ageI,vo2,'VO₂ (mL/kg/min)',R.group));
+    return {main:vo2,mainTxt:fmt(vo2,1),unit:'mL/kg/min',rating:rt,gv:vo2,chart:chart,
+      ptxt:'Your estimated VO₂max of '+fmt(vo2,1)+' mL/kg/min is '+pctText(R.o)+' for '+R.group+'. '+R.note+warn,
+      rows:[['Walking time',minsec(T)+' ('+fmt(T,2)+' min)'],['Average walking speed',fmt(1.609344/(T/60),1)+' km/h'],['Heart rate at finish',fmt(hr,0)+' bpm'],['Body mass',fmt(lb*0.45359237,1)+' kg ('+fmt(lb,0)+' lb)'],['VO₂max: Kline et al. (1987)',fmt(vo2,1)+' mL/kg/min'],['Compared with',R.group],['Rating',rt.t]],
+      inputs:[['Age',ageI],['Sex',sexWord(sex)],['Body mass (lb)',r(lb,1)],['Time (min)',r(T,2)],['Finish HR (bpm)',Math.round(hr)]],
+      method:'Rockport one-mile walk. VO₂max = 132.853 − 0.0769 × mass (lb) − 0.3877 × age + 6.315 × sex (1 male, 0 female) − 3.2649 × time (min) − 0.1565 × heart rate (Kline et al., 1987).',
+      refs:['kline',R.src],short:minsec(T)+', '+fmt(hr,0)+' bpm'};
+  }
+};
+
+CALC.vjump={name:'Vertical jump power',unit:'W',main:'Peak power',dp:0,group:{better:'high',label:'jump height (cm)',key:'h'},
+  init:function(){var s=$('fl-vmethod');if(!s)return;var u=function(){var rm=sel('fl-vmethod')==='reach';document.querySelectorAll('[data-reach]').forEach(function(e){e.hidden=!rm;});document.querySelectorAll('[data-height]').forEach(function(e){e.hidden=rm;});};s.addEventListener('change',u);u();},
+  compute:function(){
+    var rm=sel('fl-vmethod')==='reach',h=rm?val('fl-jreach')-val('fl-sreach'):val('fl-jh'),m=val('fl-mass');
+    if(rm&&!(val('fl-sreach')>0&&val('fl-jreach')>0))return {err:'Enter your standing reach and your best jump reach in cm.'};
+    if(!(h>=5&&h<=120))return {err:rm?'Jump reach must be 5 to 120 cm higher than standing reach. Check both values.':'Enter a jump height between 5 and 120 cm.'};
+    if(!(m>=20&&m<=200))return {err:'Enter a body mass between 20 and 200 kg.'};
+    var hm=h/100,sayers=60.7*h+45.3*m-2055,lewis=Math.sqrt(4.9)*m*Math.sqrt(hm)*9.81,v=Math.sqrt(2*9.81*hm),tf=2*v/9.81;
+    if(sayers<=0)return {err:'These values are outside the range of the Sayers equation. Check jump height and body mass.'};
+    var chart='<h3 class="fl-ch">Power estimates compared</h3>'+barChart([{l:'Sayers: peak power',v:sayers,hi:true},{l:'Lewis: average power',v:lewis}],'W',0,'Peak and average power estimates');
+    return {main:sayers,mainTxt:fmt(sayers,0),unit:'W',rating:null,gv:h,chart:chart,
+      ptxt:'Peak power depends on both jump height and body mass, so a heavier person can produce more power from the same jump. Divide by body mass (W/kg) to compare people of different sizes. The Sayers equation was built from squat jumps, so a jump with a countermovement or arm swing gives a slightly higher estimate. There are no reliable published norms for jump power across all ages, so use the class comparison below or track your own attempts.',
+      rows:[['Jump height',fmt(h,1)+' cm'],['Body mass',fmt(m,1)+' kg'],['Peak power: Sayers et al. (1999)',fmt(sayers,0)+' W'],['Relative peak power',fmt(sayers/m,1)+' W/kg'],['Average power: Lewis formula (Mathews and Fox, 1976)',fmt(lewis,0)+' W'],['Take-off velocity (v = √(2gh))',fmt(v,2)+' m/s'],['Time in the air (2v ÷ g)',fmt(tf,2)+' s']],
+      inputs:[['Jump height (cm)',r(h,1)],['Body mass (kg)',m]],
+      method:'Vertical jump. Peak power (W) = 60.7 × jump height (cm) + 45.3 × body mass (kg) − 2055 (Sayers et al., 1999). Lewis average power (W) = √4.9 × mass (kg) × √height (m) × 9.81.',
+      refs:['sayers','foxmathews'],short:fmt(h,1)+' cm, '+fmt(sayers,0)+' W'};
+  }
+};
+
+CALC.sitreach={name:'Sit and reach test',unit:'cm',main:'Sit and reach score',dp:1,group:{better:'high',label:'score (cm)'},
+  init:function(){var b=$('fl-box');if(!b)return;var u=function(){document.querySelectorAll('[data-other]').forEach(function(e){e.hidden=b.value!=='other';});};b.addEventListener('change',u);u();},
+  compute:function(){
+    var bx=sel('fl-box'),sc=val('fl-score'),toes=bx==='other'?val('fl-toes'):parseFloat(bx),age=val('fl-age'),sex=sel('fl-sex');
+    if(!(toes>=0&&toes<=60))return {err:'Enter where your toes sit on the scale, in cm (0 to 60).'};
+    if(!(sc>=-40&&sc<=100))return {err:'Enter your best reach in cm, as read from your box (between −40 and 100).'};
+    if(!(age>=9&&age<=90))return {err:'Enter an age from 9 to 90.'};
+    var ageI=Math.floor(age),eu=sc-toes+15,past=sc-toes,chart='',ptxt,rt=null;
+    var rows=[['Your reading',fmt(sc,1)+' cm (toes at '+fmt(toes,0)+' cm on this box)'],['Distance past your toes',(past>=0?fmt(past,1)+' cm beyond':fmt(-past,1)+' cm short of')+' your toes'],['Eurofit-scale score (toes = 15 cm)',fmt(eu,1)+' cm']];
+    if(ageI<=17){var vs=N.eurSR[sex][ageI],o=pctFrom(eu,P11,vs),grp=(sex==='f'?'girls':'boys')+' aged '+ageI;rt=rating(o.p);
+      chart=stripChart(o.p,(o.below?'< ':o.above?'> ':'')+ord(o.p)+' percentile')+curve2(Object.assign(curveFromTable(N.eurSR[sex],[9,10,11,12,13,14,15,16,17],2,8),{you:{x:ageI,y:eu},ylab:'Sit and reach (cm, toes = 15)',group:grp}));
+      ptxt='On the Eurofit scale your score of '+fmt(eu,1)+' cm is '+pctText(o)+' for '+grp+' across Europe (Tomkinson et al., 2018). The median is '+fmt(vs[5],1)+' cm.';
+      rows.push(['Compared with',grp]);rows.push(['Rating',rt.t]);}
+    else ptxt='The large European norms used here cover ages 9 to 17. There is no comparable open dataset for adults, so use the class comparison below or track your own attempts. Always compare scores taken on the same box.';
+    return {main:eu,mainTxt:fmt(eu,1),unit:'cm',rating:rt,gv:eu,chart:chart,ptxt:ptxt,rows:rows,
+      inputs:[['Age',ageI],['Sex',sexWord(sex)],['Reading (cm)',sc],['Toes at (cm)',toes]],
+      method:'Sit and reach test. Score converted to the Eurofit scale, where reaching the toes scores 15 cm.',
+      refs:ageI<=17?['eurofit','tomk18']:['eurofit'],short:fmt(eu,1)+' cm'};
+  }
+};
+
+CALC.grip={name:'Grip strength test',unit:'kg',main:'Grip strength',dp:1,group:{better:'high',label:'grip (kg)'},
+  compute:function(){
+    var g=val('fl-grip'),age=val('fl-age'),sex=sel('fl-sex'),bm=val('fl-bm');
+    if(!(g>=2&&g<=120))return {err:'Enter your best grip score in kg (2 to 120).'};
+    if(!(age>=9&&age<=90))return {err:'Enter an age from 9 to 90.'};
+    var ageI=Math.floor(age),R=gripRef(g,ageI,sex),rt=rating(R.o.p);
+    var rows=[['Best grip',fmt(g,1)+' kg'],['Compared with',R.group],['Median for this group',fmt(R.p50,1)+' kg'],['Rating',rt.t]];
+    if(bm>0)rows.splice(1,0,['Relative grip (grip ÷ body mass)',fmt(g/bm,2)+' kg per kg']);
+    return {main:g,mainTxt:fmt(g,1),unit:'kg',rating:rt,gv:g,
+      chart:stripChart(R.o.p,(R.o.below?'< ':R.o.above?'> ':'')+ord(R.o.p)+' percentile')+R.chart,
+      ptxt:'Your grip of '+fmt(g,1)+' kg is '+pctText(R.o)+' for '+R.group+(R.src==='dodds'?' in a combined analysis of 12 British studies (Dodds et al., 2014), which reports centiles from the 10th to the 90th.':' across Europe (Tomkinson et al., 2018).'),
+      rows:rows,inputs:[['Age',ageI],['Sex',sexWord(sex)],['Grip (kg)',g]].concat(bm>0?[['Body mass (kg)',bm]]:[]),
+      method:'Handgrip dynamometer: best of the attempts with the stronger hand.',
+      refs:[R.src],short:fmt(g,1)+' kg'};
+  }
+};
+
+CALC.illinois={name:'Illinois agility run test',unit:'s',main:'Time',dp:2,group:{better:'low',label:'time (s)'},
+  compute:function(){
+    var tm=val('fl-time'),tm2=val('fl-time2');
+    if(!(tm>=10&&tm<=40))return {err:'Enter your time in seconds (between 10 and 40).'};
+    if(!isNaN(tm2)&&!(tm2>=10&&tm2<=40))return {err:'Your second time should be between 10 and 40 seconds, or leave it blank.'};
+    var best=isNaN(tm2)?tm:Math.min(tm,tm2),rows=[['Best time',fmt(best,2)+' s']];
+    if(!isNaN(tm2)){rows.push(['Attempt 1',fmt(tm,2)+' s']);rows.push(['Attempt 2',fmt(tm2,2)+' s']);rows.push(['Difference between attempts',fmt(Math.abs(tm-tm2),2)+' s']);}
+    return {main:best,mainTxt:fmt(best,2),unit:'s',rating:null,gv:best,chart:'',
+      ptxt:'A lower time is better. There are no large, recent open norms for the Illinois test, so this calculator does not give a rating. Compare with your class below, or save attempts to track progress.'+(!isNaN(tm2)?' Two attempts '+fmt(Math.abs(tm-tm2),2)+' s apart: as a rough rule of thumb, attempts within about 0.3 s of each other suggest '+(Math.abs(tm-tm2)<=0.3?'good':'less good')+' consistency.':''),
+      rows:rows,inputs:[['Attempt 1 (s)',tm]].concat(isNaN(tm2)?[]:[['Attempt 2 (s)',tm2]]),
+      method:'Illinois agility run test (10 m × 5 m course with four centre cones). Best time recorded.',
+      refs:['getchell'],short:fmt(best,2)+' s'};
+  }
+};
+
+CALC.sprint={name:'Sprint speed test',unit:'s',main:'Sprint time',dp:2,group:{better:'low',label:'time (s)'},
+  compute:function(){
+    var tm=val('fl-time'),d=val('fl-dist'),hand=sel('fl-timing')==='hand';
+    if(!(d>=5&&d<=200))return {err:'Enter the sprint distance in metres (5 to 200).'};
+    if(!(tm>0)||d/tm>12.5||d/tm<2)return {err:'Enter your time in seconds. That time gives an impossible average speed for '+fmt(d,0)+' m.'};
+    var v=d/tm,items=[{l:'You ('+fmt(d,0)+' m)',v:v,hi:true},{l:'Men’s 100 m world record',v:100/9.58},{l:'Women’s 100 m world record',v:100/10.49}];
+    return {main:tm,mainTxt:fmt(tm,2),unit:'s',rating:null,gv:tm,
+      chart:'<h3 class="fl-ch">Average speed compared</h3>'+barChart(items,'m/s',2,'Average speed compared with 100 m world records'),
+      ptxt:'Your average speed was '+fmt(v,2)+' m/s ('+fmt(v*3.6,1)+' km/h). The world-record bars are averages over 100 m including the start, so they are a fun benchmark rather than a norm.'+(hand?' Hand timing usually gives faster times than electronic timing, because the timer reacts late to the start, so compare hand times only with hand times.':''),
+      rows:[['Distance',fmt(d,0)+' m'],['Time',fmt(tm,2)+' s ('+(hand?'hand':'electronic')+' timing)'],['Average speed',fmt(v,2)+' m/s'],['Average speed',fmt(v*3.6,1)+' km/h ('+fmt(v*2.236936,1)+' mph)']],
+      inputs:[['Distance (m)',d],['Time (s)',tm],['Timing',hand?'hand':'electronic']],
+      method:'Sprint test. Average speed = distance ÷ time.',
+      refs:['bolt','flojo'],short:fmt(d,0)+' m in '+fmt(tm,2)+' s'};
+  }
+};
+
+CALC.ruler={name:'Ruler drop test',unit:'ms',main:'Reaction time',dp:0,group:{better:'low',label:'reaction time (ms)'},
+  compute:function(){
+    var xs=parseList($('fl-catches')&&$('fl-catches').value);
+    if(!xs.length)return {err:'Enter the distance the ruler fell before you caught it, in cm. Separate several catches with commas or spaces.'};
+    if(xs.some(function(x){return x<0||x>100;}))return {err:'Each catch should be between 0 and 100 cm.'};
+    if(xs.length>20)return {err:'Enter up to 20 catches.'};
+    var g=9.81,tms=xs.map(function(d){return Math.sqrt(2*d/100/g)*1000;}),mean=xs.reduce(function(a,b){return a+b;},0)/xs.length,tMean=tms.reduce(function(a,b){return a+b;},0)/tms.length,best=Math.min.apply(null,xs);
+    var W=CW,H=250,L=48,R=20,T=16,B=40,w=W-L-R,h=H-T-B,s='',dmax=Math.max(30,Math.ceil(Math.max.apply(null,xs)/10)*10),tmax=Math.sqrt(2*dmax/100/g)*1000;
+    var X=function(d){return L+w*d/dmax;},Y=function(tt){return T+h-h*tt/tmax;},d='';
+    for(var i=0;i<=60;i++){var dd=dmax*i/60;d+=(i?'L':'M')+r(X(dd),1)+' '+r(Y(Math.sqrt(2*dd/100/g)*1000),1);}
+    for(var k=0;k<=4;k++){var tv=tmax*k/4;s+='<line x1="'+L+'" y1="'+Y(tv)+'" x2="'+(L+w)+'" y2="'+Y(tv)+'" style="stroke:'+C.grid+'"/>'+t(L-8,Y(tv)+4,fmt(tv,0),{size:10,anchor:'end',fill:C.dim});}
+    for(k=0;k<=dmax;k+=10)s+=t(X(k),T+h+16,k,{size:10,anchor:'middle',fill:C.dim});
+    s+=t(L+w/2,H-6,'Distance fallen (cm)',{size:11,anchor:'middle',fill:C.dim})+'<text transform="translate(13 '+(T+h/2)+') rotate(-90)" style="fill:'+C.dim+'" font-size="11" text-anchor="middle">Reaction time (ms)</text>';
+    s+='<path d="'+d+'" fill="none" style="stroke:'+C.line+'" stroke-width="2.5"/>';
+    xs.forEach(function(x,j){s+='<circle cx="'+X(x)+'" cy="'+Y(tms[j])+'" r="6" fill="'+C.you+'" stroke="#0E0A24" stroke-width="2"/>';});
+    var chart='<h3 class="fl-ch">Distance fallen and reaction time</h3>'+svg(W,H,'Curve of reaction time against distance fallen, with your catches marked',s);
+    var rows=[['Number of catches',xs.length],['Mean distance',fmt(mean,1)+' cm'],['Mean reaction time (average of each catch)',fmt(tMean,0)+' ms ('+fmt(tMean/1000,3)+' s)'],['Best catch',fmt(best,1)+' cm = '+fmt(Math.sqrt(2*best/100/g)*1000,0)+' ms']];
+    if(xs.length>1){var sd=Math.sqrt(xs.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(xs.length-1));rows.push(['Spread of catches (SD)',fmt(sd,1)+' cm']);}
+    return {main:tMean,mainTxt:fmt(tMean,0),unit:'ms',rating:null,gv:tMean,chart:chart,
+      ptxt:'The ruler falls faster and faster under gravity, so distance does not rise in step with time: a catch at 20 cm is about 202 ms, but 5 cm is already about 101 ms. Average several catches, because a single catch is easily affected by guessing. There are no reliable published norms for this simple test, so compare with your class below.',
+      rows:rows,inputs:[['Catches (cm)',xs.join(' ')]],
+      method:'Ruler drop test. Reaction time for each catch t = √(2d ÷ g), with d in metres and g = 9.81 m/s², then averaged.',
+      refs:[],short:fmt(mean,1)+' cm'};
+  }
+};
+
+function hw(){var imp=sel('fl-units')==='imp',H,W;if(imp){H=(val('fl-ft')*12+(val('fl-in')||0))*2.54;W=(val('fl-st')*14+(val('fl-lb')||0))*0.45359237;}else{H=val('fl-cm');W=val('fl-kg');}return {H:H,W:W,imp:imp};}
+function unitsInit(){var s=$('fl-units');if(!s)return;var u=function(){var imp=sel('fl-units')==='imp';document.querySelectorAll('[data-u]').forEach(function(e){e.hidden=(e.getAttribute('data-u')==='imp')!==imp;});};s.addEventListener('change',u);u();}
+CALC.bmi={name:'Body mass index (BMI)',unit:'kg/m²',main:'BMI',dp:1,init:unitsInit,
+  compute:function(){
+    var age=val('fl-age'),x=hw(),H=x.H,W=x.W,low=$('fl-eth')&&$('fl-eth').checked;
+    if(!(age>=2&&age<=100))return {err:isNaN(age)?'Enter your age first. The results are read differently for under-18s and adults.':'Enter an age from 2 to 100.'};
+    if(!(H>=80&&H<=230))return {err:'Enter a height between 80 and 230 cm (about 2 ft 8 in to 7 ft 7 in).'};
+    if(!(W>=10&&W<=300))return {err:'Enter a body mass between 10 and 300 kg.'};
+    var m=H/100,bmi=W/(m*m),ageI=Math.floor(age),rows=[['Height',fmt(H,1)+' cm'],['Body mass',fmt(W,1)+' kg'],['BMI = mass ÷ height²',fmt(bmi,1)+' kg/m²']];
+    if(ageI<18){
+      return {main:bmi,mainTxt:fmt(bmi,1),unit:'kg/m²',rating:null,chart:'',rows:rows,
+        ptxt:'For children and young people under 18, BMI has to be compared with a centile chart for exact age and sex, because body shape changes as you grow. The adult categories do not apply, so this calculator does not give one. The NHS healthy weight calculator does the centile comparison for you. BMI does not measure body fat, and on its own it says nothing about fitness or health.',
+        inputs:[['Age',ageI],['Height (cm)',r(H,1)],['Mass (kg)',r(W,1)]],method:'BMI = body mass (kg) ÷ height (m)².',refs:['nice246'],short:'BMI '+fmt(bmi,1)};
+    }
+    var cut=low?[18.5,23,27.5]:[18.5,25,30];
+    var bands=[{lo:12,hi:cut[0],t:'Underweight',col:BC.amber},{lo:cut[0],hi:cut[1],t:'Healthy weight',col:BC.green},{lo:cut[1],hi:cut[2],t:'Overweight',col:BC.orange},{lo:cut[2],hi:45,t:'Obesity',col:BC.red}];
+    var bR=r(bmi,1),cat=bR<cut[0]?bands[0]:bR<cut[1]?bands[1]:bR<cut[2]?bands[2]:bands[3];
+    rows.push(['Category (NICE, 2025)',cat.t]);rows.push(['Healthy BMI range for your height',fmt(cut[0]*m*m,1)+'–'+fmt((cut[1]-0.1)*m*m,1)+' kg']);
+    return {main:bmi,mainTxt:fmt(bmi,1),unit:'kg/m²',rating:null,cat:cat.t,chart:bandChart(bmi,bands,'BMI '+fmt(bmi,1),1),rows:rows,
+      ptxt:'A BMI of '+fmt(bmi,1)+' is in the “'+cat.t.toLowerCase()+'” range'+(low?' using the lower thresholds NICE recommends for people from South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean backgrounds':'')+'. BMI does not separate muscle from fat, so muscular athletes often score as overweight without carrying excess fat. NICE recommends using it alongside waist-to-height ratio.',
+      inputs:[['Age',ageI],['Height (cm)',r(H,1)],['Mass (kg)',r(W,1)],['Lower thresholds',low?'yes':'no']],method:'BMI = body mass (kg) ÷ height (m)². Adult categories from NICE NG246 (2025).',refs:['nice246'],short:'BMI '+fmt(bmi,1)};
+  }
+};
+
+CALC.waist={name:'Waist-to-hip and waist-to-height ratio',unit:'',main:'Waist-to-height ratio',dp:2,
+  init:function(){var s=$('fl-wu');if(!s)return;},
+  compute:function(){
+    var u=sel('fl-wu'),k=u==='in'?2.54:1,w=val('fl-waist')*k,hp=val('fl-hip')*k,H=val('fl-height')*k,sex=sel('fl-sex'),age=val('fl-age');
+    if(!(age>=5&&age<=100))return {err:isNaN(age)?'Enter your age first. The results are read differently for under-18s and adults.':'Enter an age from 5 to 100.'};
+    if(!(w>=35&&w<=200))return {err:'Enter your waist measurement ('+(u==='in'?'14 to 79 in':'35 to 200 cm')+').'};
+    if(!(H>=90&&H<=230))return {err:'Enter your height ('+(u==='in'?'35 to 91 in':'90 to 230 cm')+').'};
+    if(!isNaN(hp)&&!(hp>=40&&hp<=220))return {err:'Enter your hip measurement, or leave it blank.'};
+    var ageI=Math.floor(age),whtr=w/H,adult=ageI>=18;
+    var wb=[{lo:0.30,hi:0.40,t:'Below 0.4',col:BC.slate},{lo:0.40,hi:0.50,t:'Healthy',col:BC.green},{lo:0.50,hi:0.60,t:'Increased',col:BC.orange},{lo:0.60,hi:0.80,t:'High',col:BC.red}];
+    var wR=r(whtr,2),wc=wR<0.4?'below 0.4':wR<0.5?'healthy central adiposity':wR<0.6?'increased central adiposity (increased health risk)':'high central adiposity (further increased health risk)';
+    var rows=[['Waist',fmt(w,1)+' cm'],['Height',fmt(H,1)+' cm'],['Waist-to-height ratio',fmt(whtr,2)],['Classification (NICE, 2025)',wc]];
+    var chart='<h3 class="fl-ch">Waist-to-height ratio</h3>'+bandChart(whtr,wb,'Ratio '+fmt(whtr,2),1);
+    var extra='';
+    if(!isNaN(hp)){var whr=w/hp,th=sex==='f'?0.85:0.90;rows.push(['Hip',fmt(hp,1)+' cm']);rows.push(['Waist-to-hip ratio',fmt(whr,2)]);
+      if(adult){rows.push(['WHO threshold for substantially increased risk',(sex==='f'?'0.85 (women)':'0.90 (men)')]);rows.push(['Your waist-to-hip ratio is',r(whr,2)>=th?'at or above this threshold':'below this threshold']);
+        chart+='<h3 class="fl-ch">Waist-to-hip ratio</h3>'+bandChart(whr,[{lo:0.6,hi:th,t:'Below threshold',col:BC.green},{lo:th,hi:1.2,t:'At or above',col:BC.red}],'Ratio '+fmt(whr,2),2);}}
+    if(adult){var c1=sex==='f'?80:94,c2=sex==='f'?88:102;rows.push(['Waist circumference (WHO)',w>=c2?'substantially increased risk (≥'+c2+' cm)':w>=c1?'increased risk (≥'+c1+' cm)':'below the increased-risk level ('+c1+' cm)']);}
+    else extra=' The WHO waist and waist-to-hip thresholds are for adults, so only waist-to-height ratio is classified for under-18s (NICE uses the same bands from age 5).';
+    return {main:whtr,mainTxt:fmt(whtr,2),unit:'',rating:null,chart:chart,rows:rows,
+      ptxt:'Your waist-to-height ratio is '+fmt(whtr,2)+': '+wc+'. A simple guide is to keep your waist to less than half your height. These measures show where fat is stored, which links to health risk more closely than BMI alone.'+(adult?' For adults, NICE applies these bands to people with a BMI below 35.':'')+extra,
+      inputs:[['Age',ageI],['Sex',sexWord(sex)],['Waist (cm)',r(w,1)],['Height (cm)',r(H,1)]].concat(isNaN(hp)?[]:[['Hip (cm)',r(hp,1)]]),
+      method:'Waist-to-height ratio = waist ÷ height (NICE NG246, 2025). Waist-to-hip ratio = waist ÷ hip (WHO, 2011).',refs:['nice246','who2011'],short:'WHtR '+fmt(whtr,2)};
+  }
+};
+
+CALC.skinfold={name:'Skinfold body fat calculator',unit:'%',main:'Estimated body fat',dp:1,
+  init:function(){var m=$('fl-method');var u=function(){var me=sel('fl-method'),sx=sel('fl-sex');document.querySelectorAll('[data-sites]').forEach(function(e){var a=e.getAttribute('data-sites').split(' ');e.hidden=a.indexOf(me+'-'+sx)<0&&a.indexOf(me)<0;});};if(m)m.addEventListener('change',u);var s=$('fl-sex');if(s)s.addEventListener('change',u);u();},
+  compute:function(){
+    var me=sel('fl-method'),sex=sel('fl-sex'),age=val('fl-age'),bm=val('fl-bm'),ageI=Math.floor(age);
+    function sf(id){var v=val(id);return v;}
+    if(!(age>=8&&age<=90))return {err:isNaN(age)?'Enter your age first. The results are read differently for under-18s and adults.':'Enter an age from 8 to 90.'};
+    var sites,eqn,D=NaN,bf,refs,note='';
+    if(me==='jp'){
+      sites=sex==='f'?[['Triceps','fl-tri'],['Suprailiac','fl-supra'],['Thigh','fl-thigh']]:[['Chest','fl-chest'],['Abdomen','fl-abdo'],['Thigh','fl-thigh']];
+      if(ageI<18)return {err:'The Jackson–Pollock equations were developed on adults. For under-18s choose the Slaughter equation.'};
+    }else if(me==='dw'){
+      sites=[['Biceps','fl-bi'],['Triceps','fl-tri'],['Subscapular','fl-sub'],['Suprailiac','fl-supra']];
+      if(ageI<(sex==='f'?16:17))return {err:'Durnin and Womersley measured adults from age '+(sex==='f'?16:17)+'. For younger students choose the Slaughter equation.'};
+    }else{
+      sites=[['Triceps','fl-tri'],['Calf','fl-calf']];
+      if(ageI>17)return {err:'The Slaughter equation is for ages 8 to 17. Choose Jackson–Pollock or Durnin–Womersley for adults.'};
+    }
+    var vals=sites.map(function(s){return sf(s[1]);});
+    for(var i=0;i<vals.length;i++){if(!(vals[i]>=2&&vals[i]<=80))return {err:'Enter the '+sites[i][0].toLowerCase()+' skinfold in mm (2 to 80).'};}
+    var S=vals.reduce(function(a,b){return a+b;},0);
+    if(me==='jp'){D=sex==='f'?1.0994921-0.0009929*S+0.0000023*S*S-0.0001392*ageI:1.10938-0.0008267*S+0.0000016*S*S-0.0002574*ageI;eqn=sex==='f'?'Jackson, Pollock and Ward (1980)':'Jackson and Pollock (1978)';refs=[sex==='f'?'jpw':'jp','siri'];if(ageI>(sex==='f'?55:61))note=' The equation was developed on adults up to age '+(sex==='f'?55:61)+'.';}
+    else if(me==='dw'){var c=sex==='f'?[[16,19,1.1549,0.0678],[20,29,1.1599,0.0717],[30,39,1.1423,0.0632],[40,49,1.1333,0.0612],[50,200,1.1339,0.0645]]:[[17,19,1.1620,0.0630],[20,29,1.1631,0.0632],[30,39,1.1422,0.0544],[40,49,1.1620,0.0700],[50,200,1.1715,0.0779]];var b=band(c,ageI);D=b[2]-b[3]*Math.log(S)/Math.LN10;eqn='Durnin and Womersley (1974), ages '+(b[1]>150?b[0]+'+':b[0]+'–'+b[1]);refs=['dw','siri'];}
+    if(me==='sl'){bf=sex==='f'?0.610*S+5.1:0.735*S+1.0;eqn='Slaughter et al. (1988), triceps + calf';refs=['slaughter','freedman'];}else bf=495/D-450;
+    if(!(bf>0&&bf<70))return {err:'These skinfolds give a result outside the equation’s range. Check each measurement.'};
+    var rows=sites.map(function(s,j){return [s[0]+' skinfold',fmt(vals[j],1)+' mm'];});rows.push(['Sum of skinfolds',fmt(S,1)+' mm']);
+    if(!isNaN(D))rows.push(['Body density',fmt(D,4)+' g/mL']);rows.push(['Body fat ('+eqn+(me==='sl'?'':' + Siri')+')',fmt(bf,1)+'%']);
+    var chart='';
+    if(bm>0){var fm=bm*bf/100;rows.push(['Fat mass',fmt(fm,1)+' kg']);rows.push(['Fat-free mass',fmt(bm-fm,1)+' kg']);chart='<h3 class="fl-ch">Body composition</h3>'+barChart([{l:'Fat-free mass',v:bm-fm,col:C.acc},{l:'Fat mass',v:fm}],'kg',1,'Fat mass and fat-free mass');}
+    return {main:bf,mainTxt:fmt(bf,1),unit:'%',rating:null,chart:chart,rows:rows,
+      ptxt:'Skinfold equations estimate body fat with an error of several percentage points for an individual, and the result depends heavily on the tester’s technique. Use the same tester, sites and equation each time, and focus on change over time rather than a single number.'+(me==='sl'?' Slaughter\u2019s equations have been found to overestimate body fat in children with high skinfold totals (Freedman et al., 2013, who tested the triceps and subscapular version).':'')+note,
+      inputs:[['Age',ageI],['Sex',sexWord(sex)],['Method',eqn]].concat(sites.map(function(s,j){return [s[0]+' (mm)',vals[j]];})),
+      method:me==='sl'?'Slaughter et al. (1988): body fat % = '+(sex==='f'?'0.610 × (triceps + calf) + 5.1':'0.735 × (triceps + calf) + 1.0')+'.':'Body density from '+eqn+'; body fat % = 495 ÷ density − 450 (Siri, 1961).',
+      refs:refs,short:fmt(bf,1)+'% ('+(me==='jp'?'JP3':me==='dw'?'DW4':'Slaughter')+')'};
+  }
+};
+
 /* ───────────────────────── Page wiring ───────────────────────── */
 var root=document.querySelector('[data-fl-calc]');if(!root)return;
 var key=root.getAttribute('data-fl-calc'),K=CALC[key];if(!K)return;
 var REFS={};try{REFS=JSON.parse(($('fl-refs')||{}).textContent||'{}');}catch(e){}
-var last=null,tracked=false;
+var last=null,tracked=false,DP=(K.dp===undefined?1:K.dp);
 function track(a){try{if(window.umami&&umami.track)umami.track('fitness-lab',{calc:key,action:a});}catch(e){}}
 function store(){try{return JSON.parse(localStorage.getItem('sss-fl-'+key)||'[]');}catch(e){return [];}}
 function save(list){try{localStorage.setItem('sss-fl-'+key,JSON.stringify(list.slice(-50)));return true;}catch(e){return false;}}
@@ -373,7 +715,25 @@ function render(){
   $('fl-rows').innerHTML=res.rows.map(function(x){return '<tr><th scope="row">'+esc(x[0])+'</th><td>'+esc(x[1])+'</td></tr>';}).join('');
   $('fl-norm').textContent=res.ptxt;
   $('fl-chart').innerHTML=res.chart;
+  classCompare();
   if(!tracked){tracked=true;track('calculate');}
+}
+function classCompare(){
+  var box=$('fl-class-out'),ta=$('fl-class');if(!box||!ta||!K.group)return;
+  try{localStorage.setItem('sss-fl-class-'+key,ta.value);}catch(e){}
+  if(last)last.classTxt='';
+  var vs=parseList(ta.value);
+  if(!last||last.gv===undefined){box.innerHTML='';return;}
+  if(vs.length<2){box.innerHTML='<p class="fl-muted">Paste at least two class results to see where you rank.</p>';return;}
+  var you=last.gv,lowB=K.group.better==='low',n=vs.length,better=0,eq=0;
+  vs.forEach(function(v){if(Math.abs(v-you)<1e-9)eq++;else if(lowB?v<you:v>you)better++;});
+  var rank=better+1,pc=(n-better-eq+0.5*eq)/n*100,mean=vs.reduce(function(a,b){return a+b;},0)/n;
+  var sd=Math.sqrt(vs.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(n-1)),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);
+  var gdp=K.group.dp===undefined?DP:K.group.dp,lab=K.group.label;
+  var txt='Class comparison ('+lab+'): you '+fmt(you,gdp)+'; class of '+n+': mean '+fmt(mean,gdp)+', SD '+fmt(sd,gdp)+', range '+fmt(mn,gdp)+' to '+fmt(mx,gdp)+'. You would rank '+ord(rank)+' of '+(n+1)+' and score better than '+fmt(pc,0)+'% of the class.';
+  last.classTxt=txt;
+  var cw0=CW;CW=Math.round(clamp(box.clientWidth||640,300,640));var cch=classChart(vs,you,K.group.better,lab,gdp);CW=cw0;
+  box.innerHTML=cch+'<table class="fl-rows"><tbody>'+[['Class results entered',n],['Class mean',fmt(mean,gdp)],['Standard deviation',fmt(sd,gdp)],['Range',fmt(mn,gdp)+' to '+fmt(mx,gdp)],['Your result',fmt(you,gdp)],['Your rank (including you)',ord(rank)+' of '+(n+1)],['Better than',fmt(pc,0)+'% of the class']].map(function(x){return '<tr><th scope="row">'+esc(x[0])+'</th><td>'+esc(String(x[1]))+'</td></tr>';}).join('')+'</tbody></table>';
 }
 function reportText(){
   if(!last)return '';
@@ -381,7 +741,7 @@ function reportText(){
   L.push('Inputs');last.inputs.forEach(function(i){L.push('  '+i[0]+': '+i[1]);});L.push('');
   L.push('Results');L.push('  '+K.main+': '+last.mainTxt+' '+last.unit+(last.rating?' ('+last.rating.t+')':''));
   last.rows.forEach(function(x){L.push('  '+x[0]+': '+x[1]);});L.push('');
-  L.push('Comparison');L.push('  '+last.ptxt);L.push('');L.push('Method');L.push('  '+last.method);L.push('');
+  L.push('Comparison');L.push('  '+last.ptxt);if(last.classTxt)L.push('  '+last.classTxt);L.push('');L.push('Method');L.push('  '+last.method);L.push('');
   L.push('References');last.refs.forEach(function(k){if(REFS[k])L.push('  '+REFS[k]);});
   L.push('');L.push('Calculated at '+location.href.split('#')[0]);
   return L.join('\n');
@@ -398,8 +758,9 @@ function download(){
   var hist=store(),rows=[],head=['Date','Test'].concat(last.inputs.map(function(i){return i[0];})).concat([K.main+' ('+last.unit+')','Rating']);
   rows.push(head);
   hist.forEach(function(h){rows.push([h.d,K.name].concat(h.in||[]).concat([h.v,h.rt||'']));});
-  rows.push([new Date().toISOString().slice(0,10),K.name].concat(last.inputs.map(function(i){return i[1];})).concat([r(last.main,1),last.rating?last.rating.t:'']));
+  rows.push([new Date().toISOString().slice(0,10),K.name].concat(last.inputs.map(function(i){return i[1];})).concat([r(last.main,DP),last.rating?last.rating.t:'']));
   rows.push([]);rows.push(['Detailed results for the latest calculation']);last.rows.forEach(function(x){rows.push([x[0],x[1]]);});
+  if(last.classTxt){rows.push([]);rows.push(['Class comparison',last.classTxt]);}
   rows.push([]);rows.push(['Method',last.method]);last.refs.forEach(function(k){if(REFS[k])rows.push(['Reference',REFS[k]]);});
   var csv='﻿'+rows.map(function(rw){return rw.map(csvCell).join(',');}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='fitness-lab-'+key+'-'+new Date().toISOString().slice(0,10)+'.csv';
@@ -409,9 +770,9 @@ function download(){
 function drawHistory(){
   var box=$('fl-hist');if(!box)return;var h=store();
   if(!h.length){box.innerHTML='<p class="fl-muted">No saved attempts yet. Press <b>Save attempt</b> after a test to track your progress on this device.</p>';return;}
-  var s=h.length>=2?historyChart(h.map(function(x){return {v:x.v,d:x.d.slice(5)};}),K.unit):'';
+  var s=h.length>=2?historyChart(h.map(function(x){return {v:x.v,d:x.d.slice(5)};}),K.unit||K.main):'';
   s+='<div class="fl-table-wrap"><table class="fl-table"><thead><tr><th>Date</th><th>Attempt</th><th>'+esc(K.main)+'</th><th><span class="fl-sr">Delete</span></th></tr></thead><tbody>'+
-    h.map(function(x,i){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.s)+'</td><td>'+fmt(x.v,1)+'</td><td><button type="button" class="fl-del" data-i="'+i+'" aria-label="Delete attempt from '+esc(x.d)+'">×</button></td></tr>';}).reverse().join('')+'</tbody></table></div>'+
+    h.map(function(x,i){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.s)+'</td><td>'+fmt(x.v,DP)+'</td><td><button type="button" class="fl-del" data-i="'+i+'" aria-label="Delete attempt from '+esc(x.d)+'">×</button></td></tr>';}).reverse().join('')+'</tbody></table></div>'+
     '<button type="button" class="fl-btn fl-ghost" id="fl-clear">Clear all saved attempts</button>';
   box.innerHTML=s;
   box.querySelectorAll('.fl-del').forEach(function(b){b.onclick=function(){var l=store();l.splice(+b.getAttribute('data-i'),1);save(l);drawHistory();};});
@@ -426,15 +787,16 @@ $('fl-csv').onclick=download;
 $('fl-print').onclick=function(){if(last){track('print');window.print();}};
 $('fl-save').onclick=function(){
   if(!last)return;var l=store();
-  l.push({d:new Date().toISOString().slice(0,10),s:last.short,v:r(last.main,1),in:last.inputs.map(function(i){return i[1];}),rt:last.rating?last.rating.t:''});
+  l.push({d:new Date().toISOString().slice(0,10),s:last.short,v:r(last.main,DP),in:last.inputs.map(function(i){return i[1];}),rt:last.rating?last.rating.t:''});
   var b=this,o=b.textContent;if(save(l)){b.textContent='Saved ✓';drawHistory();track('save');}else b.textContent='Saving is blocked in this browser';
   setTimeout(function(){b.textContent=o;},1800);
 };
 var pd=$('fl-print-date');if(pd)pd.textContent=today();
 document.querySelectorAll('.fl-today').forEach(function(e){e.textContent=today();});
+var cta=$('fl-class');if(cta){try{cta.value=localStorage.getItem('sss-fl-class-'+key)||'';}catch(e){}cta.addEventListener('input',function(){classCompare();});var cc=$('fl-class-clear');if(cc)cc.onclick=function(){cta.value='';classCompare();};}
 render();drawHistory();
 var lastW=CW,rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var c=$('fl-chart');var w=Math.round(clamp(c&&c.clientWidth?c.clientWidth:640,300,640));if(Math.abs(w-lastW)>24){lastW=w;render();drawHistory();}},150);});
 
 /* Expose for tests. */
-window.SSS_FL={N:N,CALC:CALC,pctFrom:pctFrom,pctNormal:pctNormal,schofield:schofield,HRF:HRF,RMF:RMF};
+window.SSS_FL={N:N,CALC:CALC,pctFrom:pctFrom,pctNormal:pctNormal,schofield:schofield,HRF:HRF,RMF:RMF,doddsAt:doddsAt};
 })();

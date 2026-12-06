@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vertical Jump Power Calculator | Simply Sport Science</title>
+<meta name="description" content="Free vertical jump calculator. Turn jump height and body mass into peak power (Sayers), average power (Lewis) and take-off velocity."/>
+<link rel="icon" href="favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Simply Sport Science"/>
+<meta property="og:title" content="Vertical Jump Power Calculator | Simply Sport Science"/>
+<meta property="og:description" content="Free vertical jump calculator. Turn jump height and body mass into peak power (Sayers), average power (Lewis) and take-off velocity."/>
+<meta property="og:url" content="https://www.simplysportscience.co.uk/calc-vertical-jump-power.html"/>
+<meta property="og:image" content="https://www.simplysportscience.co.uk/og-share-image.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://www.simplysportscience.co.uk/calc-vertical-jump-power.html"/>
+<link rel="stylesheet" href="fitness-lab.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.simplysportscience.co.uk/calc-vertical-jump-power.html#app", "name": "Vertical Jump Power Calculator", "url": "https://www.simplysportscience.co.uk/calc-vertical-jump-power.html", "description": "Free vertical jump calculator. Turn jump height and body mass into peak power (Sayers), average power (Lewis) and take-off velocity.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "inLanguage": "en-GB", "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate power from a vertical jump?", "acceptedAnswer": {"@type": "Answer", "text": "The Sayers equation is the most widely used: peak power (W) = 60.7 × jump height (cm) + 45.3 × body mass (kg) − 2055. For a 45 cm jump at 65 kg, that gives about 3,621 W."}}, {"@type": "Question", "name": "Why is the Lewis power so much lower than the Sayers power?", "acceptedAnswer": {"@type": "Answer", "text": "Lewis estimates average power over the jump, while Sayers estimates peak power at the instant of greatest force. They measure different things, so they cannot be compared directly."}}, {"@type": "Question", "name": "What is a good vertical jump?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on age, sex, sport and method. Compare with your class, or with your own previous attempts, using the same method each time."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Fitness Lab", "item": "https://www.simplysportscience.co.uk/fitness-lab.html"}, {"@type": "ListItem", "position": 3, "name": "Vertical jump power"}]}]}</script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">
+      <img src="sss-icon.png" alt="Simply Sport Science"/>
+      <div>
+        <div class="logo-tagline">Sport Science Sorted</div>
+        <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ib-hub.html">IB Sport Science</a></li>
+      <li><a href="cambridge-hub.html">AS Level PE</a></li>
+      <li><a href="btec-hub.html">BTEC Sport</a></li>
+      <li><a href="cnat-hub.html">CNAT Sport</a></li>
+      <li><a href="az-library.html">A–Z</a></li>
+      <li><a href="fitness-lab.html" class="active">Fitness Lab</a></li>
+      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="breadcrumb"><div style="max-width:960px;margin:0 auto;"><a href="index.html">Home</a><span>›</span><a href="fitness-lab.html">Fitness Lab</a><span>›</span>Vertical jump power</div></div>
+<div class="hero"><div class="hero-inner"><div class="hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 9-6-6-6 6" /> <path d="M12 3v14" /> <path d="M5 21h14" /></svg></div><div>
+<div class="hero-label">Fitness Lab · Power</div><h1>Vertical Jump Power Calculator</h1><p>Enter your jump height (or your reach marks) and body mass. You get peak power, power per kilogram, Lewis average power and the physics of your jump.</p></div></div></div>
+<div class="page-inner">
+<div class="fl-jump"><a href="#calculator">Calculator</a><a href="#protocol">How to do the test</a><a href="#science">The science</a><a href="#evaluate">Validity and reliability</a><a href="#norms">About the norms</a><a href="#courses">Your course</a><a href="#faq">FAQ</a><a href="#references">References</a></div>
+
+<div class="fl-app" id="calculator" data-fl-calc="vjump">
+<div class="fl-card fl-form"><h2><span class="n">1</span>Your details</h2>
+<form novalidate onsubmit="return false">
+<div class="fl-field"><span class="fl-lab" id="fl-vmethod-l">What did you measure?</span><div class="fl-seg" id="fl-vmethod" role="radiogroup" aria-labelledby="fl-vmethod-l"><label><input type="radio" name="fl-vmethod" value="height" checked/><span>Jump height</span></label><label><input type="radio" name="fl-vmethod" value="reach"/><span>Reach marks</span></label></div></div><div class="fl-field" data-height><label for="fl-jh">Jump height (cm)</label><input type="number" inputmode="decimal" id="fl-jh" value="45" step="any" min="5" max="120"/></div><div class="fl-row"><div class="fl-field" data-reach><label for="fl-sreach">Standing reach (cm)</label><input type="number" inputmode="decimal" id="fl-sreach" value="220" step="any" min="50" max="300"/></div><div class="fl-field" data-reach><label for="fl-jreach">Best jump reach (cm)</label><input type="number" inputmode="decimal" id="fl-jreach" value="265" step="any" min="50" max="400"/></div></div><div class="fl-field"><label for="fl-mass">Body mass (kg)</label><input type="number" inputmode="decimal" id="fl-mass" value="65" step="any" min="20" max="200"/></div>
+<div id="fl-err" class="fl-err" role="alert" hidden></div>
+<p class="fl-note">Example values are filled in. Replace them with your own and the results update as you type.</p>
+</form></div>
+<div class="fl-card fl-res" id="fl-out">
+<div class="print-only print-head"><b>Simply Sport Science Fitness Lab: Vertical Jump Power Calculator</b><br/>Printed <span id="fl-print-date"></span> · https://www.simplysportscience.co.uk/calc-vertical-jump-power.html</div>
+<h2><span class="n">2</span>Your results</h2>
+<div class="fl-result-top"><div><div class="fl-kicker">Peak power</div><div id="fl-main" aria-live="polite" aria-atomic="true"></div></div><span id="fl-rating" class="fl-rating" hidden></span></div>
+<div class="fl-res-body">
+<p id="fl-norm" class="fl-normtxt"></p>
+<div id="fl-chart" class="fl-chart"></div>
+<table class="fl-rows"><caption class="fl-sr">Detailed results</caption><tbody id="fl-rows"></tbody></table>
+<div class="fl-actions">
+<button type="button" class="fl-btn fl-primary" id="fl-copy">Copy for lab report</button>
+<button type="button" class="fl-btn" id="fl-csv">Download CSV</button>
+<button type="button" class="fl-btn" id="fl-print">Print or save PDF</button>
+<button type="button" class="fl-btn" id="fl-save">Save attempt</button>
+</div>
+<div class="fl-copybox" id="fl-copybox" hidden><p class="fl-muted"></p><textarea readonly aria-label="Results text to copy"></textarea></div>
+<ol class="print-only print-refs"><li>Sayers, S.P., Harackiewicz, D.V., Harman, E.A., Frykman, P.N. and Rosenstein, M.T. (1999) &#x27;Cross-validation of three jump power equations&#x27;, Medicine &amp; Science in Sports &amp; Exercise, 31(4), pp. 572–577.</li><li>Mathews, D.K. and Fox, E.L. (1976) The Physiological Basis of Physical Education and Athletics. 2nd edn. Philadelphia: W.B. Saunders.</li></ol>
+</div></div>
+</div>
+<div class="fl-card" id="fl-hist-card" style="margin-bottom:20px;"><h2><span class="n">3</span>Saved attempts</h2><div id="fl-hist"></div><p class="fl-note">Attempts are saved only in this browser on this device. Nothing is sent to Simply Sport Science.</p></div>
+<div class="fl-card" id="fl-class-card" style="margin-bottom:20px;"><h2><span class="n">4</span>Compare with your class</h2>
+<p class="fl-muted" style="margin-bottom:10px;">Paste your class’s jump heights in cm to see where you rank. Paste the other students’ results, not your own. Separate them with commas, spaces or new lines, or paste a column from a spreadsheet, and use a full stop for decimals.</p>
+<label class="fl-sr" for="fl-class">Class results</label><textarea id="fl-class" class="fl-classbox" rows="4" placeholder="e.g. 38, 45, 52, 41"></textarea>
+<button type="button" class="fl-btn fl-ghost" id="fl-class-clear">Clear class results</button>
+<div id="fl-class-out" class="fl-chart" aria-live="polite"></div>
+<p class="fl-note">Class results stay in this browser. Ask permission before sharing anyone else's results, and remove names.</p></div>
+<section class="section" id="protocol"><h2>How to do the Sargent jump test</h2><ol><li>Stand side-on to a wall with chalk on your fingertips. Keeping both feet flat, reach up as high as you can and mark the wall: this is your standing reach.</li><li>Stand slightly away from the wall. Without a step or run-up, bend your knees, swing your arms and jump as high as you can, marking the wall at the top.</li><li>Measure from the standing mark to the jump mark. That is your jump height.</li><li>Take three jumps with a short rest and record the best.</li></ol><p>A jump mat or a Vertec gives the jump height directly. Use the same method each time, because different methods give slightly different heights.</p></section>
+<section class="section" id="science"><h2>The science behind the calculator</h2><p>Power is the rate of doing work: strength combined with speed. Jumping higher means leaving the ground faster, and moving a heavier body to the same height takes more power.</p><div class="formula">Sayers: peak power (W) = 60.7 × jump height (cm) + 45.3 × body mass (kg) − 2055<small>Sayers et al. (1999), developed from squat jumps on a force plate by college-age men and women (standard error about 355 W). Jumps with a countermovement or arm swing give a slightly higher estimate.</small></div><div class="formula">Lewis: average power (W) = √4.9 × body mass (kg) × √jump height (m) × 9.81<small>The Lewis formula (Mathews and Fox, 1976), still taught in many courses. It gives a much lower figure because it estimates average power, not peak power.</small></div><p><strong>Physics of the jump.</strong> From the height h, take-off velocity v = √(2gh) and time in the air = 2v ÷ g, with g = 9.81 m/s². A 45 cm jump needs a take-off speed of about 2.97 m/s.</p></section>
+<section class="section" id="evaluate"><h2>Validity and reliability</h2><div class="pc"><div class="pro"><h3>Strengths</h3><ul><li>Quick, cheap and easy to repeat.</li><li>The Sayers equation was validated against force-plate measurements.</li><li>Uses body mass, so heavier and lighter athletes can be compared fairly in W/kg.</li></ul></div><div class="con"><h3>Limitations</h3><ul><li>Wall marks depend on technique and an accurate standing reach.</li><li>Arm swing and knee bend change the result, so keep them consistent.</li><li>Equations predict power; only a force plate measures it.</li><li>The Lewis formula is now considered inaccurate for peak power.</li></ul></div></div></section>
+<section class="section" id="norms"><h2>Why there is no percentile rating</h2><p>There is no large, open dataset of vertical jump power across ages and sexes measured the same way, so this calculator does not rate your score. Use the class comparison to see where you rank in your group, and save attempts to track your training.</p></section>
+<section class="section" id="courses"><h2>Use it in your course</h2><p>The vertical jump is a common choice for power in CNAT R181, where any suitable test may be used, and in BTEC fitness testing. It is also a popular IB investigation measure.</p><div class="links-grid"><a href="cnat-r181-1-components-of-fitness.html">CNAT R181 TA1: Components of fitness<span>Fitness tests, protocols and norms</span></a><a href="cnat-r181-coursework-guide.html">CNAT R181 coursework guide<span>Recording and interpreting test results</span></a><a href="btec-u02-fitness-testing.html">BTEC Unit 2: Fitness testing<span>Test protocols, validity and normative data</span></a><a href="btec-unit-28-fitness-testing.html">BTEC: Fitness testing<span>Administering tests and interpreting results</span></a><a href="ib-b1-3-muscular-function.html">IB SEHS B.1.3: Muscular function<span>Force production and strength</span></a><a href="ib-ia-support.html">IB SEHS internal assessment support<span>Using test data in your investigation</span></a></div><h3>Key terms in the A–Z</h3><div class="links-grid"><a href="terms/term-vertical-jump-test.html">Vertical Jump Test<span>A–Z definition</span></a><a href="terms/term-sargent-jump-test.html">Sargent Jump Test<span>A–Z definition</span></a><a href="terms/term-power.html">Power<span>A–Z definition</span></a><a href="terms/term-explosive-power.html">Explosive Power<span>A–Z definition</span></a></div><h3>More Fitness Lab calculators</h3><div class="links-grid"><a href="calc-multistage-fitness-test.html">Multistage Fitness Test (Bleep Test) Calculator<span>Aerobic endurance</span></a><a href="calc-cooper-test.html">Cooper 12-Minute Run Test Calculator<span>Aerobic endurance</span></a><a href="calc-karvonen.html">Karvonen Heart Rate Zone Calculator<span>Training intensity</span></a><a href="calc-one-rep-max.html">One-Rep Max (1RM) Calculator<span>Muscular strength</span></a><a href="calc-bmr-tdee.html">BMR and Daily Energy Expenditure Calculator<span>Energy expenditure</span></a><a href="calc-harvard-step-test.html">Harvard Step Test Calculator<span>Aerobic endurance</span></a><a href="fitness-lab.html">All Fitness Lab calculators<span>17 calculators by component of fitness</span></a></div></section>
+<section class="section faq" id="faq"><h2>Frequently asked questions</h2><details><summary>How do you calculate power from a vertical jump?</summary><p>The Sayers equation is the most widely used: peak power (W) = 60.7 × jump height (cm) + 45.3 × body mass (kg) − 2055. For a 45 cm jump at 65 kg, that gives about 3,621 W.</p></details><details><summary>Why is the Lewis power so much lower than the Sayers power?</summary><p>Lewis estimates average power over the jump, while Sayers estimates peak power at the instant of greatest force. They measure different things, so they cannot be compared directly.</p></details><details><summary>What is a good vertical jump?</summary><p>It depends on age, sex, sport and method. Compare with your class, or with your own previous attempts, using the same method each time.</p></details></section>
+<section class="section" id="references"><h2>References</h2><p>The formulas and normative values on this page were rebuilt from these published sources.</p><ol class="refs"><li>Mathews, D.K. and Fox, E.L. (1976) The Physiological Basis of Physical Education and Athletics. 2nd edn. Philadelphia: W.B. Saunders.</li><li>Sayers, S.P., Harackiewicz, D.V., Harman, E.A., Frykman, P.N. and Rosenstein, M.T. (1999) &#x27;Cross-validation of three jump power equations&#x27;, Medicine &amp; Science in Sports &amp; Exercise, 31(4), pp. 572–577.</li></ol>
+<h3>Cite this page</h3><p class="cite">Simply Sport Science (2026) <i>Vertical Jump Power Calculator</i>. Available at: https://www.simplysportscience.co.uk/calc-vertical-jump-power.html (Accessed: <span class="fl-today">add the date</span>).</p></section>
+</div>
+<script type="application/json" id="fl-refs">{"sayers": "Sayers, S.P., Harackiewicz, D.V., Harman, E.A., Frykman, P.N. and Rosenstein, M.T. (1999) 'Cross-validation of three jump power equations', Medicine & Science in Sports & Exercise, 31(4), pp. 572–577.", "foxmathews": "Mathews, D.K. and Fox, E.L. (1976) The Physiological Basis of Physical Education and Athletics. 2nd edn. Philadelphia: W.B. Saunders."}</script>
+<div class="hub-footer">
+  <p><a href="index.html">Home</a>·<a href="fitness-lab.html">Fitness Lab</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+  <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
+</div>
+<p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support. Fitness Lab results are estimates for education and are not medical advice.</p>
+<script src="fitness-lab.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7cd9bad1-ea4d-4965-888b-45c656ca5ea4"></script>
+<script src="chat-widget.js" defer></script>
+<script src="nav-menu.js" defer></script>
+</body>
+</html>
