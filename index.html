@@ -265,13 +265,37 @@
   .why-tile span{font-size:12.5px;color:var(--grey-light);line-height:1.5;}
   .why-tile i{font-style:normal;font-size:20px;margin-bottom:2px;}
   @media(max-width:640px){.why-inner{padding:24px 20px;}}
+
+  /* Phones: compact course chooser and continue card */
+  .sss-continue-wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  @media(max-width:640px){
+    .sss-continue-wrap{padding:0 16px;}
+    .courses{padding:0 16px 48px;}
+    .courses-heading{margin-bottom:18px;}
+    .cc-grid{grid-template-columns:1fr 1fr;gap:12px;}
+    .cc{border-radius:16px;}
+    .cc-artwrap{padding:12px 12px 0;}
+    .cc-logo{width:84px;}
+    .cc-body{padding:10px 12px 14px;gap:4px;}
+    .cc-tag{font-size:9px;letter-spacing:1px;}
+    .cc-title{font-size:16px;}
+    .cc-desc{display:none;}
+    .cc-foot{padding-top:8px;}
+    .cc-status{display:none;}
+    .cc-foot{justify-content:flex-end;}
+    .cc-mine{font-size:9px;padding:2px 8px;}
+    .hero{padding-top:28px;padding-bottom:30px;}
+    .hero-inner{gap:22px;}
+    .hero-logo-wrap{width:130px;height:130px;}
+  }
 </style>
 <link rel="canonical" href="https://www.simplysportscience.co.uk/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "url": "https://www.simplysportscience.co.uk/", "name": "Simply Sport Science", "inLanguage": "en-GB", "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}}, {"@type": "EducationalOrganization", "@id": "https://www.simplysportscience.co.uk/#org", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/", "logo": "https://www.simplysportscience.co.uk/apple-touch-icon.png", "description": "Free sport science and PE revision resources for IB SEHS, Cambridge AS Level PE, BTEC Sport and CNAT Sport Science students and teachers.", "sameAs": ["https://www.youtube.com/@SimplySportScience", "https://www.tiktok.com/@simplysportscienc", "https://x.com/simplysportsci"], "founder": {"@type": "Person", "name": "Phil Mathe", "jobTitle": "PE teacher and sport science educator"}}]}</script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <div class="logo-circle"><img src="sss-icon.png" alt="Simply Sport Science" style="width:68%;height:68%;object-fit:contain;"></div>
@@ -280,15 +304,14 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html">BTEC Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html" aria-current="page">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
-      <li><a href="revision.html" class="nav-cta">Revision</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
@@ -323,6 +346,7 @@
   </div>
 </div>
 
+<div class="sss-continue-wrap"><div class="sss-continue" id="sss-continue" hidden></div></div>
 <div class="az-banner">
   <a href="az-library.html" class="az-banner-inner">
     <div class="az-banner-text">
@@ -407,28 +431,21 @@
 <section class="why">
   <div class="why-inner">
     <div class="why-label">Free · Built by a teacher</div>
-    <h2>Free sport science revision for IB, A Level PE, BTEC and CNAT</h2>
+    <h2>Free sport science revision for IB, AS Level PE, BTEC and CNAT</h2>
     <p>Whether you are revising <a href="ib-hub.html">IB Sports, Exercise and Health Science</a>, <a href="cambridge-hub.html">Cambridge AS Level Sport &amp; PE (8386)</a>, <a href="btec-hub.html">BTEC Sport</a> or <a href="cnat-hub.html">OCR Cambridge National Sport Science</a>, every topic has clear notes, diagrams, exam tips and practice questions &mdash; written by a teacher with 20 years of PE and sport science experience.</p>
     <div class="why-grid">
       <a class="why-tile" href="revision.html"><i>&#127919;</i><b>Revision Hub</b><span>Hundreds of practice questions for every course, with model answers and self-marking.</span></a>
       <a class="why-tile" href="az-library.html"><i>&#128218;</i><b>A&ndash;Z of Sport Science</b><span>Over 1,000 key terms explained clearly.</span></a>
       <a class="why-tile" href="fitness-lab.html"><i>&#129514;</i><b>Fitness Lab</b><span>21 free fitness and training calculators with norms, charts and class comparison.</span></a>
+      <a class="why-tile" href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener"><i>&#127911;</i><b>Podcasts</b><span>Sport science explained in short episodes you can listen to anywhere.</span></a>
       <a class="why-tile" href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener"><i>&#127916;</i><b>YouTube channel</b><span>Worked explanations you can watch and rewatch.</span></a>
       <a class="why-tile" href="teacher-hub.html"><i>&#129489;&#8205;&#127979;</i><b>Teacher Hub</b><span>Ready-made resources for your classroom.</span></a>
     </div>
   </div>
 </section>
 
-<div class="social-row">
-  <a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener" title="YouTube">▶️</a>
-  <a href="https://www.tiktok.com/@simplysportscienc" target="_blank" rel="noopener" title="TikTok">🎵</a>
-  <a href="https://x.com/simplysportsci" target="_blank" rel="noopener" title="X / Twitter">✖️</a>
-</div>
-
 <footer>
-  <p>
-    <a href="index.html">Home</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="about.html#contact">Contact</a>·<a href="privacy.html">Privacy</a>
-  </p>
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </footer>
 

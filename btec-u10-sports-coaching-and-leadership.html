@@ -322,10 +322,11 @@
 <link rel="canonical" href="https://www.simplysportscience.co.uk/btec-u10-sports-coaching-and-leadership.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.simplysportscience.co.uk/btec-u10-sports-coaching-and-leadership.html#page", "url": "https://www.simplysportscience.co.uk/btec-u10-sports-coaching-and-leadership.html", "name": "Unit 10: Sports Coaching and Leadership", "description": "Pearson BTEC International Level 3 in Sport, Unit 10: Sports Coaching and Leadership. Learning aims, key content, assessment criteria and assessment approach.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}, "learningResourceType": "Study notes", "educationalLevel": "BTEC Level 3", "about": "Sport science and physical education"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "BTEC Sport", "item": "https://www.simplysportscience.co.uk/btec-hub.html"}, {"@type": "ListItem", "position": 3, "name": "Unit 10"}]}]}</script>
 <style>/* shared fallbacks: tool tiles and plain links on the dark theme */:where(.tool-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}:where(a.tool){display:block;background:#160F36;border:1px solid #33275F;border-radius:12px;padding:16px 18px;text-decoration:none;color:#fff;transition:border-color .2s}:where(a.tool):hover{border-color:#6B2FC4}:where(a.tool) b{display:block;font-size:14px;font-weight:800;margin-bottom:2px;color:#fff}:where(a.tool) span{font-size:12.5px;color:#D4D0EA}:where(a:not([class])){color:#F5C866}</style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
@@ -334,18 +335,19 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html" class="active">BTEC Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html" class="current"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
+<div class="course-bar cb-btec" role="navigation" aria-label="BTEC Sport"><div class="course-bar-inner"><a class="cb-name" href="btec-hub.html">BTEC Sport</a><a href="btec-hub.html" aria-current="true">Units</a><a href="btec-revision.html">Practice</a><a href="az-library.html?test=1&amp;course=btec">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a><a href="btec-teacher-hub.html">For teachers</a></div></div>
+
 
 <div class="breadcrumb">
   <div style="max-width:900px;margin:0 auto;">
@@ -365,11 +367,7 @@
   </div>
 </div>
 
-<div class="cover-wrap"><a class="cover-link" href="btec-learn-u10-sports-coaching-and-leadership.html"><div class="cover-box">
-  <div class="cover-label">Cover this Unit</div>
-  <div class="cover-title">Unit 10: Sports Coaching and Leadership</div>
-  <div class="cover-sub">Study notes and slide presentation →</div>
-</div></a></div>
+<div class="unit-switch-wrap"><div class="unit-switch" role="navigation" aria-label="Unit 10 pages"><a href="btec-learn-u10-sports-coaching-and-leadership.html">Study notes<small>Notes, slides and recall</small></a><a href="btec-u10-sports-coaching-and-leadership.html" aria-current="page">Unit guide<small>Learning aims, criteria and assessment</small></a></div></div>
 
 <div class="page-inner">
 
@@ -406,6 +404,8 @@
   <section class="section" id="examples">
     <div class="section-head"><div class="section-num">6</div><h2>Worked examples</h2></div>
     <p>Sample responses show the standard expected at each level. They are examples, not model answers to copy.</p><div class="ex-card"><div class="ex-head"><span class="pill pill-btec">Pass</span><span class="pill pill-code">A.P1</span></div><p class="ex-prompt">Explain the roles and responsibilities of sports coaches and leaders.</p><div class="ex-model">A coach is an instructor, teaching technical and tactical skills and demonstrating correct technique for safety and performance. They are also a motivator, using positive reinforcement to build confidence. A coach is responsible for safeguarding, which means recognising signs of abuse and reporting concerns, and for health and safety, which means risk assessing the session and checking equipment before it starts.</div></div><div class="ex-card"><div class="ex-head"><span class="pill pill-btec">Merit</span><span class="pill pill-code">B.M2</span></div><p class="ex-prompt">Analyse the suitability of different coaching and leadership styles for different situations and participants.</p><div class="ex-model">An autocratic style suits a group of beginners on a safety-critical activity, such as gymnastics, because the coach needs to make decisions quickly and maintain control. The same style with an experienced group may reduce creativity and motivation. A democratic style suits a mixed-ability group that is developing tactical awareness, because players can contribute ideas and feel more involved, which supports continued participation.</div></div><div class="ex-card"><div class="ex-head"><span class="pill pill-btec">Distinction</span><span class="pill pill-code">C.D3</span></div><p class="ex-prompt">Deliver an engaging and inclusive session that meets planned objectives and adapt activities effectively to meet participants' needs.</p><div class="ex-model">The session was planned around passing for a mixed-ability netball group. When two players found the original drill too fast, I slowed the pace and added a no-defence option. When the group became bored, I introduced a scoring game that rewarded accurate passing rather than speed. Every participant had a clear role, and the objective of improving passing accuracy was met. The adaptations were made calmly and kept everyone involved.</div></div>
+  
+    <div class="pq-cta"><div class="pq-ic" aria-hidden="true">🎯</div><div class="pq-tx"><strong>Practise this unit</strong><span>13 worked examples for Unit 10 in the BTEC practice bank, each with a key-point self-check.</span></div><a class="pq-go" href="btec-revision.html?topic=Unit%2010">Practise Unit 10 →</a></div>
   </section>
 
   <section class="section" id="tips">
@@ -436,8 +436,8 @@
 
 </div>
 
-<div class="hub-footer">
-  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+<div class="hub-footer" role="contentinfo">
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 

@@ -159,10 +159,11 @@
 <link rel="stylesheet" href="podcast-button.css">
 <link rel="canonical" href="https://www.simplysportscience.co.uk/ib-b1-3-muscular-function.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.simplysportscience.co.uk/ib-b1-3-muscular-function.html#page", "url": "https://www.simplysportscience.co.uk/ib-b1-3-muscular-function.html", "name": "B.1.3 Muscular Function", "description": "IB SEHS B.1.3 Muscular Function — motor units, muscle fibre types, types of contraction, muscle roles. Exam tips and practice questions.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}, "learningResourceType": "Study notes", "educationalLevel": "IB Diploma", "about": "Sport science and physical education"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "IB Sport Science", "item": "https://www.simplysportscience.co.uk/ib-hub.html"}, {"@type": "ListItem", "position": 3, "name": "Theme B", "item": "https://www.simplysportscience.co.uk/ib-theme-b.html"}, {"@type": "ListItem", "position": 4, "name": "B.1.3"}]}]}</script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
@@ -171,18 +172,19 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html" class="active">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html">BTEC Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html" class="current"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
+<div class="course-bar cb-ib" role="navigation" aria-label="IB Sport Science"><div class="course-bar-inner"><a class="cb-name" href="ib-hub.html">IB Sport Science</a><a href="ib-hub.html" aria-current="true">Topics</a><a href="ib-revision.html">Practice questions</a><a href="az-library.html?test=1&amp;course=ib">Flashcards</a><a href="ib-command-terms.html">Command terms</a><a href="ib-ia-support.html">IA support</a><a href="fitness-lab.html">Fitness Lab</a><a href="teacher-hub.html">For teachers</a></div></div>
+
 
 <div class="breadcrumb">
   <div style="max-width:900px;margin:0 auto;">
@@ -586,6 +588,8 @@
         <li>A new ATP molecule must bind to myosin for the head to detach from actin, so that the cycle can repeat.</li>
       </ul></div>
     </details>
+  
+    <div class="pq-cta"><div class="pq-ic" aria-hidden="true">🎯</div><div class="pq-tx"><strong>Practise this topic</strong><span>16 exam-style questions on B.1.3 in the IB question bank, with mark schemes, a timer and self-marking.</span></div><a class="pq-go" href="ib-revision.html?topic=B.1.3">Practise B.1.3 →</a></div>
   </section>
 
   <!-- ═══ PREV / NEXT ═══ -->
@@ -596,8 +600,8 @@
 
 </div>
 
-<div class="hub-footer">
-  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+<div class="hub-footer" role="contentinfo">
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 

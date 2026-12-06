@@ -157,10 +157,11 @@
 <link rel="stylesheet" href="podcast-button.css">
 <link rel="canonical" href="https://www.simplysportscience.co.uk/btec-unit-20-large-sports-spectator-events.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.simplysportscience.co.uk/btec-unit-20-large-sports-spectator-events.html#page", "url": "https://www.simplysportscience.co.uk/btec-unit-20-large-sports-spectator-events.html", "name": "Large Sports Spectator Events", "description": "BTEC Sport Unit 20: Large Sports Spectator Events. Planning and management, safety and security, and evaluating event operations and outcomes.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}, "learningResourceType": "Study notes", "educationalLevel": "BTEC Level 3", "about": "Sport science and physical education"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Course Hubs", "item": "https://www.simplysportscience.co.uk/index.html#courses"}, {"@type": "ListItem", "position": 3, "name": "BTEC Sport", "item": "https://www.simplysportscience.co.uk/btec-hub.html"}, {"@type": "ListItem", "position": 4, "name": "Unit 20: Large Sports Spectator Events"}]}]}</script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <div class="logo-circle"><img src="sss-icon.png" alt="Simply Sport Science" style="width:68%;height:68%;object-fit:contain;"></div>
@@ -169,18 +170,19 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html">BTEC Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html" class="current"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html">Teacher Hub</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
+<div class="course-bar cb-btec" role="navigation" aria-label="BTEC Sport"><div class="course-bar-inner"><a class="cb-name" href="btec-hub.html">BTEC Sport</a><a href="btec-hub.html" aria-current="true">Units</a><a href="btec-revision.html">Practice</a><a href="az-library.html?test=1&amp;course=btec">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a><a href="btec-teacher-hub.html">For teachers</a></div></div>
+
 
 <div class="breadcrumb">
   <div style="max-width:1100px;margin:0 auto;">
@@ -306,29 +308,32 @@
             <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
           </div>
         </a>
-        <p>The ultimate sport science learning platform for students and teachers worldwide. Specification-led content for IB SEHS, AS Level PE and BTEC Sport.</p>
+        <p>The ultimate sport science learning platform for students and teachers worldwide. Specification-led content for IB SEHS, AS Level PE, BTEC Sport and CNAT Sport Science.</p>
       </div>
       <div class="footer-col">
-        <h5>Course Hubs</h5>
+        <h5>Courses</h5>
         <ul>
           <li><a href="ib-hub.html">IB Sport Science</a></li>
-          <li><a href="cambridge-hub.html">AS Level Sport &amp; PE</a></li>
+          <li><a href="cambridge-hub.html">AS Level PE</a></li>
           <li><a href="btec-hub.html">BTEC Sport</a></li>
-            </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Resources</h5>
-        <ul>
-          <li><a href="az-library.html">A–Z Library</a></li>
-          <li><a href="teacher-hub.html">Teacher Hub</a></li>
-          <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube Videos</a></li>
+          <li><a href="cnat-hub.html">CNAT Sport Science</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>About</h5>
+        <h5>Study</h5>
         <ul>
-          <li><a href="about.html">About Simply Sport Science</a></li>
-          <li><a href="about.html#contact">Contact</a></li>
+          <li><a href="revision.html">Revision Hub</a></li>
+          <li><a href="az-library.html">A–Z Library</a></li>
+          <li><a href="fitness-lab.html">Fitness Lab</a></li>
+          <li><a href="teacher-hub.html">Teacher Hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>More</h5>
+        <ul>
+          <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
+          <li><a href="about.html">About and contact</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
       </div>

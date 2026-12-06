@@ -165,10 +165,11 @@
 </style>
 <link rel="canonical" href="https://www.simplysportscience.co.uk/az-library.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.simplysportscience.co.uk/az-library.html#page", "url": "https://www.simplysportscience.co.uk/az-library.html", "name": "Sport Science A–Z Library | Simply Sport Science", "description": "The most comprehensive sport science A–Z glossary online. Terms covering IB Sport Science, AS Level PE, BTEC Sport, CNAT Sport Science and general sport science.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "A–Z Sport Science Library"}]}]}</script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <div class="logo-circle"><img src="sss-icon.png" alt="Simply Sport Science" style="width:68%;height:68%;object-fit:contain;"></div>
@@ -177,15 +178,14 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html">BTEC Sport</a></li>
-      <li><a href="az-library.html" class="active">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
+      <li><a href="az-library.html" class="active" aria-current="page">A–Z</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
@@ -206,7 +206,7 @@
   </div>
   <div class="colour-key">
     <div class="key-item"><div class="key-dot" style="background:#4FA3F7;"></div>IB Sport Science</div>
-    <div class="key-item"><div class="key-dot" style="background:#EF4444;"></div>AS Level / Cambridge</div>
+    <div class="key-item"><div class="key-dot" style="background:#EF4444;"></div>AS Level</div>
     <div class="key-item"><div class="key-dot" style="background:#16A34A;"></div>BTEC Sport</div>
     <div class="key-item"><div class="key-dot" style="background:#F97316;"></div>CNAT Sport Science</div>
     <div class="key-item"><div class="key-dot" style="background:#8B5CF6;"></div>General Sport Science</div>
@@ -220,7 +220,7 @@
       <span class="filter-label">Filter:</span>
       <button class="filter-btn active-all" id="btn-all" onclick="setFilter('all',this)">All Terms</button>
       <button class="filter-btn" id="btn-ib" onclick="setFilter('ib',this)">IB Sport Science</button>
-      <button class="filter-btn" id="btn-cam" onclick="setFilter('cam',this)">AS Level / Cambridge</button>
+      <button class="filter-btn" id="btn-cam" onclick="setFilter('cam',this)">AS Level</button>
       <button class="filter-btn" id="btn-btec" onclick="setFilter('btec',this)">BTEC Sport</button>
       <button class="filter-btn" id="btn-cnat" onclick="setFilter('cnat',this)">CNAT Sport Science</button>
       <button class="filter-btn" id="btn-gen" onclick="setFilter('gen',this)">General</button>
@@ -255,8 +255,8 @@
   <div id="azContent"></div>
 </div>
 
-<div class="hub-footer">
-  <p><a href="index.html">Home</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a></p>
+<div class="hub-footer" role="contentinfo">
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 
@@ -1474,7 +1474,7 @@ terms.forEach((t,i)=>{t._i=i;});
 (function(){
   let q;try{q=new URLSearchParams(location.search);}catch(e){return;}
   const c=q.get("course");
-  if(["ib","cam","btec","gen"].includes(c)){currentFilter=c;document.querySelectorAll(".filter-btn").forEach(b=>{b.className="filter-btn";});const b=document.getElementById("btn-"+c);if(b)b.classList.add("active-"+c);}
+  if(["ib","cam","btec","cnat","gen"].includes(c)){currentFilter=c;document.querySelectorAll(".filter-btn").forEach(b=>{b.className="filter-btn";});const b=document.getElementById("btn-"+c);if(b)b.classList.add("active-"+c);}
   const sp=q.get("set");
   if(sp&&/^[a-z0-9-]+$/.test(sp)){
     testMode=true;setLoading=true;

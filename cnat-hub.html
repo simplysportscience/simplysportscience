@@ -143,9 +143,10 @@
   .intro-note{font-size:14px;color:var(--grey-light);line-height:1.7;margin:0 0 18px;}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://www.simplysportscience.co.uk/cnat-hub.html#page", "url": "https://www.simplysportscience.co.uk/cnat-hub.html", "name": "Cambridge National in Sport Science (J828)", "description": "Free OCR Cambridge National Sport Science (J828) revision: R180 to R183 notes and slides, coursework guides, mock exams and 610 practice questions.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "CNAT Sport Science"}]}]}</script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
@@ -154,19 +155,19 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html">BTEC Sport</a></li>
-      <li><a href="cnat-hub.html" class="active">CNAT Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html" aria-current="page"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
+<div class="course-bar cb-cnat" role="navigation" aria-label="CNAT Sport Science"><div class="course-bar-inner"><a class="cb-name" href="cnat-hub.html">CNAT Sport Science</a><a href="cnat-hub.html" aria-current="page">Topics</a><a href="cnat-revision.html">Practice questions</a><a href="cnat-r180-mock-exam.html">Mock exams</a><a href="az-library.html?test=1&amp;course=cnat">Flashcards</a><a href="cnat-command-words.html">Command words</a><a href="cnat-r181-coursework-guide.html">Coursework</a><a href="fitness-lab.html">Fitness Lab</a><a href="cnat-teacher-hub.html">For teachers</a></div></div>
+
 <div class="breadcrumb">
   <div style="max-width:900px;margin:0 auto;">
     <a href="index.html">Home</a><span>›</span>CNAT Sport Science
@@ -183,6 +184,7 @@
   </div>
 </div>
 <div class="page-inner">
+<div class="sss-continue" id="sss-continue" data-course="cnat" hidden></div>
   <p class="intro-note">Everyone takes <strong>R180</strong> (the exam) and <strong>R181</strong> (coursework), plus <strong>one</strong> optional unit: <strong>R182</strong> or <strong>R183</strong>. R180 is the only unit with an exam, so revise it with the notes and practice questions. For R181, R182 and R183, use the topic notes and the coursework guides while you complete your tasks.</p>
   <div class="theme-stack">
     <a href="#r180" class="theme-card">
@@ -238,7 +240,7 @@
   <div class="tool-grid">
     <a href="cnat-r180-mock-exam.html" class="tool"><span class="tnum">Mock exam</span><b>R180 mock exam: Paper 1</b><span>A complete 70-mark paper, timed like the real exam, with instant AI marking and a grade estimate.</span></a>
     <a href="cnat-r180-mock-exam-2.html" class="tool"><span class="tnum">Mock exam</span><b>R180 mock exam: Paper 2</b><span>A second full paper with all new questions and scenarios, marked the same way.</span></a>
-    <a href="cnat-revision.html" class="tool"><span class="tnum">Revision Hub</span><b>R180 practice questions</b><span>150 exam-style questions on every topic area, with model answers, a timer and self-marking.</span></a>
+    <a href="cnat-revision.html?theme=R180" class="tool"><span class="tnum">Revision Hub</span><b>R180 practice questions</b><span>290 exam-style questions on every topic area, with model answers, a timer and self-marking.</span></a>
     <a href="cnat-command-words.html" class="tool"><span class="tnum">Exam technique</span><b>Command words</b><span>What "describe", "explain" and "evaluate" really ask for, with R180 examples and a quick quiz.</span></a>
   </div>
 
@@ -251,7 +253,7 @@
   </div>
   <div class="tool-grid">
     <a href="cnat-r181-coursework-guide.html" class="tool"><span class="tnum">Coursework guide</span><b>R181 coursework guide</b><span>What each task needs, how the mark bands work and a checklist for a top-band submission.</span></a>
-    <a href="cnat-revision.html" class="tool"><span class="tnum">Revision Hub</span><b>R181 knowledge check</b><span>100 questions on fitness testing, training principles, planning and evaluation.</span></a>
+    <a href="cnat-revision.html?theme=R181" class="tool"><span class="tnum">Revision Hub</span><b>R181 knowledge check</b><span>124 questions on fitness testing, training principles, planning and evaluation.</span></a>
   </div>
 
   <div class="section-title" id="r182">R182 topic areas</div>
@@ -263,7 +265,7 @@
   </div>
   <div class="tool-grid">
     <a href="cnat-r182-coursework-guide.html" class="tool"><span class="tnum">Coursework guide</span><b>R182 coursework guide</b><span>The three tasks, how the mark bands work and a checklist for a top-band submission.</span></a>
-    <a href="cnat-revision.html" class="tool"><span class="tnum">Revision Hub</span><b>R182 knowledge check</b><span>80 questions on body systems, short- and long-term effects and technology.</span></a>
+    <a href="cnat-revision.html?theme=R182" class="tool"><span class="tnum">Revision Hub</span><b>R182 knowledge check</b><span>98 questions on body systems, short- and long-term effects and technology.</span></a>
   </div>
 
   <div class="section-title" id="r183">R183 topic areas</div>
@@ -275,7 +277,7 @@
   </div>
   <div class="tool-grid">
     <a href="cnat-r183-coursework-guide.html" class="tool"><span class="tnum">Coursework guide</span><b>R183 coursework guide</b><span>The four tasks, how the mark bands work and a checklist for a top-band submission.</span></a>
-    <a href="cnat-revision.html" class="tool"><span class="tnum">Revision Hub</span><b>R183 knowledge check</b><span>80 questions on nutrients, dietary requirements, nutrition plans and nutritional behaviours.</span></a>
+    <a href="cnat-revision.html?theme=R183" class="tool"><span class="tnum">Revision Hub</span><b>R183 knowledge check</b><span>98 questions on nutrients, dietary requirements, nutrition plans and nutritional behaviours.</span></a>
   </div>
 
   <div class="section-title">Assessment at a glance</div>
@@ -293,11 +295,13 @@
   <div class="section-title">Revision support</div>
   <div class="tool-grid">
     <a href="revision.html" class="tool"><b>Revision Tips</b><span>How to revise, plan your sessions and practise exam technique.</span></a>
+    <a href="az-library.html?test=1&amp;course=cnat" class="tool"><b>Flashcards</b><span>Every CNAT key term as a flip card. Mark each one Mastered or Review again.</span></a>
+    <a href="fitness-lab.html" class="tool"><b>Fitness Lab</b><span>Calculators for the fitness tests in R181, with norms, charts and results you can copy into your coursework.</span></a>
     <a href="az-library.html" class="tool"><b>A–Z of Sport Science</b><span>Over 1,000 key terms, including injuries, first aid, body systems and nutrition, with flashcards for every CNAT topic.</span></a>
   </div>
 </div>
-<div class="hub-footer">
-  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+<div class="hub-footer" role="contentinfo">
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 <p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>

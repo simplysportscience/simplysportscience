@@ -322,10 +322,11 @@
 <link rel="canonical" href="https://www.simplysportscience.co.uk/btec-u04-sports-psychology.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.simplysportscience.co.uk/btec-u04-sports-psychology.html#page", "url": "https://www.simplysportscience.co.uk/btec-u04-sports-psychology.html", "name": "Unit 4: Sports Psychology", "description": "Pearson BTEC International Level 3 in Sport, Unit 4: Sports Psychology. Learning aims, key content, assessment criteria and assessment approach.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}, "learningResourceType": "Study notes", "educationalLevel": "BTEC Level 3", "about": "Sport science and physical education"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "BTEC Sport", "item": "https://www.simplysportscience.co.uk/btec-hub.html"}, {"@type": "ListItem", "position": 3, "name": "Unit 4"}]}]}</script>
 <style>/* shared fallbacks: tool tiles and plain links on the dark theme */:where(.tool-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}:where(a.tool){display:block;background:#160F36;border:1px solid #33275F;border-radius:12px;padding:16px 18px;text-decoration:none;color:#fff;transition:border-color .2s}:where(a.tool):hover{border-color:#6B2FC4}:where(a.tool) b{display:block;font-size:14px;font-weight:800;margin-bottom:2px;color:#fff}:where(a.tool) span{font-size:12.5px;color:#D4D0EA}:where(a:not([class])){color:#F5C866}</style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
@@ -334,18 +335,19 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html" class="active">BTEC Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html" class="current"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
+<div class="course-bar cb-btec" role="navigation" aria-label="BTEC Sport"><div class="course-bar-inner"><a class="cb-name" href="btec-hub.html">BTEC Sport</a><a href="btec-hub.html" aria-current="true">Units</a><a href="btec-revision.html">Practice</a><a href="az-library.html?test=1&amp;course=btec">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a><a href="btec-teacher-hub.html">For teachers</a></div></div>
+
 
 <div class="breadcrumb">
   <div style="max-width:900px;margin:0 auto;">
@@ -365,11 +367,7 @@
   </div>
 </div>
 
-<div class="cover-wrap"><a class="cover-link" href="btec-learn-u04-sports-psychology.html"><div class="cover-box">
-  <div class="cover-label">Cover this Unit</div>
-  <div class="cover-title">Unit 4: Sports Psychology</div>
-  <div class="cover-sub">Study notes and slide presentation →</div>
-</div></a></div>
+<div class="unit-switch-wrap"><div class="unit-switch" role="navigation" aria-label="Unit 4 pages"><a href="btec-learn-u04-sports-psychology.html">Study notes<small>Notes, slides and recall</small></a><a href="btec-u04-sports-psychology.html" aria-current="page">Unit guide<small>Learning aims, criteria and assessment</small></a></div></div>
 
 <div class="page-inner">
 
@@ -406,6 +404,8 @@
   <section class="section" id="examples">
     <div class="section-head"><div class="section-num">6</div><h2>Worked examples</h2></div>
     <p>Sample responses show the standard expected at each level. They are examples, not model answers to copy.</p><div class="ex-card"><div class="ex-head"><span class="pill pill-btec">Pass</span><span class="pill pill-code">A.P1</span></div><p class="ex-prompt">Explain personality and its effect on sports performance.</p><div class="ex-model">Personality is a consistent pattern of thoughts, feelings and behaviour. Trait theory says these patterns are stable, so a performer may stay calm across different situations. The situational approach says behaviour depends on the environment, and the interactional approach combines both. A type A performer is competitive and time-urgent, which can help motivation but may increase stress. A type B performer is more relaxed, which can reduce stress but may limit drive in a highly competitive setting.</div></div><div class="ex-card"><div class="ex-head"><span class="pill pill-btec">Merit</span><span class="pill pill-code">B.M2</span></div><p class="ex-prompt">Analyse how stress, anxiety and arousal theories affect performance.</p><div class="ex-model">The inverted-U hypothesis says performance improves as arousal rises to an optimal point, then declines. A performer who is under-aroused may lack focus, and one who is over-aroused may narrow attention and make errors under pressure. Catastrophe theory adds that, once a performer is over-aroused and cognitive anxiety is high, performance can fall sharply rather than gradually. This means a coach should measure both arousal and anxiety, not just one of them.</div></div><div class="ex-card"><div class="ex-head"><span class="pill pill-btec">Distinction</span><span class="pill pill-code">CD.D3</span></div><p class="ex-prompt">Justify the design and evaluate the effectiveness of the psychological skills training programme, supported by evidence and recommendations for improvement.</p><div class="ex-model">The programme targets the performer's main need, which is anxiety before penalties. Its design is justified by the link between arousal control and performance. Its effectiveness is judged on three types of evidence: penalty success rate, self-reported anxiety before each session, and the performer's own view of the breathing routine. The results show a gain in success rate after week three but no gain in anxiety scores. The recommendation is to add cognitive restructuring in weeks three to five, because the anxiety is driven by negative self-talk.</div></div>
+  
+    <div class="pq-cta"><div class="pq-ic" aria-hidden="true">🎯</div><div class="pq-tx"><strong>Practise this unit</strong><span>14 worked examples for Unit 4 in the BTEC practice bank, each with a key-point self-check.</span></div><a class="pq-go" href="btec-revision.html?topic=Unit%204">Practise Unit 4 →</a></div>
   </section>
 
   <section class="section" id="tips">
@@ -436,8 +436,8 @@
 
 </div>
 
-<div class="hub-footer">
-  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+<div class="hub-footer" role="contentinfo">
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 

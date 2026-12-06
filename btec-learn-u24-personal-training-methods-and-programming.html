@@ -302,10 +302,11 @@
 <link rel="stylesheet" href="podcast-button.css">
 <link rel="canonical" href="https://www.simplysportscience.co.uk/btec-learn-u24-personal-training-methods-and-programming.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://www.simplysportscience.co.uk/btec-learn-u24-personal-training-methods-and-programming.html#page", "url": "https://www.simplysportscience.co.uk/btec-learn-u24-personal-training-methods-and-programming.html", "name": "Unit 24 Personal Training Methods and Programming", "description": "Student learning for Unit 24: Personal Training Methods and Programming. Deep dive, worked examples, practice and key terms.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}, "author": {"@type": "Person", "name": "Phil Mathe"}, "learningResourceType": "Study notes", "educationalLevel": "BTEC Level 3", "about": "Sport science and physical education"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "BTEC Sport", "item": "https://www.simplysportscience.co.uk/btec-hub.html"}, {"@type": "ListItem", "position": 3, "name": "Unit 24", "item": "https://www.simplysportscience.co.uk/btec-u24-personal-training-methods-and-programming.html"}, {"@type": "ListItem", "position": 4, "name": "Learn"}]}]}</script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
@@ -314,18 +315,19 @@
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ib-hub.html">IB Sport Science</a></li>
-      <li><a href="cambridge-hub.html">AS Level PE</a></li>
-      <li><a href="btec-hub.html" class="active">BTEC Sport</a></li>
+    <ul class="nav-links" id="site-nav-links">
+      <li class="nav-home"><a href="index.html">Home</a></li>
+      <li class="nav-dd"><button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-courses">Courses<span class="nav-caret" aria-hidden="true"></span></button>
+        <ul class="nav-dd-menu" id="nav-courses"><li><a href="ib-hub.html"><span class="dd-dot" style="background:#4FA3F7" aria-hidden="true"></span>IB Sport Science<small>IB SEHS, SL and HL</small></a></li><li><a href="cambridge-hub.html"><span class="dd-dot" style="background:#F87171" aria-hidden="true"></span>AS Level PE<small>Cambridge International AS Level (8386)</small></a></li><li><a href="btec-hub.html" class="current"><span class="dd-dot" style="background:#34D399" aria-hidden="true"></span>BTEC Sport<small>Pearson BTEC International Level 3</small></a></li><li><a href="cnat-hub.html"><span class="dd-dot" style="background:#FB923C" aria-hidden="true"></span>CNAT Sport Science<small>OCR Cambridge National (J828)</small></a></li></ul></li>
+      <li><a href="revision.html" class="nav-rev">Revision</a></li>
       <li><a href="az-library.html">A–Z</a></li>
-      <li><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></li>
-      <li><a href="teacher-hub.html" class="teacher-link">Teacher Hub</a></li>
+      <li><a href="fitness-lab.html">Fitness Lab</a></li>
+      <li><a href="teacher-hub.html" class="teacher-link">Teachers</a></li>
     </ul>
   </div>
 </nav>
+<div class="course-bar cb-btec" role="navigation" aria-label="BTEC Sport"><div class="course-bar-inner"><a class="cb-name" href="btec-hub.html">BTEC Sport</a><a href="btec-hub.html" aria-current="true">Units</a><a href="btec-revision.html">Practice</a><a href="az-library.html?test=1&amp;course=btec">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a><a href="btec-teacher-hub.html">For teachers</a></div></div>
+
 
 <div class="breadcrumb"><div style="max-width:900px;margin:0 auto;">
   <a href="index.html">Home</a><span>›</span><a href="btec-hub.html">BTEC Sport</a><span>›</span><a href="btec-u24-personal-training-methods-and-programming.html">Unit 24</a><span>›</span>Learn
@@ -336,6 +338,8 @@
   <h1>Personal Training Methods and Programming</h1>
   <p>A personal trainer designs and delivers a programme around one person: their health, goals, habits and reasons for change. In this unit you will learn the biomechanics that affect exercise, how to support long-term change, how to screen for health conditions, and how to plan, deliver and review personal training sessions.</p>
 </div></div>
+
+<div class="unit-switch-wrap"><div class="unit-switch" role="navigation" aria-label="Unit 24 pages"><a href="btec-learn-u24-personal-training-methods-and-programming.html" aria-current="page">Study notes<small>Notes, slides and recall</small></a><a href="btec-u24-personal-training-methods-and-programming.html">Unit guide<small>Learning aims, criteria and assessment</small></a></div></div>
 
 <div class="page-inner">
 
@@ -416,6 +420,8 @@
     <p>Write or say your answer before you open the points. Use the points to check what you covered, not to copy.</p>
     <div class="ex-card"><div class="ex-head"><span class="pill pill-btec">3 marks</span><span class="pill pill-code">Practice 1</span></div><p class="ex-prompt">Explain biomechanics in personal training.</p><div class="ex-model"><strong>Your answer should include:</strong><ul class="points"><li>Name a biomechanical principle, such as lever length or centre of gravity.</li><li>Explain how it changes the choice of exercise for a named client.</li><li>Give a specific example.</li></ul></div></div>
     <div class="ex-card"><div class="ex-head"><span class="pill pill-btec">6 marks</span><span class="pill pill-code">Practice 2</span></div><p class="ex-prompt">Produce a safe, progressive personal training programme for a client, with a review point.</p><div class="ex-model"><strong>Your answer should include:</strong><ul class="points"><li>Base the programme on the client's goals and screening.</li><li>Show progression across the weeks, with sets, repetitions, load and frequency.</li><li>Set a review point and explain what would change the programme.</li></ul></div></div>
+  
+    <div class="pq-cta"><div class="pq-ic" aria-hidden="true">🎯</div><div class="pq-tx"><strong>Practise this unit</strong><span>13 worked examples for Unit 24 in the BTEC practice bank, each with a key-point self-check.</span></div><a class="pq-go" href="btec-revision.html?topic=Unit%2024">Practise Unit 24 →</a></div>
   </section>
 
   <section class="section" id="terms">
@@ -430,14 +436,14 @@
   </section>
 
   <div class="topic-nav">
-    <a href="btec-u24-personal-training-methods-and-programming.html"><span>Back to</span>← Unit 24 overview</a>
+    <a href="btec-learn-u23-enhanced-exercise-and-fitness-training.html"><span>Previous unit</span>← Unit 23: Enhanced Exercise and Fitness Training</a>
     <a href="btec-hub.html" class="next"><span>Back to</span>All BTEC units →</a>
   </div>
 
 </div>
 
-<div class="hub-footer">
-  <p><a href="index.html">Home</a>·<a href="az-library.html">A–Z Library</a>·<a href="teacher-hub.html">Teacher Hub</a>·<a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a>·<a href="about.html">About</a>·<a href="privacy.html">Privacy</a></p>
+<div class="hub-footer" role="contentinfo">
+  <div class="sf-map" role="navigation" aria-label="Site map"><div class="sf-col"><p class="sf-h">Courses</p><a href="ib-hub.html">IB Sport Science</a><a href="cambridge-hub.html">AS Level PE</a><a href="btec-hub.html">BTEC Sport</a><a href="cnat-hub.html">CNAT Sport Science</a></div><div class="sf-col"><p class="sf-h">Study</p><a href="revision.html">Revision Hub</a><a href="az-library.html">A–Z Library</a><a href="az-library.html?test=1">Flashcards</a><a href="fitness-lab.html">Fitness Lab</a></div><div class="sf-col"><p class="sf-h">Watch and listen</p><a href="https://www.youtube.com/@SimplySportScience" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/18z5qQdjBDvhq5UwX6X3h0" target="_blank" rel="noopener">Podcasts</a></div><div class="sf-col"><p class="sf-h">Simply Sport Science</p><a href="index.html">Home</a><a href="teacher-hub.html">Teacher Hub</a><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a></div></div>
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 

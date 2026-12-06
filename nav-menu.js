@@ -47,36 +47,6 @@
   var navEl=nav.parentNode;
   if(navEl&&getComputedStyle(navEl).position==='static')navEl.style.position='relative';
 
-  /* Add the Fitness Lab after the A-Z link if missing */
-  if(!list.querySelector('a[href$="fitness-lab.html"]')){
-    var az=list.querySelector('a[href$="az-library.html"]');
-    if(az&&az.parentNode&&az.parentNode.parentNode===list){
-      var li3=document.createElement('li'), a3=document.createElement('a');
-      a3.href=az.getAttribute('href').replace(/az-library\.html$/,'fitness-lab.html'); a3.textContent='Fitness Lab';
-      li3.appendChild(a3); list.insertBefore(li3,az.parentNode.nextSibling);
-    }
-  }
-
-  /* Add Revision if missing (relative to the same folder as the other nav links) */
-  if(!list.querySelector('a[href$="revision.html"]')){
-    var ref=list.querySelector('a[href$="ib-hub.html"]')||list.querySelector('a[href$="az-library.html"]');
-    if(ref){
-      var prefix=ref.getAttribute('href').replace(/[^\/]*$/,'');
-      var li=document.createElement('li'), a=document.createElement('a');
-      a.href=prefix+'revision.html'; a.textContent='Revision'; li.appendChild(a); list.appendChild(li);
-    }
-  }
-
-  /* Add CNAT Sport Science after BTEC if missing */
-  if(!list.querySelector('a[href$="cnat-hub.html"]')){
-    var bt=list.querySelector('a[href$="btec-hub.html"]');
-    if(bt&&bt.parentNode&&bt.parentNode.parentNode===list){
-      var li2=document.createElement('li'), a2=document.createElement('a');
-      a2.href=bt.getAttribute('href').replace(/btec-hub\.html$/,'cnat-hub.html'); a2.textContent='CNAT Sport';
-      li2.appendChild(a2); list.insertBefore(li2,bt.parentNode.nextSibling);
-    }
-  }
-
   if(!list.id) list.id='site-nav-links';
   var btn=document.createElement('button');
   btn.type='button'; btn.className='nav-toggle'; btn.setAttribute('aria-label','Open menu');
@@ -85,6 +55,8 @@
   nav.appendChild(btn);
 
   function set(open){
+    var wn=document.getElementById('whatsnew');if(open&&wn&&!wn.classList.contains('wn-hide')){wn.classList.add('wn-hide');wn.setAttribute('data-menu-hid','1');}
+    else if(!open&&wn&&wn.getAttribute('data-menu-hid')){wn.removeAttribute('data-menu-hid');wn.classList.remove('wn-hide');}
     list.classList.toggle('open',open);
     btn.setAttribute('aria-expanded',open?'true':'false');
     btn.setAttribute('aria-label',open?'Close menu':'Open menu');
@@ -93,17 +65,41 @@
   list.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&list.classList.contains('open')){set(false);btn.focus();}});
   document.addEventListener('click',function(e){if(list.classList.contains('open')&&!e.target.closest('nav'))set(false);});
+  /* Courses drop-down: opens on click, hover (desktop) or arrow keys; closes on Escape, outside click or when focus leaves */
+  function isCollapsed(){return window.innerWidth<=1100||navEl.classList.contains('nav-collapsed');}
+  var dds=[];
+  [].forEach.call(list.querySelectorAll('.nav-dd'),function(dd){
+    var b=dd.querySelector('.nav-dd-btn'),m=dd.querySelector('.nav-dd-menu');if(!b||!m)return;
+    var timer=0,byHover=false,canHover=window.matchMedia&&matchMedia('(hover:hover)').matches;
+    function openDD(o){if(isCollapsed())o=false;dd.classList.toggle('open',o);b.setAttribute('aria-expanded',(o||isCollapsed())?'true':'false');if(!o)byHover=false;}
+    function sync(){if(isCollapsed()){dd.classList.remove('open');b.setAttribute('aria-expanded','true');b.setAttribute('tabindex','-1');}
+      else{b.removeAttribute('tabindex');b.setAttribute('aria-expanded',dd.classList.contains('open')?'true':'false');}}
+    dds.push(sync);sync();
+    dd.addEventListener('mouseenter',function(){if(!canHover||isCollapsed())return;clearTimeout(timer);if(!dd.classList.contains('open')){openDD(true);byHover=true;}});
+    dd.addEventListener('mouseleave',function(){if(!canHover||isCollapsed())return;clearTimeout(timer);timer=setTimeout(function(){if(!m.contains(document.activeElement))openDD(false);},250);});
+    b.addEventListener('click',function(e){e.stopPropagation();if(isCollapsed())return;if(byHover){byHover=false;return;}openDD(!dd.classList.contains('open'));});
+    b.addEventListener('keydown',function(e){if(e.key==='ArrowDown'&&!isCollapsed()){e.preventDefault();openDD(true);var f=m.querySelector('a');if(f)f.focus();}});
+    m.addEventListener('keydown',function(e){var ls=[].slice.call(m.querySelectorAll('a')),i=ls.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'&&i>-1){e.preventDefault();ls[(i+1)%ls.length].focus();}
+      else if(e.key==='ArrowUp'&&i>-1){e.preventDefault();if(i===0)b.focus();else ls[i-1].focus();}});
+    dd.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){openDD(false);b.focus();e.stopPropagation();}});
+    dd.addEventListener('focusout',function(e){if(!isCollapsed()&&!dd.contains(e.relatedTarget))openDD(false);});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target))openDD(false);});
+  });
+  function syncDDs(){dds.forEach(function(f){f();});}
+
   /* Collapse to the menu button when the links overflow the bar (checked on load, resize and when the search button arrives). */
   var raf=0;
   function fit(){
     raf=0;
-    if(window.innerWidth<=1100){navEl.classList.remove('nav-collapsed','nav-tight');return;}
+    if(window.innerWidth<=1100){navEl.classList.remove('nav-collapsed','nav-tight');syncDDs();return;}
     var was=navEl.classList.contains('nav-collapsed');
     navEl.classList.remove('nav-collapsed','nav-tight');
     var over=nav.scrollWidth>nav.clientWidth+1;
     if(over){navEl.classList.add('nav-tight');over=nav.scrollWidth>nav.clientWidth+1;}
     navEl.classList.toggle('nav-collapsed',over);
     if(was&&!over)set(false);
+    syncDDs();
   }
   function queue(){if(!raf)raf=requestAnimationFrame(fit);}
   fit();
@@ -168,4 +164,39 @@
   var cs=document.currentScript; if(!cs||!cs.src||window.__sssSearch) return;
   var s=document.createElement('script'); s.src=cs.src.replace(/[^\/]*$/,'')+'site-search.js'; s.defer=true;
   document.head.appendChild(s);
+})();
+
+
+/* Remembers your course and the last topic you studied (this browser only), shows a
+   "Continue where you left off" card on the home page and course hubs, and puts your course first on the home page. */
+(function(){
+  var slug=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
+  var C={ib:{n:'IB Sport Science',cls:'cc-ib'},cam:{n:'AS Level PE',cls:'cc-cam'},btec:{n:'BTEC Sport',cls:'cc-btec'},cnat:{n:'CNAT Sport Science',cls:'cc-cnat'}};
+  var course=/^ib-/.test(slug)?'ib':/^(cam-|cambridge-)/.test(slug)?'cam':/^btec-/.test(slug)?'btec':/^cnat-/.test(slug)?'cnat':null;
+  function get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var topic=/^(ib-[abc]\d-\d-|cam-\d+-|cnat-r18\d-\d-|btec-learn-u\d|btec-u\d\d-|btec-unit-\d)/.test(slug);
+  if(course&&topic)put('sss_course_v1',course);
+  if(topic){var h1=document.querySelector('h1');put('sss_last_v1',{h:slug+'.html',n:h1?h1.textContent.replace(/\s+/g,' ').trim():slug,c:course,t:Date.now()});}
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var box=document.getElementById('sss-continue'),last=get('sss_last_v1');
+  if(box&&last&&last.h&&/^[a-z0-9-]+\.html$/.test(last.h)&&C[last.c]&&(!box.getAttribute('data-course')||box.getAttribute('data-course')===last.c)&&get('sss_cont_hide')!==last.h){
+    var rp=(get('sss_rp_v1')||{})[last.h.replace(/\.html$/,'')]||{},pct=Math.max(0,Math.min(100,Math.round(rp.pct||0)));
+    box.innerHTML='<div class="sc-ring" style="--p:'+pct+'%"><span>'+pct+'%</span></div><div class="sc-tx"><span class="sc-k">Continue where you left off</span><span class="sc-t">'+esc(last.n)+'</span><span class="sc-s">'+C[last.c].n+(pct?' · '+pct+'% of your revision path done':'')+'</span></div><a class="sc-go" href="'+esc(last.h)+'">Continue →</a><button type="button" class="sc-x">Hide</button>';
+    box.hidden=false;
+    box.querySelector('.sc-x').addEventListener('click',function(){put('sss_cont_hide',last.h);box.hidden=true;});
+  }
+  var mine=get('sss_course_v1'),grid=document.querySelector('.cc-grid');
+  if(grid&&C[mine]){var card=grid.querySelector('a.'+C[mine].cls);
+    if(card){grid.insertBefore(card,grid.firstChild);var body=card.querySelector('.cc-body');
+      if(body&&!body.querySelector('.cc-mine')){var t=document.createElement('span');t.className='cc-mine';t.textContent='Your course';body.insertBefore(t,body.firstChild);}}}
+})();
+
+/* Course bar: bring the current item into view and fade the edge while there is more to scroll */
+(function(){
+  var bar=document.querySelector('.course-bar-inner');if(!bar)return;
+  var cur=bar.querySelector('[aria-current]');
+  if(cur&&cur.offsetLeft+cur.offsetWidth>bar.clientWidth)bar.scrollLeft=cur.offsetLeft-60;
+  function edge(){bar.parentNode.classList.toggle('cb-more',bar.scrollLeft+bar.clientWidth<bar.scrollWidth-4);}
+  bar.addEventListener('scroll',edge,{passive:true});window.addEventListener('resize',edge);edge();
 })();

@@ -82,14 +82,16 @@
     '#sss-in{flex:1;background:#162032;border:1px solid #2D3F5E;border-radius:12px;color:#fff;padding:10px 12px;font:inherit}' +
     '#sss-go{background:#22D3EE;color:#0F172A;border:0;border-radius:12px;padding:0 16px;font-weight:900;cursor:pointer}' +
     '#sss-note{padding:0 12px 10px;font-size:11px;color:#94A3B8;text-align:center}';
+  css += '@media (max-width:760px){#sss-chat-btn.sss-mini{padding:13px;gap:0}#sss-chat-btn.sss-mini span{display:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var btn = document.createElement('button'); btn.id = 'sss-chat-btn'; btn.type = 'button'; btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M12 8.5v4M10 10.5h4" stroke="#22D3EE"/></svg><span>Ask anything about Sport Science</span><span class="sss-ai">AI</span>';
+  var btn = document.createElement('button'); btn.id = 'sss-chat-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask anything about Sport Science (AI study assistant)'); btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M12 8.5v4M10 10.5h4" stroke="#22D3EE"/></svg><span>Ask anything about Sport Science</span><span class="sss-ai">AI</span>';
   var box = document.createElement('div'); box.id = 'sss-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Simply Sport Science study assistant');
   box.innerHTML = '<header><div>Ask anything about Sport Science<small>Answers from this website</small></div><button type="button" aria-label="Close">×</button></header>' +
     '<div id="sss-msgs"></div><form id="sss-form"><input id="sss-in" maxlength="300" placeholder="Ask about any topic or term…" autocomplete="off"/><button id="sss-go" type="submit">Ask</button></form>' +
     '<div id="sss-note">AI can make mistakes. Check your specification and ask your teacher.</div>';
-  document.body.appendChild(btn); document.body.appendChild(box);
+  document.body.appendChild(btn);
+  (function(){var mini=function(){btn.classList.toggle('sss-mini', window.innerWidth<=760 && (window.scrollY>160 || !/(^|\/)(index\.html)?$/.test(location.pathname)));};window.addEventListener('scroll',mini,{passive:true});window.addEventListener('resize',mini);mini();})(); document.body.appendChild(box);
   var msgs = box.querySelector('#sss-msgs'), input = box.querySelector('#sss-in');
 
   function add(cls, text) { var d = document.createElement('div'); d.className = 'sss-m ' + cls; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
