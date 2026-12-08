@@ -171,11 +171,11 @@
    "Continue where you left off" card on the home page and course hubs, and puts your course first on the home page. */
 (function(){
   var slug=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
-  var C={ib:{n:'IB Sport Science',cls:'cc-ib'},cam:{n:'AS Level PE',cls:'cc-cam'},btec:{n:'BTEC Sport',cls:'cc-btec'},cnat:{n:'CNAT Sport Science',cls:'cc-cnat'}};
-  var course=/^ib-/.test(slug)?'ib':/^(cam-|cambridge-)/.test(slug)?'cam':/^btec-/.test(slug)?'btec':/^cnat-/.test(slug)?'cnat':null;
+  var C={ib:{n:'IB Sport Science',cls:'cc-ib'},cam:{n:'AS Level PE',cls:'cc-cam'},btec:{n:'BTEC Sport',cls:'cc-btec'},cnat:{n:'CNAT Sport Science',cls:'cc-cnat'},gcse:{n:'GCSE PE',cls:'cc-gcse'}};
+  var course=/^ib-/.test(slug)?'ib':/^(cam-|cambridge-)/.test(slug)?'cam':/^btec-/.test(slug)?'btec':/^cnat-/.test(slug)?'cnat':/^gcse-/.test(slug)?'gcse':null;
   function get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-  var topic=/^(ib-[abc]\d-\d-|cam-\d+-|cnat-r18\d-\d-|btec-learn-u\d|btec-u\d\d-|btec-unit-\d)/.test(slug);
+  var topic=/^(ib-[abc]\d-\d-|cam-\d+-|cnat-r18\d-\d-|btec-learn-u\d|btec-u\d\d-|btec-unit-\d|gcse-pe-(?!hub$|teacher-hub$|practice$))/.test(slug);
   if(course&&topic)put('sss_course_v1',course);
   if(topic){var h1=document.querySelector('h1');put('sss_last_v1',{h:slug+'.html',n:h1?h1.textContent.replace(/\s+/g,' ').trim():slug,c:course,t:Date.now()});}
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -199,4 +199,13 @@
   if(cur&&cur.offsetLeft+cur.offsetWidth>bar.clientWidth)bar.scrollLeft=cur.offsetLeft-60;
   function edge(){bar.parentNode.classList.toggle('cb-more',bar.scrollLeft+bar.clientWidth<bar.scrollWidth-4);}
   bar.addEventListener('scroll',edge,{passive:true});window.addEventListener('resize',edge);edge();
+})();
+
+/* GCSE PE: point "written NEA" links at the visitor's chosen exam board (set on the GCSE pages) */
+(function(){
+  var b;try{b=localStorage.getItem('sss_gcse_board');}catch(e){}
+  if(b!=='aqa'&&b!=='edexcel'&&b!=='ocr')return;
+  [].forEach.call(document.querySelectorAll('a[data-gcse-nea]'),function(a){
+    var h=a.getAttribute('href')||'';if(!a.getAttribute('data-nea-default'))a.setAttribute('data-nea-default',h);
+    a.setAttribute('href',h.replace(/gcse-pe-hub\.html#nea$/,'gcse-nea-'+b+'.html'));});
 })();
