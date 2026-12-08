@@ -181,7 +181,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.1.1 Musculo-skeletal system",
     "edexcel": "C1 Topic 1.1",
     "ocr": "01 1.1.a"
-   }
+   },
+   "page": "gcse-pe-skeletal-system.html"
   },
   {
    "slug": "muscular-system",
@@ -191,7 +192,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.1.1 Musculo-skeletal system",
     "edexcel": "C1 Topic 1.1",
     "ocr": "01 1.1.b"
-   }
+   },
+   "page": "gcse-pe-muscular-system.html"
   },
   {
    "slug": "cardiorespiratory",
@@ -212,7 +214,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.1.2",
     "edexcel": "C1 Topics 2.1–2.2",
     "ocr": "01 1.1.c"
-   }
+   },
+   "page": "gcse-pe-movement-analysis.html"
   },
   {
    "slug": "fitness-testing",
@@ -222,7 +225,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.1.3",
     "edexcel": "C1 Topics 3.1–3.2",
     "ocr": "01 1.2.a (tests) · 02 2.3 (health)"
-   }
+   },
+   "page": "gcse-pe-fitness-testing.html"
   },
   {
    "slug": "training",
@@ -232,7 +236,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.1.3",
     "edexcel": "C1 Topic 3.3",
     "ocr": "01 1.2.b"
-   }
+   },
+   "page": "gcse-pe-training.html"
   },
   {
    "slug": "optimising-training",
@@ -241,8 +246,9 @@ window.GCSE_SYLLABUS = {
    "codes": {
     "aqa": "3.1.3",
     "edexcel": "C1 Topics 3.5–3.6",
-    "ocr": "01 1.2.c"
-   }
+    "ocr": "01 1.2.b (warm-up, cool-down) and 1.2.c (injury)"
+   },
+   "page": "gcse-pe-optimising-training.html"
   },
   {
    "slug": "use-of-data",
@@ -252,7 +258,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.1.4 and 3.2.4",
     "edexcel": "Topic 4 in both components",
     "ocr": "Built into both components"
-   }
+   },
+   "page": "gcse-pe-use-of-data.html"
   },
   {
    "slug": "skill-and-goals",
@@ -262,7 +269,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.1",
     "edexcel": "C2 Topics 2.1–2.2",
     "ocr": "02 2.2"
-   }
+   },
+   "page": "gcse-pe-skill-and-goals.html"
   },
   {
    "slug": "guidance-and-mental-prep",
@@ -272,7 +280,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.1",
     "edexcel": "C2 Topics 2.3–2.4",
     "ocr": "02 2.2"
-   }
+   },
+   "page": "gcse-pe-guidance-and-mental-prep.html"
   },
   {
    "slug": "engagement-patterns",
@@ -282,7 +291,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.2",
     "edexcel": "C2 Topic 3.1",
     "ocr": "02 2.1.a"
-   }
+   },
+   "page": "gcse-pe-engagement-patterns.html"
   },
   {
    "slug": "commercialisation",
@@ -292,7 +302,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.2",
     "edexcel": "C2 Topic 3.2",
     "ocr": "02 2.1.b"
-   }
+   },
+   "page": "gcse-pe-commercialisation.html"
   },
   {
    "slug": "ethics-and-drugs",
@@ -302,7 +313,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.2",
     "edexcel": "C2 Topic 3.3 (drugs in C1 Topic 3.5)",
     "ocr": "02 2.1.c"
-   }
+   },
+   "page": "gcse-pe-ethics-and-drugs.html"
   },
   {
    "slug": "health-and-wellbeing",
@@ -312,7 +324,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.3",
     "edexcel": "C2 Topics 1.1–1.2",
     "ocr": "02 2.3"
-   }
+   },
+   "page": "gcse-pe-health-and-wellbeing.html"
   },
   {
    "slug": "diet-and-nutrition",
@@ -322,7 +335,8 @@ window.GCSE_SYLLABUS = {
     "aqa": "3.2.3",
     "edexcel": "C2 Topic 1.3",
     "ocr": "02 2.3"
-   }
+   },
+   "page": "gcse-pe-diet-and-nutrition.html"
   }
  ]
 };
@@ -993,6 +1007,2420 @@ window.GCSE_QUESTIONS = [
    "Sponsorship money helps sport develop and become more attractive to watch, which increases media interest: each relies on the others."
   ],
   "examiner_tip": "Show the links in both directions. A diagram with arrows can help you plan your answer."
+ },
+ {
+  "id": "GC-U01-M1",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 1"
+  },
+  "topic": "skeletal-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which bone is a flat bone?",
+  "mark_scheme": [
+   "The sternum is flat: it protects the heart and gives a broad area for muscle attachment."
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words.",
+  "options": [
+   "Femur",
+   "Sternum",
+   "Carpal",
+   "Vertebra"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U01-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "What joins bone to bone?",
+  "mark_scheme": [
+   "Ligaments join bone to bone and keep the joint stable. Tendons join muscle to bone."
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words.",
+  "options": [
+   "Tendon",
+   "Cartilage",
+   "Ligament",
+   "Bursa"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U01-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which movement happens at the hip when a footballer swings the leg back before a kick?",
+  "mark_scheme": [
+   "Moving the leg back behind the body increases the angle at the hip: extension."
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words.",
+  "options": [
+   "Flexion",
+   "Extension",
+   "Abduction",
+   "Rotation"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U01-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which joint type is the shoulder?",
+  "mark_scheme": [
+   "The shoulder and hip are ball and socket joints, with the greatest range of movement."
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words.",
+  "options": [
+   "Hinge",
+   "Pivot",
+   "Condyloid",
+   "Ball and socket"
+  ],
+  "answer": "D"
+ },
+ {
+  "id": "GC-U01-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 4,
+  "question_type": "short",
+  "question": "State two functions of the skeleton and give a sporting example of each.",
+  "mark_scheme": [
+   "A function, e.g. protection",
+   "A sporting example of it, e.g. the ribs protect the lungs in a tackle",
+   "A second function, e.g. movement",
+   "A sporting example of it, e.g. the femur and tibia move at the knee to kick a ball"
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words."
+ },
+ {
+  "id": "GC-U01-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 3,
+  "question_type": "short",
+  "question": "Name the joint type at the hip and two movements it allows.",
+  "mark_scheme": [
+   "Ball and socket",
+   "One movement from flexion, extension, abduction, adduction, rotation, circumduction",
+   "A second movement from the same list"
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words."
+ },
+ {
+  "id": "GC-U01-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain the role of synovial fluid.",
+  "mark_scheme": [
+   "Lubricates the joint",
+   "So friction is reduced and bones move smoothly"
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words."
+ },
+ {
+  "id": "GC-U01-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "skeletal-system",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Name the movement at the ankle when a sprinter pushes off the blocks.",
+  "mark_scheme": [
+   "Plantar flexion."
+  ],
+  "examiner_tip": "For \"explain\" questions, name the function, say how it helps and add a sporting example. Three linked ideas earn more than three separate words."
+ },
+ {
+  "id": "GC-U02-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "muscular-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which muscle extends the arm at the elbow?",
+  "mark_scheme": [
+   "The triceps extend the elbow, for example in a chest pass."
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise.",
+  "options": [
+   "Biceps",
+   "Deltoid",
+   "Triceps",
+   "Pectorals"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U02-M2",
+  "board": "aqa",
+  "paper": {
+   "aqa": "Paper 1"
+  },
+  "topic": "muscular-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Holding a plank is an example of which contraction?",
+  "mark_scheme": [
+   "In a plank the muscles contract but stay the same length: isometric."
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise.",
+  "options": [
+   "Concentric",
+   "Eccentric",
+   "Isometric",
+   "Isotonic"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U02-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "muscular-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which pair works together at the knee?",
+  "mark_scheme": [
+   "The quadriceps and hamstrings are the antagonistic pair at the knee."
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise.",
+  "options": [
+   "Biceps and triceps",
+   "Quadriceps and hamstrings",
+   "Gluteals and deltoids",
+   "Pectorals and latissimus dorsi"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U02-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "muscular-system",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which muscle flexes the leg at the hip?",
+  "mark_scheme": [
+   "The hip flexors bring the knee forward and up, as in sprinting."
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise.",
+  "options": [
+   "Gluteals",
+   "Hip flexors",
+   "Hamstrings",
+   "Gastrocnemius"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U02-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "muscular-system",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Name the agonist and antagonist at the knee during the upward phase of a squat.",
+  "mark_scheme": [
+   "Agonist: quadriceps",
+   "Antagonist: hamstrings"
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise."
+ },
+ {
+  "id": "GC-U02-Q2",
+  "board": "aqa",
+  "paper": {
+   "aqa": "Paper 1"
+  },
+  "topic": "muscular-system",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Which type of contraction happens in the biceps as a weight is lowered slowly?",
+  "mark_scheme": [
+   "Eccentric (isotonic) contraction."
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise."
+ },
+ {
+  "id": "GC-U02-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "muscular-system",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Which muscle causes plantar flexion at the ankle?",
+  "mark_scheme": [
+   "Gastrocnemius."
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise."
+ },
+ {
+  "id": "GC-U02-Q4",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 1"
+  },
+  "topic": "muscular-system",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why a marathon runner benefits from a high proportion of slow twitch fibres.",
+  "mark_scheme": [
+   "Slow twitch fibres work aerobically and are slow to fatigue",
+   "So the runner can keep working for a long time"
+  ],
+  "examiner_tip": "Write \"the quadriceps extend the leg at the knee\", not just \"the quadriceps extend\". The joint makes the answer precise."
+ },
+ {
+  "id": "GC-U03-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "cardiorespiratory",
+  "marks": 4,
+  "question_type": "short",
+  "question": "Name the four chambers of the heart.",
+  "mark_scheme": [
+   "Right atrium",
+   "Left atrium",
+   "Right ventricle",
+   "Left ventricle"
+  ],
+  "examiner_tip": "Check the command word and the marks: one creditable point per mark."
+ },
+ {
+  "id": "GC-U03-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "cardiorespiratory",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Calculate cardiac output for a stroke volume of 80 ml and a heart rate of 150 bpm.",
+  "mark_scheme": [
+   "80 × 150 = 12,000 ml per minute",
+   "= 12 litres per minute"
+  ],
+  "examiner_tip": "Check the command word and the marks: one creditable point per mark."
+ },
+ {
+  "id": "GC-U03-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "cardiorespiratory",
+  "marks": 4,
+  "question_type": "short",
+  "question": "Explain two features of the alveoli that help gas exchange.",
+  "mark_scheme": [
+   "Thin walls",
+   "Give a short diffusion distance",
+   "Large surface area",
+   "Lets more oxygen diffuse at once",
+   "Accept a rich capillary supply"
+  ],
+  "examiner_tip": "Check the command word and the marks: one creditable point per mark."
+ },
+ {
+  "id": "GC-U03-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "cardiorespiratory",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Write the word equation for anaerobic respiration.",
+  "mark_scheme": [
+   "glucose → energy + lactic acid."
+  ],
+  "examiner_tip": "Check the command word and the marks: one creditable point per mark."
+ },
+ {
+  "id": "GC-U04-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "In a second class lever, what is in the middle?",
+  "mark_scheme": [
+   "Second class: load in the middle, as at the ankle when rising onto the toes."
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited.",
+  "options": [
+   "Fulcrum",
+   "Effort",
+   "Load",
+   "Axis"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U04-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "A front somersault takes place in which plane?",
+  "mark_scheme": [
+   "Flexion and extension movements, such as a somersault, take place in the sagittal plane."
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited.",
+  "options": [
+   "Sagittal",
+   "Frontal",
+   "Transverse",
+   "Longitudinal"
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "GC-U04-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which movement happens in the transverse plane?",
+  "mark_scheme": [
+   "Rotation takes place in the transverse plane."
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited.",
+  "options": [
+   "Flexion",
+   "Abduction",
+   "Rotation",
+   "Extension"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U04-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which statement about third class levers is true?",
+  "mark_scheme": [
+   "Third class levers have a short effort arm: a mechanical disadvantage, but more speed and range of movement."
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited.",
+  "options": [
+   "They give a mechanical advantage",
+   "The load is in the middle",
+   "They give speed and range of movement",
+   "They are rare in the body"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U04-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Which class of lever operates at the knee when kicking a ball?",
+  "mark_scheme": [
+   "Third class (effort in the middle)."
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited."
+ },
+ {
+  "id": "GC-U04-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Name the plane and axis for a cartwheel.",
+  "mark_scheme": [
+   "Frontal plane",
+   "Sagittal axis for AQA and Edexcel, frontal axis for OCR"
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited."
+ },
+ {
+  "id": "GC-U04-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why a second class lever has a mechanical advantage.",
+  "mark_scheme": [
+   "The effort arm is longer than the load arm",
+   "So a large load can be moved with little effort"
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited."
+ },
+ {
+  "id": "GC-U04-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "movement-analysis",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Name the plane and axis for a full twist in trampolining.",
+  "mark_scheme": [
+   "Transverse plane",
+   "Longitudinal axis (AQA, OCR) or vertical axis (Edexcel)"
+  ],
+  "examiner_tip": "The planes are the same for everyone but the axes are not. An answer using another board's name may not be credited."
+ },
+ {
+  "id": "GC-U05-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which test measures power?",
+  "mark_scheme": [
+   "The vertical jump measures power (strength × speed) in the legs."
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark.",
+  "options": [
+   "Sit and reach",
+   "Vertical jump",
+   "Stork stand",
+   "Ruler drop"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U05-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which component is \"the ability to change direction quickly with control\"?",
+  "mark_scheme": [
+   "Agility combines speed with control when changing direction."
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark.",
+  "options": [
+   "Speed",
+   "Balance",
+   "Agility",
+   "Coordination"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U05-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which test measures strength?",
+  "mark_scheme": [
+   "The handgrip dynamometer measures grip strength in kg."
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark.",
+  "options": [
+   "Handgrip dynamometer",
+   "Harvard step test",
+   "Illinois agility run",
+   "Wall toss"
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "GC-U05-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Why is the multi-stage fitness test a maximal test?",
+  "mark_scheme": [
+   "Maximal tests need the performer to work to exhaustion, so the score depends on motivation."
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark.",
+  "options": [
+   "It uses a heart rate monitor",
+   "The performer works until they can no longer keep up",
+   "It lasts exactly 12 minutes",
+   "It is done indoors"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U05-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Define health.",
+  "mark_scheme": [
+   "A state of complete physical, mental and social well-being, not merely the absence of disease or infirmity."
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark."
+ },
+ {
+  "id": "GC-U05-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 3,
+  "question_type": "short",
+  "question": "Name a test for agility and describe how it is carried out.",
+  "mark_scheme": [
+   "Illinois agility run",
+   "Performer lies face down at the start, runs the set course of cones as fast as possible",
+   "Time is recorded"
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark."
+ },
+ {
+  "id": "GC-U05-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 1,
+  "question_type": "short",
+  "question": "AQA/OCR: give one limitation of the multi-stage fitness test.",
+  "mark_scheme": [
+   "E.g. depends on motivation; not specific to all sports; running only; affected by conditions or surface."
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark."
+ },
+ {
+  "id": "GC-U05-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "fitness-testing",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why a performer compares their score with normative data.",
+  "mark_scheme": [
+   "To rate their performance against others of the same age and sex",
+   "And identify whether it is a strength or weakness"
+  ],
+  "examiner_tip": "For component questions, define the component and apply it to the named sport. A definition alone rarely gets the application mark."
+ },
+ {
+  "id": "GC-U06-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "What is the maximum heart rate of a 15-year-old?",
+  "mark_scheme": [
+   "220 − 15 = 205 bpm."
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong.",
+  "options": [
+   "185 bpm",
+   "200 bpm",
+   "205 bpm",
+   "215 bpm"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U06-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which training method uses varied pace and terrain?",
+  "mark_scheme": [
+   "Fartlek means \"speed play\": changes of pace and terrain."
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong.",
+  "options": [
+   "Continuous",
+   "Fartlek",
+   "Circuit",
+   "Weight"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U06-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Losing fitness after an injury stops training is called:",
+  "mark_scheme": [
+   "Reversibility: fitness gains are lost when training stops."
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong.",
+  "options": [
+   "Tedium",
+   "Specificity",
+   "Reversibility",
+   "Overload"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U06-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which method best develops power?",
+  "mark_scheme": [
+   "Plyometrics, such as bounding and box jumps, develop power."
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong.",
+  "options": [
+   "Continuous training",
+   "Plyometric training",
+   "Static stretching",
+   "Long, slow swimming"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U06-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "AQA/Edexcel: calculate the aerobic training zone for a 20-year-old.",
+  "mark_scheme": [
+   "Max HR = 220 − 20 = 200 bpm",
+   "60–80% = 120–160 bpm"
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong."
+ },
+ {
+  "id": "GC-U06-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain progressive overload using an example.",
+  "mark_scheme": [
+   "Gradually increasing the training load so the body adapts",
+   "E.g. adding 2.5 kg to a squat every two weeks"
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong."
+ },
+ {
+  "id": "GC-U06-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Give one advantage and one disadvantage of fartlek training.",
+  "mark_scheme": [
+   "Advantage, e.g. the changes of pace are like a game",
+   "Disadvantage, e.g. hard to monitor, so it is easy to ease off"
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong."
+ },
+ {
+  "id": "GC-U06-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "State what the four parts of FITT stand for.",
+  "mark_scheme": [
+   "Frequency and intensity",
+   "Time and type"
+  ],
+  "examiner_tip": "Write 220 − age, then each percentage. A method mark is often available even if the final number is wrong."
+ },
+ {
+  "id": "GC-U07-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "optimising-training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is the first phase of a warm-up?",
+  "mark_scheme": [
+   "A warm-up starts with a pulse raiser, such as jogging, to raise heart rate and temperature gradually."
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks.",
+  "options": [
+   "Skill-based practice",
+   "Static stretching",
+   "Pulse raiser",
+   "Mental rehearsal"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U07-M2",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 1"
+  },
+  "topic": "optimising-training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "A sprain is an injury to a:",
+  "mark_scheme": [
+   "Sprains affect ligaments; strains affect muscles or tendons."
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks.",
+  "options": [
+   "Muscle",
+   "Tendon",
+   "Ligament",
+   "Bone"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U07-M3",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 1"
+  },
+  "topic": "optimising-training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "What is the main purpose of a PAR-Q?",
+  "mark_scheme": [
+   "A PAR-Q screens for health problems before a person starts training."
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks.",
+  "options": [
+   "To test fitness",
+   "To check someone is ready to start exercise safely",
+   "To record training sessions",
+   "To set SMART targets"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U07-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "optimising-training",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is a benefit of a cool-down?",
+  "mark_scheme": [
+   "Keeping breathing and heart rate raised brings oxygen to help remove lactic acid."
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks.",
+  "options": [
+   "It raises body temperature",
+   "It helps remove lactic acid",
+   "It increases arousal",
+   "It improves reaction time"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U07-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "optimising-training",
+  "marks": 3,
+  "question_type": "short",
+  "question": "Name three phases of a warm-up.",
+  "mark_scheme": [
+   "Pulse raiser",
+   "Mobility",
+   "Stretching",
+   "Dynamic movements",
+   "Skill-based practice or skill rehearsal",
+   "Mental preparation (AQA)"
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks."
+ },
+ {
+  "id": "GC-U07-Q2",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 1"
+  },
+  "topic": "optimising-training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "What does RICE stand for?",
+  "mark_scheme": [
+   "Rest and ice",
+   "Compression and elevation"
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks."
+ },
+ {
+  "id": "GC-U07-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "optimising-training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why a cool-down helps recovery.",
+  "mark_scheme": [
+   "Keeps heart rate and breathing raised so more oxygen is delivered",
+   "To help remove lactic acid / prevent blood pooling"
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks."
+ },
+ {
+  "id": "GC-U07-Q4",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 1"
+  },
+  "topic": "optimising-training",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Describe the difference between a sprain and a strain.",
+  "mark_scheme": [
+   "A sprain is an injury to a ligament",
+   "A strain is an injury to a muscle or tendon"
+  ],
+  "examiner_tip": "Give examples from the named sport, such as passing drills for netball. Generic answers lose application marks."
+ },
+ {
+  "id": "GC-U08-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "skill-and-goals",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is an ability rather than a skill?",
+  "mark_scheme": [
+   "Reaction time is an inherited ability that supports many skills."
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing.",
+  "options": [
+   "A lay-up",
+   "A forward roll",
+   "Reaction time",
+   "A chest pass"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U08-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "skill-and-goals",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "A pass in a football match is best described as:",
+  "mark_scheme": [
+   "It is affected by the changing environment: teammates, opponents and the ball."
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing.",
+  "options": [
+   "Open",
+   "Closed",
+   "Self-paced",
+   "Fine"
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "GC-U08-M3",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 2"
+  },
+  "topic": "skill-and-goals",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Practice with no rest intervals is called:",
+  "mark_scheme": [
+   "Massed practice is continuous practice without breaks."
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing.",
+  "options": [
+   "Distributed",
+   "Variable",
+   "Massed",
+   "Fixed"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U08-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "skill-and-goals",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which goal is a performance goal?",
+  "mark_scheme": [
+   "It is about the performer's own standard, not the result against others."
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing.",
+  "options": [
+   "Win the county final",
+   "Finish in the top three",
+   "Raise my free-throw success from 60% to 70%",
+   "Beat our rivals"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U08-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "skill-and-goals",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Place a penalty kick on the open–closed continuum and justify your answer.",
+  "mark_scheme": [
+   "Closed (towards the closed end)",
+   "Because the ball is stationary and the environment is stable / the kicker chooses when to start"
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing."
+ },
+ {
+  "id": "GC-U08-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "skill-and-goals",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain one difference between a skill and an ability.",
+  "mark_scheme": [
+   "A skill is learned",
+   "Whereas an ability is inherited"
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing."
+ },
+ {
+  "id": "GC-U08-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "skill-and-goals",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Give a performance goal for a 400 m runner.",
+  "mark_scheme": [
+   "E.g. improve personal best from 58 s to 57 s; improve the pace of the final 100 m."
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing."
+ },
+ {
+  "id": "GC-U08-Q4",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 2"
+  },
+  "topic": "skill-and-goals",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Which type of practice best suits a beginner learning a complex skill? Explain why.",
+  "mark_scheme": [
+   "Distributed practice",
+   "Because the rest breaks reduce fatigue and allow feedback / mental rehearsal"
+  ],
+  "examiner_tip": "Naming the end of the continuum is rarely enough. Add \"because...\" and refer to the environment, decisions or timing."
+ },
+ {
+  "id": "GC-U09-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "A coach holding a beginner's arms through a golf swing is using:",
+  "mark_scheme": [
+   "The coach physically moves the performer: manual guidance."
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice.",
+  "options": [
+   "Visual guidance",
+   "Verbal guidance",
+   "Manual guidance",
+   "Mechanical guidance"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U09-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Feedback from the feel of the movement is:",
+  "mark_scheme": [
+   "Intrinsic feedback comes from within, through the senses."
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice.",
+  "options": [
+   "Extrinsic",
+   "Intrinsic",
+   "Terminal",
+   "Negative"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U09-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Focusing on the ball and ignoring the crowd is:",
+  "mark_scheme": [
+   "Selective attention filters out irrelevant information."
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice.",
+  "options": [
+   "Positive thinking",
+   "Selective attention",
+   "Imagery",
+   "Manual guidance"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U09-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which guidance is most likely to cause information overload?",
+  "mark_scheme": [
+   "Long verbal instructions can overload a beginner."
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice.",
+  "options": [
+   "Visual",
+   "Verbal",
+   "Manual",
+   "Mechanical"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U09-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Which type of guidance suits a beginner gymnast learning a handstand? Explain why.",
+  "mark_scheme": [
+   "Manual or mechanical guidance",
+   "Because the coach or equipment supports them, keeping them safe and building confidence"
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice."
+ },
+ {
+  "id": "GC-U09-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain the difference between knowledge of results and knowledge of performance.",
+  "mark_scheme": [
+   "KR is about the outcome, e.g. whether the shot scored",
+   "KP is about the quality of the technique"
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice."
+ },
+ {
+  "id": "GC-U09-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Name two mental preparation techniques.",
+  "mark_scheme": [
+   "Imagery",
+   "Mental rehearsal",
+   "Selective attention",
+   "Positive thinking / self-talk",
+   "Deep breathing"
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice."
+ },
+ {
+  "id": "GC-U09-Q4",
+  "board": "aqa",
+  "paper": {
+   "aqa": "Paper 2"
+  },
+  "topic": "guidance-and-mental-prep",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why a snooker player needs a lower level of arousal than a rugby prop.",
+  "mark_scheme": [
+   "Snooker uses fine skills that need control and concentration, which over-arousal would disrupt",
+   "A prop uses gross skills that benefit from high arousal"
+  ],
+  "examiner_tip": "Most guidance and feedback questions hinge on beginner versus elite. Say which, then justify your choice."
+ },
+ {
+  "id": "GC-U10-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is a practical barrier to participation?",
+  "mark_scheme": [
+   "Cost is a practical (socio-economic) barrier."
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\".",
+  "options": [
+   "Lack of role models",
+   "Cost of membership",
+   "Stereotypes",
+   "Peer pressure"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U10-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Walking football is mainly aimed at increasing participation by:",
+  "mark_scheme": [
+   "It reduces impact and running, which suits older adults."
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\".",
+  "options": [
+   "Teenagers",
+   "Older adults",
+   "Elite athletes",
+   "Children"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U10-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Adapted sport mainly helps which group?",
+  "mark_scheme": [
+   "Adapted rules and equipment allow disabled people to take part."
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\".",
+  "options": [
+   "Disabled people",
+   "Lower-income families",
+   "Teenagers",
+   "Older adults"
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "GC-U10-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which strategy is an example of \"promotion\"?",
+  "mark_scheme": [
+   "Promotion encourages people through advertising and campaigns."
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\".",
+  "options": [
+   "Building a new pool",
+   "A national advertising campaign",
+   "Cheaper membership",
+   "Better bus links"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U10-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Give two reasons why people from low-income families may take part in less sport.",
+  "mark_scheme": [
+   "Cost of kit, membership or fees",
+   "Cost of travel",
+   "Less free time due to work"
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\"."
+ },
+ {
+  "id": "GC-U10-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Suggest a strategy to increase participation by older adults.",
+  "mark_scheme": [
+   "E.g. walking football; low-impact classes; off-peak concessions."
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\"."
+ },
+ {
+  "id": "GC-U10-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain how role models can influence participation.",
+  "mark_scheme": [
+   "People copy / are inspired by role models they identify with",
+   "So successful role models from a group can encourage others in that group to take part"
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\"."
+ },
+ {
+  "id": "GC-U10-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "engagement-patterns",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain one way the media could increase participation by women.",
+  "mark_scheme": [
+   "More coverage of women's sport",
+   "Creates visible role models and challenges stereotypes, encouraging women to take part"
+  ],
+  "examiner_tip": "\"Women may have fewer role models because women's sport gets less media coverage\" earns more than \"gender\"."
+ },
+ {
+  "id": "GC-U11-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "The golden triangle links sport, the media and:",
+  "mark_scheme": [
+   "Sport, the media and sponsorship form the golden triangle."
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers.",
+  "options": [
+   "Spectators",
+   "Sponsorship",
+   "Officials",
+   "Governing bodies"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U11-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is a disadvantage of commercialisation for spectators?",
+  "mark_scheme": [
+   "Pay-per-view and subscriptions make watching more expensive."
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers.",
+  "options": [
+   "More sport on TV",
+   "Better replays",
+   "Higher subscription costs",
+   "Better facilities"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U11-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Why do businesses sponsor sport?",
+  "mark_scheme": [
+   "Sponsors gain exposure to the sport's audience and link their brand to success."
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers.",
+  "options": [
+   "To change the rules",
+   "For publicity and a positive image",
+   "To coach performers",
+   "To reduce the cost of tickets"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U11-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is a negative effect of the media on sport?",
+  "mark_scheme": [
+   "Broadcasters may move kick-off times to suit viewing figures."
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers.",
+  "options": [
+   "Creates role models",
+   "Increases funding",
+   "Changes event times to suit TV",
+   "Raises the profile of the sport"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U11-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Define commercialisation.",
+  "mark_scheme": [
+   "Managing and promoting sport to make a profit."
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers."
+ },
+ {
+  "id": "GC-U11-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 3,
+  "question_type": "short",
+  "question": "Explain the golden triangle.",
+  "mark_scheme": [
+   "Sport, media and sponsorship depend on each other",
+   "Media coverage attracts sponsors who pay for exposure",
+   "The money develops the sport, attracting more media coverage"
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers."
+ },
+ {
+  "id": "GC-U11-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Give one disadvantage of sponsorship for a performer.",
+  "mark_scheme": [
+   "E.g. pressure to perform; may lose the deal; publicity commitments; must use the sponsor's kit."
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers."
+ },
+ {
+  "id": "GC-U11-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "commercialisation",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain one positive effect of the media on spectators.",
+  "mark_scheme": [
+   "More sport is shown / replays and expert analysis",
+   "So spectators can watch at home and understand the action better"
+  ],
+  "examiner_tip": "Answers must match the group in the question: a benefit for the sponsor will not score in a question about performers."
+ },
+ {
+  "id": "GC-U12-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Kicking the ball out of play so an injured opponent can be treated is:",
+  "mark_scheme": [
+   "It shows fair play and respect for opponents."
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them.",
+  "options": [
+   "Gamesmanship",
+   "Sportsmanship",
+   "Deviance",
+   "Hooliganism"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U12-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which PED is most likely to be used in shooting?",
+  "mark_scheme": [
+   "Beta blockers steady the hands by lowering heart rate."
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them.",
+  "options": [
+   "Anabolic steroids",
+   "EPO",
+   "Beta blockers",
+   "Stimulants"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U12-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "EPO increases:",
+  "mark_scheme": [
+   "EPO is a peptide hormone that increases red blood cell production, so more oxygen is carried."
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them.",
+  "options": [
+   "Muscle size",
+   "Red blood cell production",
+   "Alertness",
+   "Water loss"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U12-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Why might a jockey take diuretics?",
+  "mark_scheme": [
+   "Diuretics increase urine production, causing rapid weight loss."
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them.",
+  "options": [
+   "To build muscle",
+   "To lose weight quickly",
+   "To reduce pain",
+   "To stay calm"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U12-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Define gamesmanship and give an example.",
+  "mark_scheme": [
+   "Bending the rules to gain an advantage without breaking them",
+   "E.g. time-wasting, sledging"
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them."
+ },
+ {
+  "id": "GC-U12-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why an archer might take beta blockers.",
+  "mark_scheme": [
+   "They lower heart rate and reduce shaking",
+   "Giving steadier hands and a more accurate shot"
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them."
+ },
+ {
+  "id": "GC-U12-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Give two side effects of anabolic steroids.",
+  "mark_scheme": [
+   "Liver damage",
+   "Aggression",
+   "Heart disease",
+   "Acne",
+   "Infertility"
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them."
+ },
+ {
+  "id": "GC-U12-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "ethics-and-drugs",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Give two strategies used to reduce hooliganism.",
+  "mark_scheme": [
+   "Segregation",
+   "All-seater stadiums",
+   "Alcohol bans",
+   "Early kick-offs",
+   "CCTV",
+   "Banning orders",
+   "Police presence"
+  ],
+  "examiner_tip": "For a PED question, check whether it asks how the drug helps performance or what harm it does. Do not swap them."
+ },
+ {
+  "id": "GC-U13-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is an emotional benefit of exercise?",
+  "mark_scheme": [
+   "Reducing stress is an emotional benefit; making friends is social."
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score.",
+  "options": [
+   "Stronger bones",
+   "Lower blood pressure",
+   "Reduced stress",
+   "Making friends"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U13-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "A lifestyle with little or no physical activity is called:",
+  "mark_scheme": [
+   "Sedentary means mostly sitting, with little activity."
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score.",
+  "options": [
+   "Sedentary",
+   "Active",
+   "Aerobic",
+   "Balanced"
+  ],
+  "answer": "A"
+ },
+ {
+  "id": "GC-U13-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Osteoporosis affects the:",
+  "mark_scheme": [
+   "Osteoporosis makes bones weak and brittle; weight-bearing exercise helps prevent it."
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score.",
+  "options": [
+   "Heart",
+   "Lungs",
+   "Bones",
+   "Muscles"
+  ],
+  "answer": "C"
+ },
+ {
+  "id": "GC-U13-M4",
+  "board": "aqa",
+  "paper": {
+   "aqa": "Paper 2"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "A muscular performer with wide shoulders and narrow hips is a:",
+  "mark_scheme": [
+   "Mesomorphs are muscular, suiting power sports such as sprinting."
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score.",
+  "options": [
+   "Endomorph",
+   "Mesomorph",
+   "Ectomorph",
+   "Introvert"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U13-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 2,
+  "question_type": "short",
+  "question": "State two physical consequences of a sedentary lifestyle.",
+  "mark_scheme": [
+   "Obesity",
+   "CHD",
+   "High blood pressure",
+   "Type 2 diabetes",
+   "Osteoporosis",
+   "Poor posture"
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score."
+ },
+ {
+  "id": "GC-U13-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain one emotional benefit of regular exercise.",
+  "mark_scheme": [
+   "E.g. releases serotonin",
+   "Which improves mood and reduces stress"
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score."
+ },
+ {
+  "id": "GC-U13-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Give one social benefit of joining a sports club.",
+  "mark_scheme": [
+   "E.g. make friends; sense of belonging; teamwork; reduces loneliness."
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score."
+ },
+ {
+  "id": "GC-U13-Q4",
+  "board": "aqa",
+  "paper": {
+   "aqa": "Paper 2"
+  },
+  "topic": "health-and-wellbeing",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Which somatotype suits a marathon runner? Explain why.",
+  "mark_scheme": [
+   "Ectomorph",
+   ": light and thin with little fat to carry over long distances"
+  ],
+  "examiner_tip": "Check whether the question asks for a physical, emotional or social benefit. A social benefit in a physical question will not score."
+ },
+ {
+  "id": "GC-U14-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which nutrient is the main source of energy for exercise?",
+  "mark_scheme": [
+   "Carbohydrates are the main energy source for both aerobic and anaerobic activity."
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it.",
+  "options": [
+   "Protein",
+   "Carbohydrate",
+   "Fibre",
+   "Vitamins"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U14-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Iron is important because it helps:",
+  "mark_scheme": [
+   "Iron is needed for haemoglobin in red blood cells, which carries oxygen."
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it.",
+  "options": [
+   "Build bones",
+   "Form red blood cells",
+   "Digestion",
+   "Muscle repair"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U14-M3",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 2"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Carbohydrate loading is most useful for:",
+  "mark_scheme": [
+   "It maximises glycogen stores for long endurance events."
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it.",
+  "options": [
+   "A shot putter",
+   "A marathon runner",
+   "An archer",
+   "A gymnast"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U14-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which is an effect of dehydration?",
+  "mark_scheme": [
+   "Losing water reduces blood volume and thickens the blood, so the heart works harder."
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it.",
+  "options": [
+   "Lower heart rate",
+   "Thicker blood",
+   "Faster reactions",
+   "Lower body temperature"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U14-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 1,
+  "question_type": "short",
+  "question": "State the main function of protein.",
+  "mark_scheme": [
+   "Growth and repair of muscle (body tissue)."
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it."
+ },
+ {
+  "id": "GC-U14-Q2",
+  "board": "edexcel",
+  "paper": {
+   "edexcel": "Component 2"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Explain why a marathon runner might use carbohydrate loading.",
+  "mark_scheme": [
+   "To increase glycogen stores",
+   "So they have more energy and can delay fatigue in a long race"
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it."
+ },
+ {
+  "id": "GC-U14-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Give two effects of dehydration on performance.",
+  "mark_scheme": [
+   "Increased heart rate (blood thickens)",
+   "Overheating",
+   "Fatigue",
+   "Slower reactions",
+   "Cramp",
+   "Poor decisions"
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it."
+ },
+ {
+  "id": "GC-U14-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 2",
+   "edexcel": "Component 2",
+   "ocr": "Component 02"
+  },
+  "topic": "diet-and-nutrition",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Name two factors that affect optimum weight.",
+  "mark_scheme": [
+   "Height",
+   "Sex",
+   "Bone structure",
+   "Muscle girth"
+  ],
+  "examiner_tip": "State the nutrient, what it does and why the named performer needs it."
+ },
+ {
+  "id": "GC-U15-M1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "The median of 4, 7, 9, 12, 15 is:",
+  "mark_scheme": [
+   "The median is the middle value when the data is in order: 9."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what.",
+  "options": [
+   "7",
+   "9",
+   "9.4",
+   "11"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U15-M2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which method mainly collects qualitative data?",
+  "mark_scheme": [
+   "Interviews collect opinions and feelings."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what.",
+  "options": [
+   "30 m sprint",
+   "Interview",
+   "Heart rate monitor",
+   "Handgrip dynamometer"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U15-M3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "The range of 12, 18, 9, 22, 15 is:",
+  "mark_scheme": [
+   "22 − 9 = 13."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what.",
+  "options": [
+   "9",
+   "13",
+   "15.2",
+   "22"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U15-M4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "mcq",
+  "question": "Which chart best compares the scores of five players?",
+  "mark_scheme": [
+   "Bar charts compare separate categories."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what.",
+  "options": [
+   "Line graph",
+   "Bar chart",
+   "Pie chart",
+   "Scatter graph"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "GC-U15-Q1",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Is \"my legs felt heavy\" quantitative or qualitative data?",
+  "mark_scheme": [
+   "Qualitative."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what."
+ },
+ {
+  "id": "GC-U15-Q2",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 2,
+  "question_type": "short",
+  "question": "Calculate the mean of these press-up scores: 18, 22, 25, 31.",
+  "mark_scheme": [
+   "18 + 22 + 25 + 31 = 96",
+   "96 ÷ 4 = 24"
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what."
+ },
+ {
+  "id": "GC-U15-Q3",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Which type of graph best shows how heart rate changes during a run?",
+  "mark_scheme": [
+   "Line graph."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what."
+ },
+ {
+  "id": "GC-U15-Q4",
+  "board": "all",
+  "paper": {
+   "aqa": "Paper 1",
+   "edexcel": "Component 1",
+   "ocr": "Component 01"
+  },
+  "topic": "use-of-data",
+  "marks": 1,
+  "question_type": "short",
+  "question": "Give one advantage of quantitative data.",
+  "mark_scheme": [
+   "E.g. easy to compare / analyse; objective; can be shown on graphs."
+  ],
+  "examiner_tip": "Use figures with units from the graph or table. \"It went up\" is not enough: say from what to what."
  }
 ];
 window.GCSE = {syllabus: window.GCSE_SYLLABUS, questions: window.GCSE_QUESTIONS};
