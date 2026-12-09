@@ -23,7 +23,7 @@
 
   var css=document.createElement('style');
   css.textContent=
-  '.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;background:transparent;border:1px solid rgba(148,163,184,.35);border-radius:10px;cursor:pointer;color:#fff;padding:0;flex-shrink:0;}'+
+  '.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;background:transparent;border:1px solid rgba(148,163,184,.35);border-radius:8px;cursor:pointer;color:#fff;padding:0;flex-shrink:0;}'+
   '.nav-toggle:hover{background:rgba(107,33,212,.2);}'+
   '.nav-toggle:focus-visible{outline:2px solid #22D3EE;outline-offset:2px;}'+
   '.nav-toggle span{position:relative;display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:background .15s;}'+
@@ -33,7 +33,7 @@
   '.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg);}'+
   '.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg);}'+
   'nav .nav-links a{transition:color .2s,background-color .2s!important;}'+
-  '@media(min-width:1101px){nav .nav-inner .nav-links{gap:0;}nav .nav-inner .nav-links a{padding:7px 7px;font-size:12.5px;}nav.nav-tight .nav-inner .nav-links a{padding:7px 5px;font-size:12px;}}'+
+  '@media(min-width:1101px){nav .nav-inner .nav-links{gap:0;}nav .nav-inner .nav-links a{padding:7px 7px;font-size:12px;}nav.nav-tight .nav-inner .nav-links a{padding:7px 5px;font-size:12px;}}'+
   '@media(max-width:1100px){'+collapsed('nav')+'}'+collapsed('nav.nav-collapsed');
   /* The same menu-button layout is used below 1100px, and also on wider screens whenever the links do not fit on one line. */
   function collapsed(n){
@@ -126,13 +126,13 @@
     ['tiktok','TikTok','https://www.tiktok.com/@simplysportscienc','#000000']
   ];
   var css='.sss-soc{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:6px 0 4px}'+
-  '.sss-soc a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:48px;height:48px;border-radius:99px;color:#fff;text-decoration:none;font:700 15px system-ui,sans-serif;border:2px solid rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s,border-color .15s}'+
+  '.sss-soc a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:48px;height:48px;border-radius:50%;color:#fff;text-decoration:none;font:700 16px system-ui,sans-serif;border:2px solid rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s,border-color .15s}'+
   '.sss-soc a svg{width:24px;height:24px;fill:#fff;flex-shrink:0}'+
   '.sss-soc a:hover,.sss-soc a:focus-visible{transform:translateY(-3px) scale(1.06);border-color:#fff;box-shadow:0 8px 22px rgba(255,255,255,.18)}'+
   '.sss-soc a:focus-visible{outline:3px solid #22D3EE;outline-offset:3px}'+
-  '.sss-soc.sss-lg a{height:54px;padding:0 22px 0 18px}.sss-soc.sss-lg a svg{width:26px;height:26px}'+
+  '.sss-soc.sss-lg a{height:54px;padding:0 22px 0 18px;border-radius:6px}.sss-soc.sss-lg a svg{width:26px;height:26px}'+
   '.sss-soc:not(.sss-lg) a{width:48px}.sss-soc .sss-t{display:none}.sss-soc.sss-lg .sss-t{display:inline}'+
-  '.sss-soc-wrap{text-align:center;margin:16px 0 16px}.sss-soc-wrap small{display:block;margin-bottom:8px;font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}'+
+  '.sss-soc-wrap{text-align:center;margin:16px 0 16px}.sss-soc-wrap small{display:block;margin-bottom:8px;font:700 12px system-ui,sans-serif;color:#94A3B8}'+
   '.footer-soc.sss-done{display:block}';
   function row(lg){
     var h='<div class="sss-soc'+(lg?' sss-lg':'')+'">';

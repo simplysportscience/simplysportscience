@@ -34,11 +34,11 @@
   .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
   .logo img{width:42px;height:42px;object-fit:contain;}
-  .logo-tagline{font-size:9px;color:var(--amber);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
-  .logo-name{font-size:14px;font-weight:900;line-height:1.3;}
+  .logo-tagline{font-size:12px;color:var(--amber);font-weight:700;}
+  .logo-name{font-size:14px;font-weight:700;line-height:1.3;}
   .logo-name .c1{color:var(--cyan);}.logo-name .c2{color:var(--white);}
   .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
-  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:7px;transition:all 0.2s;white-space:nowrap;}
+  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:14px;font-weight:600;padding:7px 10px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
   .nav-links a:hover{color:var(--white);background:rgba(107,47,196,0.25);}
   .nav-links a.active{color:var(--magenta-light);}
   .nav-links a.teacher-link{color:var(--amber-light);}
@@ -53,94 +53,94 @@
   .topic-hero::before{content:'';position:absolute;top:-120px;right:-60px;width:520px;height:420px;background:radial-gradient(circle,rgba(196,33,138,0.22) 0%,transparent 70%);pointer-events:none;}
   .topic-hero-inner{max-width:900px;margin:0 auto;position:relative;}
   .topic-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-  .pill{font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:0.5px;}
+  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
   .pill-code{background:linear-gradient(135deg,var(--deep-purple),var(--magenta));color:var(--white);}
   .pill-theme{background:rgba(179,139,255,0.14);color:var(--violet-light);border:1px solid rgba(179,139,255,0.35);}
   .pill-level{background:rgba(232,160,32,0.14);color:var(--amber-light);border:1px solid rgba(232,160,32,0.4);}
-  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.12;margin-bottom:10px;}
-  .topic-hero p{font-size:15px;color:var(--grey-light);max-width:640px;}
+  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.12;margin-bottom:10px;}
+  .topic-hero p{font-size:16px;color:var(--grey-light);max-width:640px;}
 
   /* SECTION JUMP BAR */
   .jump-bar{background:var(--bg-mid);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;overflow-x:auto;}
   .jump-inner{max-width:900px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;min-width:max-content;}
-  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
+  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:6px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
   .jump-inner a:hover{border-color:var(--magenta);color:var(--white);}
   .jump-inner a b{color:var(--amber);margin-right:4px;}
 
   /* SECTIONS */
   .page-inner{max-width:900px;margin:0 auto;padding:30px 24px 56px;}
-  .section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
   .section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
-  .section-num{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
-  .section-head h2{font-size:21px;font-weight:900;}
-  .section p{font-size:14.5px;color:var(--grey-light);margin-bottom:12px;}
+  .section-num{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
+  .section-head h2{font-size:22px;font-weight:700;}
+  .section p{font-size:16px;color:var(--grey-light);margin-bottom:12px;max-width:68ch}
   .section p strong{color:var(--white);}
-  .section h3{font-size:16px;font-weight:900;color:var(--violet-light);margin:22px 0 10px;}
+  .section h3{font-size:18px;font-weight:700;color:var(--violet-light);margin:22px 0 10px;}
   .section ul.points{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
-  .section ul.points li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:22px;}
-  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:9px;position:absolute;left:2px;top:7px;}
+  .section ul.points li{font-size:16px;color:var(--grey-light);display:block;position:relative;padding-left:22px;max-width:68ch}
+  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:12px;position:absolute;left:2px;top:7px;}
 
   /* Overview extras */
-  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:12px;padding:16px 18px;margin:14px 0;}
-  .learn-box h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-light);margin-bottom:8px;}
+  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:8px;padding:16px 18px;margin:14px 0;}
+  .learn-box h4{font-size:12px;font-weight:700;color:var(--amber-light);margin-bottom:8px;}
   .key-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px;}
-  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
-  .key-term b{display:block;font-size:13px;color:var(--magenta-light);margin-bottom:2px;}
-  .key-term span{font-size:12.5px;color:var(--grey-light);line-height:1.55;}
+  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+  .key-term b{display:block;font-size:14px;color:var(--magenta-light);margin-bottom:2px;}
+  .key-term span{font-size:12px;color:var(--grey-light);line-height:1.55;}
 
   /* Presentation component */
-  .deck{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .deck{background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
   .deck-stage{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;}
   .deck-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;}
   .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bg-mid);}
-  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;}
   .deck-btn:hover{border-color:var(--magenta);}
   .deck-count{font-size:12px;color:var(--grey);}
   .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:linear-gradient(135deg,rgba(61,31,140,0.35),rgba(196,33,138,0.18));}
   .placeholder .ph-icon{font-size:40px;}
-  .placeholder h4{font-size:16px;font-weight:900;}
-  .placeholder p{font-size:13px;color:var(--grey-light);margin:0;max-width:380px;}
+  .placeholder h4{font-size:16px;font-weight:700;}
+  .placeholder p{font-size:14px;color:var(--grey-light);margin:0;max-width:380px;}
 
   /* Diagrams & tables */
-  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;}
+  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:18px;margin:16px 0;}
   .diagram svg{width:100%;height:auto;display:block;}
   .diagram-caption{font-size:12px;color:var(--grey);text-align:center;margin-top:8px;}
-  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
-  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:800;}
+  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:700;}
   table.compare td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--grey-light);vertical-align:top;}
   table.compare td:first-child{color:var(--amber-light);font-weight:700;white-space:nowrap;}
   .table-wrap{overflow-x:auto;}
 
   /* Exam tips */
-  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
-  .tip-icon{font-size:20px;flex-shrink:0;}
+  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+  .tip-icon{font-size:18px;flex-shrink:0;}
   .tip b{display:block;font-size:14px;color:var(--amber-light);margin-bottom:2px;}
-  .tip span{font-size:13.5px;color:var(--grey-light);}
+  .tip span{font-size:14px;color:var(--grey-light);}
   .tip.warn{background:rgba(196,33,138,0.08);border-color:rgba(196,33,138,0.35);}
   .tip.warn b{color:var(--magenta-light);}
   .placeholder a{color:var(--amber-light);font-weight:700;}
 
   /* Practice questions */
-  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;}
   .question summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:700;color:var(--white);}
   .question summary::-webkit-details-marker{display:none;}
-  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:7px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:6px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
   .q-text{flex:1;}
-  .q-marks{font-size:11px;font-weight:800;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:99px;padding:3px 9px;flex-shrink:0;}
-  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:800;flex-shrink:0;}
+  .q-marks{font-size:12px;font-weight:700;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:6px;padding:3px 9px;flex-shrink:0;}
+  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:700;flex-shrink:0;}
   .question[open] .q-toggle::after{content:' ▲';}
   .question:not([open]) .q-toggle::after{content:' ▼';}
   .answer{padding:0 18px 16px 58px;}
-  .answer h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+  .answer h5{font-size:12px;color:var(--green);margin-bottom:6px;}
   .answer ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
-  .answer li{font-size:13.5px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
-  .answer li::before{content:'✓';color:var(--green);font-weight:900;position:absolute;left:0;top:0;}
+  .answer li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
+  .answer li::before{content:'✓';color:var(--green);font-weight:700;position:absolute;left:0;top:0;}
 
   /* Prev / next */
   .topic-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
-  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:800;transition:all 0.2s;}
+  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:700;transition:all 0.2s;}
   .topic-nav a:hover{border-color:var(--magenta);}
-  .topic-nav a span{display:block;font-size:10px;color:var(--grey);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .topic-nav a span{display:block;font-size:12px;color:var(--grey);font-weight:700;margin-bottom:2px;}
   .topic-nav a.next{text-align:right;}
 
   .hub-footer{background:#080617;padding:24px;text-align:center;border-top:1px solid var(--border);}
@@ -172,52 +172,52 @@
   table.compare th{background:rgba(154,52,18,0.6);}
   table.compare td{vertical-align:top;}
   .pill-cnat{background:rgba(249,115,22,0.14);color:#FDBA74;border:1px solid rgba(249,115,22,0.45);}
-  .deep h4{font-size:15px;font-weight:800;color:#FDBA74;margin:18px 0 6px;}
+  .deep h4{font-size:16px;font-weight:700;color:#FDBA74;margin:18px 0 6px;}
   .deep ol.points{padding-left:22px;}
   .deep ul.points ul.points{margin-top:6px;}
 
-.mx-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:20px;}
-.mx-panel h2{font-size:22px;font-weight:900;margin-bottom:10px;}
+.mx-panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:26px;margin-bottom:20px;}
+.mx-panel h2{font-size:22px;font-weight:700;margin-bottom:10px;}
 .mx-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0;}
-.mx-fact{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
-.mx-fact b{display:block;font-size:22px;font-weight:900;color:#FDBA74;}
+.mx-fact{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+.mx-fact b{display:block;font-size:22px;font-weight:700;color:#FDBA74;}
 .mx-fact span{font-size:12px;color:var(--grey);}
 .mx-list{list-style:none;margin:10px 0 16px;padding:0;}
 .mx-list li{font-size:14px;color:var(--grey-light);padding:5px 0 5px 22px;position:relative;line-height:1.6;}
-.mx-list li::before{content:'◆';position:absolute;left:2px;top:7px;font-size:9px;color:#F97316;}
+.mx-list li::before{content:'◆';position:absolute;left:2px;top:7px;font-size:12px;color:#F97316;}
 .mx-opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;}
-.mx-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;border:0;cursor:pointer;background:#FDE047;color:#2a1a00;font-weight:900;font-size:15px;font-family:inherit;box-shadow:0 6px 18px rgba(253,224,71,.25);}
+.mx-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:6px;border:0;cursor:pointer;background:#FDE047;color:#2a1a00;font-weight:700;font-size:16px;font-family:inherit;box-shadow:0 6px 18px rgba(253,224,71,.25);}
 .mx-btn:hover{filter:brightness(1.05);}
 .mx-btn.sec{background:#2A1F57;color:#fff;border:1px solid #4B3C8A;box-shadow:none;}
 .mx-btn[disabled]{opacity:.5;cursor:not-allowed;}
 .mx-chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--grey-light);cursor:pointer;}
-.mx-bar{position:sticky;top:64px;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(14,10,36,.96);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:18px;}
-.mx-timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:22px;padding:4px 14px;border-radius:99px;background:#1C1442;border:1px solid #33275F;color:#22D3EE;}
+.mx-bar{position:sticky;top:64px;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(14,10,36,.96);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:18px;}
+.mx-timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:22px;padding:4px 14px;border-radius:6px;background:#1C1442;border:1px solid #33275F;color:#22D3EE;}
 .mx-timer.low{color:#F87171;border-color:#F87171;}
-.mx-prog{flex:1;min-width:140px;font-size:13px;color:var(--grey);}
+.mx-prog{flex:1;min-width:140px;font-size:14px;color:var(--grey);}
 .mx-prog .tr{height:6px;border-radius:3px;background:#2A1F57;margin-top:5px;overflow:hidden;}
 .mx-prog .tr i{display:block;height:100%;background:#F97316;width:0;transition:width .3s;}
-.mx-sec-h{font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#FDBA74;margin:28px 0 6px;}
-.mx-sec-p{font-size:13.5px;color:var(--grey);margin-bottom:14px;}
-.mx-ctx{background:linear-gradient(135deg,rgba(249,115,22,.12),rgba(107,47,196,.12));border:1px solid rgba(249,115,22,.4);border-radius:14px;padding:16px 18px;margin:18px 0 10px;font-size:15px;line-height:1.65;color:#fff;}
-.mx-ctx b{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#FDBA74;margin-bottom:4px;}
-.mx-q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;}
+.mx-sec-h{font-size:14px;font-weight:700;color:#FDBA74;margin:28px 0 6px;}
+.mx-sec-p{font-size:14px;color:var(--grey);margin-bottom:14px;}
+.mx-ctx{background:linear-gradient(135deg,rgba(249,115,22,.12),rgba(107,47,196,.12));border:1px solid rgba(249,115,22,.4);border-radius:8px;padding:16px 18px;margin:18px 0 10px;font-size:16px;line-height:1.65;color:#fff;}
+.mx-ctx b{display:block;font-size:12px;color:#FDBA74;margin-bottom:4px;}
+.mx-q{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:12px;}
 .mx-q.done{border-color:rgba(52,211,153,.45);}
 .mx-qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;}
-.mx-qn{flex:none;min-width:38px;height:30px;padding:0 8px;border-radius:9px;background:linear-gradient(135deg,#C2410C,#F97316);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;}
-.mx-qt{flex:1;font-size:15.5px;font-weight:700;line-height:1.5;}
-.mx-qm{flex:none;font-size:12px;font-weight:800;color:#FDBA74;white-space:nowrap;padding-top:4px;}
+.mx-qn{flex:none;min-width:38px;height:30px;padding:0 8px;border-radius:6px;background:linear-gradient(135deg,#C2410C,#F97316);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.mx-qt{flex:1;font-size:16px;font-weight:700;line-height:1.5;}
+.mx-qm{flex:none;font-size:12px;font-weight:700;color:#FDBA74;white-space:nowrap;padding-top:4px;}
 .mx-mcq{display:grid;gap:8px;}
-.mx-mcq label{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:11px;background:var(--bg-mid);border:2px solid var(--border);cursor:pointer;font-size:14.5px;}
+.mx-mcq label{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:8px;background:var(--bg-mid);border:2px solid var(--border);cursor:pointer;font-size:14px;}
 .mx-mcq label:hover{border-color:#6B2FC4;}
 .mx-mcq input{accent-color:#F97316;width:18px;height:18px;}
 .mx-mcq label.sel{border-color:#F97316;background:rgba(249,115,22,.1);}
-.mx-mcq .L{font-weight:900;color:#FDBA74;width:18px;}
-.mx-ta{width:100%;min-height:110px;box-sizing:border-box;padding:13px 14px;border-radius:12px;background:#140E34;border:2px solid #33275F;color:#fff;font:15px/1.6 inherit;font-family:inherit;resize:vertical;}
+.mx-mcq .L{font-weight:700;color:#FDBA74;width:18px;}
+.mx-ta{width:100%;min-height:110px;box-sizing:border-box;padding:13px 14px;border-radius:8px;background:#140E34;border:2px solid #33275F;color:#fff;font:16px/1.6 inherit;font-family:inherit;resize:vertical;}
 .mx-ta:focus{outline:none;border-color:#F97316;}
 .mx-hint{font-size:12px;color:#8C87AD;margin-top:6px;display:flex;justify-content:space-between;gap:10px;}
 .mx-foot{display:flex;justify-content:flex-end;gap:10px;margin:24px 0 10px;flex-wrap:wrap;}
-.mx-load{display:flex;align-items:center;gap:14px;padding:16px 0;color:var(--grey-light);font-size:15px;}
+.mx-load{display:flex;align-items:center;gap:14px;padding:16px 0;color:var(--grey-light);font-size:16px;}
 .mx-spin{width:28px;height:28px;border-radius:50%;border:3px solid #33275F;border-top-color:#F97316;animation:mxs .8s linear infinite;flex:none;}
 @keyframes mxs{to{transform:rotate(360deg)}}
 .mx-score{display:flex;gap:26px;align-items:center;flex-wrap:wrap;}
@@ -225,38 +225,38 @@
 .mx-ring svg{transform:rotate(-90deg);}
 .mx-ring .fg{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);}
 .mx-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.mx-ring div b{font-size:34px;font-weight:900;}
+.mx-ring div b{font-size:34px;font-weight:700;}
 .mx-ring div span{font-size:12px;color:var(--grey);}
-.mx-band{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:900;margin-bottom:8px;}
+.mx-band{display:inline-block;padding:5px 14px;border-radius:6px;font-size:14px;font-weight:700;margin-bottom:8px;}
 .mx-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px;}
-.mx-ta-row{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;padding:10px 12px;border-radius:11px;background:var(--bg-mid);border:1px solid var(--border);margin-bottom:8px;text-decoration:none;color:#fff;}
+.mx-ta-row{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--bg-mid);border:1px solid var(--border);margin-bottom:8px;text-decoration:none;color:#fff;}
 .mx-ta-row:hover{border-color:#F97316;}
-.mx-ta-row .nm{font-size:13.5px;font-weight:700;}
-.mx-ta-row .nm small{display:block;font-weight:600;color:var(--grey);font-size:11.5px;}
+.mx-ta-row .nm{font-size:14px;font-weight:700;}
+.mx-ta-row .nm small{display:block;font-weight:600;color:var(--grey);font-size:12px;}
 .mx-ta-row .tr{height:6px;border-radius:3px;background:#2A1F57;margin-top:6px;overflow:hidden;}
 .mx-ta-row .tr i{display:block;height:100%;}
-.mx-ta-row .pc{text-align:right;font-weight:900;font-size:15px;}
-.mx-rv{border-radius:14px;background:var(--card);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;}
+.mx-ta-row .pc{text-align:right;font-weight:700;font-size:16px;}
+.mx-rv{border-radius:8px;background:var(--card);border:1px solid var(--border);margin-bottom:10px;overflow:hidden;}
 .mx-rv>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:13px 16px;}
 .mx-rv>summary::-webkit-details-marker{display:none;}
-.mx-rv .mk{flex:none;min-width:54px;text-align:center;padding:5px 8px;border-radius:99px;font-weight:900;font-size:13px;}
+.mx-rv .mk{flex:none;min-width:54px;text-align:center;padding:5px 8px;border-radius:6px;font-weight:700;font-size:14px;}
 .mk.g{background:#34D399;color:#062b1d}.mk.a{background:#F5C866;color:#2a1a00}.mk.r{background:#F87171;color:#3b0d12}.mk.n{background:#33275F;color:#fff}
 .mx-rv .qq{flex:1;font-weight:700;font-size:14px;line-height:1.4;}
 .mx-rb{padding:2px 18px 18px;font-size:14px;line-height:1.65;color:var(--grey-light);}
-.mx-rb h6{margin:14px 0 6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#FDBA74;}
+.mx-rb h6{margin:14px 0 6px;font-size:12px;color:#FDBA74;}
 .mx-rb ul{padding-left:20px;margin:0;}
 .mx-rb li.h::marker{content:'✓  ';color:#34D399;}
 .mx-rb li.x::marker{content:'✗  ';color:#F87171;}
-.mx-you{white-space:pre-wrap;padding:12px 14px;border-radius:10px;background:#120C30;border:1px solid #2A1F57;}
-.mx-ms{padding:12px 14px;border-radius:10px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);}
-.mx-ms .nt{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:6px;}
+.mx-you{white-space:pre-wrap;padding:12px 14px;border-radius:8px;background:#120C30;border:1px solid #2A1F57;}
+.mx-ms{padding:12px 14px;border-radius:8px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);}
+.mx-ms .nt{font-size:12px;color:var(--grey);font-style:italic;margin-top:6px;}
 .mx-self{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
-.mx-self button{padding:6px 12px;border-radius:99px;border:1px solid #4B3C8A;background:#150F38;color:#fff;cursor:pointer;font-weight:800;font-family:inherit;}
+.mx-self button{padding:6px 12px;border-radius:6px;border:1px solid #4B3C8A;background:#150F38;color:#fff;cursor:pointer;font-weight:700;font-family:inherit;}
 .mx-self button.on{background:#F97316;border-color:#F97316;color:#1a0a00;}
-.mx-note{padding:12px 14px;border-radius:12px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.35);color:#FDE68A;font-size:13.5px;margin:12px 0;line-height:1.6;}
-.mx-hist{font-size:13px;color:var(--grey);margin-top:8px;}
+.mx-note{padding:12px 14px;border-radius:8px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.35);color:#FDE68A;font-size:14px;margin:12px 0;line-height:1.6;}
+.mx-hist{font-size:14px;color:var(--grey);margin-top:8px;}
 @media print{nav,.breadcrumb,.mx-bar,.mx-foot,.hub-footer,.ssc-disclaimer,.mx-noprint{display:none!important}body{background:#fff;color:#000}.mx-q,.mx-panel,.mx-rv{border:1px solid #999;background:#fff;color:#000}}
-@media(max-width:640px){.mx-panel{padding:18px}.mx-qt{font-size:14.5px}.mx-bar{top:64px}}
+@media(max-width:640px){.mx-panel{padding:18px}.mx-qt{font-size:14px}.mx-bar{top:64px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "@id": "https://www.simplysportscience.co.uk/cnat-r180-mock-exam-2.html#page", "url": "https://www.simplysportscience.co.uk/cnat-r180-mock-exam-2.html", "name": "R180 Mock Exam: Paper 2", "description": "A second free OCR CNAT Sport Science R180 mock exam (Paper 2): 70 new marks of questions, timed, with instant AI marking, feedback and model answers.", "inLanguage": "en-GB", "educationalLevel": "Level 1/Level 2 Cambridge National", "about": "Reducing the risk of sports injuries and dealing with common medical conditions", "isPartOf": {"@type": "WebSite", "@id": "https://www.simplysportscience.co.uk/#site", "name": "Simply Sport Science", "url": "https://www.simplysportscience.co.uk/"}, "publisher": {"@id": "https://www.simplysportscience.co.uk/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simplysportscience.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "CNAT Sport Science", "item": "https://www.simplysportscience.co.uk/cnat-hub.html"}, {"@type": "ListItem", "position": 3, "name": "R180 mock exam: Paper 2"}]}]}</script>
 <link rel="stylesheet" href="site-nav.css">
@@ -268,7 +268,7 @@
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
       <div>
-        <div class="logo-tagline">Sport Science Sorted</div>
+        
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
@@ -288,7 +288,7 @@
 
 <div class="breadcrumb">
   <div style="max-width:900px;margin:0 auto;">
-    <a href="index.html">Home</a><span>›</span><a href="cnat-hub.html">CNAT Sport Science</a><a href="gcse-pe-hub.html">GCSE PE</a><span>›</span><a href="cnat-hub.html#r180">R180</a><span>›</span>Mock exam: Paper 2
+    <a href="index.html">Home</a><span>›</span><a href="cnat-hub.html">CNAT Sport Science</a><span>›</span><a href="cnat-hub.html#r180">R180</a><span>›</span>Mock exam: Paper 2
   </div>
 </div>
 
@@ -313,7 +313,7 @@
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 
-<p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
+<p class="ssc-disclaimer" style="text-align:center;font-size:12px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
 <script>
 window.MX_Q = [{"id": "1", "sec": "A", "ta": "TA1", "m": 1, "q": "Which of the following is an extrinsic risk factor?", "t": "mcq", "o": ["Poor posture", "Lack of sleep", "Poor coaching", "A previous injury"], "a": 2}, {"id": "2", "sec": "A", "ta": "TA2", "m": 1, "q": "What is the main purpose of the pulse raiser in a warm up?", "t": "mcq", "o": ["To stretch the muscles and improve flexibility", "To gradually increase heart rate and body temperature", "To practise the skills needed in the activity", "To return the heart rate to resting levels"], "a": 1}, {"id": "3", "sec": "A", "ta": "TA3", "m": 1, "q": "Which of these is a chronic injury?", "t": "mcq", "o": ["Dislocation", "Concussion", "Stress fracture", "Abrasion"], "a": 2}, {"id": "4", "sec": "A", "ta": "TA4", "m": 1, "q": "In DRABC, what does the C stand for?", "t": "mcq", "o": ["Check", "Circulation", "Call", "Compression"], "a": 1}, {"id": "5", "sec": "A", "ta": "TA5", "m": 1, "q": "Which type of diabetes is caused by the pancreas not producing insulin?", "t": "mcq", "o": ["Type 1", "Type 2", "Hyperglycaemia", "Hypoglycaemia"], "a": 0}, {"id": "6", "sec": "A", "ta": "TA1", "m": 1, "q": "Which mental preparation technique involves picturing yourself performing a skill successfully?", "t": "mcq", "o": ["Selective attention", "Imagery", "Goal setting", "Positive self-talk"], "a": 1}, {"id": "7", "sec": "A", "ta": "TA4", "m": 1, "q": "Which therapy uses exercise in water to reduce the load on an injury?", "t": "mcq", "o": ["Cryotherapy", "Ultrasound", "Hydrotherapy", "Electrotherapy"], "a": 2}, {"id": "8", "sec": "A", "ta": "TA5", "m": 1, "q": "Which of these is a symptom of heat exhaustion?", "t": "mcq", "o": ["Shivering", "Heavy sweating", "Slow breathing", "Blue lips"], "a": 1}, {"id": "9", "sec": "A", "ta": "TA1", "m": 2, "q": "State two ways a coach can reduce the risk of injury for a group of young players.", "t": "text", "s": ["Teach correct technique.", "Group or match players by age, size or ability.", "Make sure the rules are followed (enforce the rules).", "Make sure players warm up and cool down.", "Plan sessions at a suitable intensity, with rest and recovery.", "Check equipment and kit, such as shin pads or gum shields."], "n": ["Any two, one mark each."]}, {"id": "10", "sec": "A", "ta": "TA1", "m": 2, "q": "Explain how mental rehearsal can help to reduce the risk of injury.", "t": "text", "s": ["It helps control arousal or anxiety, keeping the performer calm and at the right level.", "So the performer concentrates and makes better decisions, making fewer mistakes or reckless challenges."], "n": ["Accept: it builds confidence, so the performer commits fully to skills rather than hesitating.", "One mark for the effect, one mark for the link to reduced risk."]}, {"id": "11", "sec": "A", "ta": "TA2", "m": 3, "q": "Describe three psychological benefits of a warm up.", "t": "text", "s": ["Improves focus and concentration on the activity.", "Raises arousal to the right (optimal) level.", "Reduces anxiety or nerves.", "Increases motivation.", "Allows mental rehearsal of skills, which builds confidence."], "n": ["Any three, one mark each."]}, {"id": "12", "sec": "A", "ta": "TA3", "m": 2, "q": "Describe the difference between a strain and a sprain.", "t": "text", "s": ["Strain: a muscle or tendon is stretched or torn (a pulled muscle).", "Sprain: a ligament is stretched or torn, at a joint."], "n": []}, {"id": "13", "sec": "A", "ta": "TA3", "m": 2, "q": "State two causes of a stress fracture.", "t": "text", "s": ["Repeated impact or overuse, such as long-distance running.", "Increasing training too quickly, without enough rest.", "Training on hard surfaces.", "Poor or worn-out footwear.", "Poor technique.", "A diet low in calcium or vitamin D."], "n": ["Any two, one mark each."]}, {"id": "14", "sec": "A", "ta": "TA4", "m": 2, "q": "Explain why a risk assessment should be carried out before a sports activity.", "t": "text", "s": ["It identifies hazards and how likely and serious the harm could be.", "So that control measures can be put in place to reduce the risk of injury before the activity starts."], "n": ["Accept: it shows the organiser has met their duty of care.", "One mark for what it does, one mark for why this reduces risk."]}, {"id": "15", "sec": "A", "ta": "TA5", "m": 2, "q": "State two symptoms of an asthma attack.", "t": "text", "s": ["Wheezing.", "Coughing.", "Tightness in the chest.", "Shortness of breath or difficulty breathing.", "Difficulty speaking."], "n": ["Any two, one mark each."]}, {"id": "16", "sec": "A", "ta": "TA5", "m": 2, "q": "Describe two things a first aider should do while someone is having an epileptic seizure.", "t": "text", "s": ["Clear the space around them and remove anything that could cause injury.", "Cushion or protect their head.", "Do not restrain them or put anything in their mouth.", "Time the seizure; call an ambulance if it lasts more than five minutes.", "Once the seizure stops, put them in the recovery position and stay with them."], "n": ["Any two, one mark each."]}, {"id": "17a", "sec": "B", "ta": "TA5", "m": 2, "q": "Identify the condition Maya is showing signs of during the session, and state one way it could have been prevented.", "t": "text", "ctx": "maya", "s": ["Dehydration (accept heat exhaustion).", "Prevention: drink water before, during and after training, or take regular drink breaks."], "n": ["Accept: better ventilation, shorter sessions or training at a cooler time.", "One mark for the condition, one mark for a way to prevent it."]}, {"id": "17b", "sec": "B", "ta": "TA5", "m": 4, "q": "Explain how Maya and her coach can manage her asthma so that she can train safely.", "t": "text", "ctx": "maya", "s": ["Maya keeps her reliever inhaler with her at all times...", "...and uses it before exercise if her doctor advises, so her airways are open.", "She warms up gradually, which reduces the chance of exercise triggering an attack.", "She avoids or reduces her triggers, such as dust or cold air.", "Her coach knows about her asthma and has an asthma plan, so they can act quickly.", "If symptoms start, she stops, sits upright and uses her reliever inhaler."], "n": ["Up to four marks for developed points."]}, {"id": "17c", "sec": "B", "ta": "TA3", "m": 3, "q": "Identify the most likely injury to Maya's wrist and describe two other signs that would confirm it.", "t": "text", "ctx": "maya", "s": ["Fracture (broken bone in the wrist or forearm).", "Deformity: the wrist looks out of shape or at an unusual angle.", "She cannot move or use the wrist.", "Bruising around the area.", "A grating feeling or sound when the bone moves."], "n": ["One mark for the injury and one mark for each correct sign."]}, {"id": "17d", "sec": "B", "ta": "TA4", "m": 3, "q": "Describe how the coach should treat Maya's injury until she receives medical care.", "t": "text", "ctx": "maya", "s": ["Stop the activity and do not move the wrist or try to straighten it.", "Support and immobilise the arm, for example in a sling.", "Call for medical help or take her to hospital.", "Keep her calm, warm and still, and watch for signs of shock.", "Do not give her food or drink in case she needs an operation."], "n": ["Accept: ice wrapped in a cloth to reduce swelling, if the skin is not broken.", "Any three, one mark each."]}, {"id": "18a", "sec": "B", "ta": "TA1", "m": 4, "q": "Explain two intrinsic factors in the scenario that may have increased Ali's risk of injury.", "t": "text", "ctx": "ali", "s": ["Age: at 34, his muscles are less elastic and he recovers more slowly...", "...so muscles and tendons are more likely to tear.", "Lack of physical preparation: he has not trained over the summer...", "...so his muscles are not strong or fit enough for a full match and fatigue sets in.", "Lack of sleep: he is tired...", "...so his concentration and reactions are poorer and fatigue comes sooner."], "n": ["Two marks for each explained factor: one for the factor, one for how it increases risk. Must be intrinsic, not the pitch."]}, {"id": "18b", "sec": "B", "ta": "TA3", "m": 3, "q": "Ali has strained his hamstring. Describe three signs or symptoms of a muscle strain.", "t": "text", "ctx": "ali", "s": ["Sudden, sharp pain in the muscle.", "Swelling.", "Bruising.", "Tenderness when the area is touched.", "Weakness or loss of movement; cannot sprint or run properly.", "Muscle spasm."], "n": ["Any three, one mark each."]}, {"id": "18c", "sec": "B", "ta": "TA2", "m": 4, "q": "Describe a suitable warm up Ali should have completed before the match.", "t": "text", "ctx": "ali", "s": ["Pulse raiser: jogging or running round the pitch, gradually getting faster.", "Mobility: leg swings or hip circles to move the joints through their range.", "Dynamic stretching: walking lunges or heel flicks to stretch the hamstrings.", "Skill rehearsal: passing drills, sprints or shooting practice."], "n": ["One mark for each component described with a football example, in a sensible order."]}, {"id": "18d", "sec": "B", "ta": "TA4", "m": 3, "q": "Ali takes ibuprofen and returns to play one week later. Explain why this may increase his risk of re-injury.", "t": "text", "ctx": "ali", "s": ["Painkillers mask the pain, so he cannot tell if the muscle is still damaged.", "The strain has probably not fully healed in one week.", "He has not completed a gradual rehabilitation programme to rebuild strength and flexibility.", "He may change his technique to protect the injury, which can cause a different injury."], "n": ["Any three, one mark each."]}, {"id": "19a", "sec": "B", "ta": "TA5", "m": 3, "q": "Explain the difference between sudden cardiac arrest and a heart attack.", "t": "text", "ctx": "run", "s": ["Sudden cardiac arrest is an electrical problem: the heart suddenly stops pumping blood.", "The person collapses, is unresponsive and is not breathing normally.", "A heart attack is a circulation problem: an artery is blocked, cutting off the blood supply to part of the heart muscle.", "The person is usually conscious, with chest pain."], "n": ["Any three, one mark each. Must cover both conditions for full marks."]}, {"id": "19b", "sec": "B", "ta": "TA5", "m": 4, "q": "Describe the symptoms of heat exhaustion and how a runner with heat exhaustion should be treated.", "t": "text", "ctx": "run", "s": ["Symptoms: headache, dizziness, nausea, heavy sweating, pale clammy skin, cramps or a fast pulse.", "Treatment: move them to a cool, shaded place.", "Lie them down and raise their legs.", "Give water or a sports drink.", "Cool the skin with water or a damp cloth."], "n": ["Up to two marks for symptoms and up to two marks for treatment."]}, {"id": "19c", "sec": "B", "ta": "TA4", "m": 4, "q": "Describe four ways the organisers could reduce the risk of injury and illness to runners.", "t": "text", "ctx": "run", "s": ["Water stations along the route.", "Start early in the morning, when it is cooler.", "First aid stations and medical staff on the route, with a defibrillator.", "Marshals and road closures to keep runners safe from traffic.", "Advise runners to drink, wear light clothing and put medical details on the back of their number.", "Carry out a risk assessment and have an Emergency Action Plan."], "n": ["Any four, one mark each."]}, {"id": "20", "sec": "B", "ta": "TA2", "m": 8, "q": "Evaluate the importance of warm ups and cool downs in reducing the risk of injury and improving performance for a team sport player.", "t": "text", "s": ["A warm up raises heart rate and muscle temperature, so muscles are more elastic and less likely to strain or tear.", "Mobility work increases synovial fluid, so joints move more freely and are less likely to be sprained.", "Skill rehearsal and mental preparation improve focus, arousal and confidence, so performance is better from the start.", "A cool down returns heart rate and breathing to resting levels gradually and prevents blood pooling, which can cause dizziness.", "A cool down helps remove lactic acid and may reduce DOMS, so the player recovers faster for the next session.", "Limitations: a warm up cannot remove all risk, for example from a tackle, poor technique or a dangerous pitch.", "Limitations: a warm up that is too long or too intense causes fatigue; one that is too short does not prepare the body.", "Judgement: both are important, but the warm up has the bigger effect on injury risk in the match, while the cool down mainly helps recovery."], "n": ["Marking: credit each developed point; 7 to 8 marks need both strengths and limitations and a clear overall judgement."]}];
 window.MX_CTX = {"maya": "Maya is a 14-year-old gymnast with asthma who trains five times a week. In a long session in a hot, stuffy sports hall, she becomes very thirsty, gets a headache and her performance drops. Later she falls from the beam onto her outstretched arm and hears a crack. Her wrist is painful and swollen.", "ali": "Ali is a 34-year-old Sunday league footballer. He works long hours, sleeps badly and has not trained over the summer. In the first match of the season he plays on a hard, dry pitch without warming up. While sprinting for the ball, he feels a sudden sharp pain in the back of his thigh.", "run": "A town is holding a 10 km fun run on a hot summer's day. The runners range from children to older adults, and some of them have medical conditions."};

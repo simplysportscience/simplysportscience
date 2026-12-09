@@ -34,11 +34,11 @@
   .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
   .logo img{width:42px;height:42px;object-fit:contain;}
-  .logo-tagline{font-size:9px;color:var(--amber);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
-  .logo-name{font-size:14px;font-weight:900;line-height:1.3;}
+  .logo-tagline{font-size:12px;color:var(--amber);font-weight:700;}
+  .logo-name{font-size:14px;font-weight:700;line-height:1.3;}
   .logo-name .c1{color:var(--cyan);}.logo-name .c2{color:var(--white);}
   .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
-  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:7px;transition:all 0.2s;white-space:nowrap;}
+  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:14px;font-weight:600;padding:7px 10px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
   .nav-links a:hover{color:var(--white);background:rgba(107,47,196,0.25);}
   .nav-links a.active{color:var(--magenta-light);}
   .nav-links a.teacher-link{color:var(--amber-light);}
@@ -53,94 +53,94 @@
   .topic-hero::before{content:'';position:absolute;top:-120px;right:-60px;width:520px;height:420px;background:radial-gradient(circle,rgba(196,33,138,0.22) 0%,transparent 70%);pointer-events:none;}
   .topic-hero-inner{max-width:900px;margin:0 auto;position:relative;}
   .topic-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-  .pill{font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:0.5px;}
+  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
   .pill-code{background:linear-gradient(135deg,var(--deep-purple),var(--magenta));color:var(--white);}
   .pill-theme{background:rgba(179,139,255,0.14);color:var(--violet-light);border:1px solid rgba(179,139,255,0.35);}
   .pill-level{background:rgba(232,160,32,0.14);color:var(--amber-light);border:1px solid rgba(232,160,32,0.4);}
-  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.12;margin-bottom:10px;}
-  .topic-hero p{font-size:15px;color:var(--grey-light);max-width:640px;}
+  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.12;margin-bottom:10px;}
+  .topic-hero p{font-size:16px;color:var(--grey-light);max-width:640px;}
 
   /* SECTION JUMP BAR */
   .jump-bar{background:var(--bg-mid);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;overflow-x:auto;}
   .jump-inner{max-width:900px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;min-width:max-content;}
-  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
+  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:6px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
   .jump-inner a:hover{border-color:var(--magenta);color:var(--white);}
   .jump-inner a b{color:var(--amber);margin-right:4px;}
 
   /* SECTIONS */
   .page-inner{max-width:900px;margin:0 auto;padding:30px 24px 56px;}
-  .section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
   .section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
-  .section-num{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
-  .section-head h2{font-size:21px;font-weight:900;}
-  .section p{font-size:14.5px;color:var(--grey-light);margin-bottom:12px;}
+  .section-num{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
+  .section-head h2{font-size:22px;font-weight:700;}
+  .section p{font-size:16px;color:var(--grey-light);margin-bottom:12px;max-width:68ch}
   .section p strong{color:var(--white);}
-  .section h3{font-size:16px;font-weight:900;color:var(--violet-light);margin:22px 0 10px;}
+  .section h3{font-size:18px;font-weight:700;color:var(--violet-light);margin:22px 0 10px;}
   .section ul.points{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
-  .section ul.points li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:22px;}
-  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:9px;position:absolute;left:2px;top:7px;}
+  .section ul.points li{font-size:16px;color:var(--grey-light);display:block;position:relative;padding-left:22px;max-width:68ch}
+  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:12px;position:absolute;left:2px;top:7px;}
 
   /* Overview extras */
-  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:12px;padding:16px 18px;margin:14px 0;}
-  .learn-box h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-light);margin-bottom:8px;}
+  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:8px;padding:16px 18px;margin:14px 0;}
+  .learn-box h4{font-size:12px;font-weight:700;color:var(--amber-light);margin-bottom:8px;}
   .key-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px;}
-  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
-  .key-term b{display:block;font-size:13px;color:var(--magenta-light);margin-bottom:2px;}
-  .key-term span{font-size:12.5px;color:var(--grey-light);line-height:1.55;}
+  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+  .key-term b{display:block;font-size:14px;color:var(--magenta-light);margin-bottom:2px;}
+  .key-term span{font-size:12px;color:var(--grey-light);line-height:1.55;}
 
   /* Presentation component */
-  .deck{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .deck{background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
   .deck-stage{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;}
   .deck-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;}
   .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bg-mid);}
-  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;}
   .deck-btn:hover{border-color:var(--magenta);}
   .deck-count{font-size:12px;color:var(--grey);}
   .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:linear-gradient(135deg,rgba(61,31,140,0.35),rgba(196,33,138,0.18));}
   .placeholder .ph-icon{font-size:40px;}
-  .placeholder h4{font-size:16px;font-weight:900;}
-  .placeholder p{font-size:13px;color:var(--grey-light);margin:0;max-width:380px;}
+  .placeholder h4{font-size:16px;font-weight:700;}
+  .placeholder p{font-size:14px;color:var(--grey-light);margin:0;max-width:380px;}
 
   /* Diagrams & tables */
-  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;}
+  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:18px;margin:16px 0;}
   .diagram svg{width:100%;height:auto;display:block;}
   .diagram-caption{font-size:12px;color:var(--grey);text-align:center;margin-top:8px;}
-  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
-  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:800;}
+  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:700;}
   table.compare td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--grey-light);vertical-align:top;}
   table.compare td:first-child{color:var(--amber-light);font-weight:700;white-space:nowrap;}
   .table-wrap{overflow-x:auto;}
 
   /* Exam tips */
-  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
-  .tip-icon{font-size:20px;flex-shrink:0;}
+  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+  .tip-icon{font-size:18px;flex-shrink:0;}
   .tip b{display:block;font-size:14px;color:var(--amber-light);margin-bottom:2px;}
-  .tip span{font-size:13.5px;color:var(--grey-light);}
+  .tip span{font-size:14px;color:var(--grey-light);}
   .tip.warn{background:rgba(196,33,138,0.08);border-color:rgba(196,33,138,0.35);}
   .tip.warn b{color:var(--magenta-light);}
   .placeholder a{color:var(--amber-light);font-weight:700;}
 
   /* Practice questions */
-  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;}
   .question summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:700;color:var(--white);}
   .question summary::-webkit-details-marker{display:none;}
-  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:7px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:6px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
   .q-text{flex:1;}
-  .q-marks{font-size:11px;font-weight:800;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:99px;padding:3px 9px;flex-shrink:0;}
-  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:800;flex-shrink:0;}
+  .q-marks{font-size:12px;font-weight:700;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:6px;padding:3px 9px;flex-shrink:0;}
+  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:700;flex-shrink:0;}
   .question[open] .q-toggle::after{content:' ▲';}
   .question:not([open]) .q-toggle::after{content:' ▼';}
   .answer{padding:0 18px 16px 58px;}
-  .answer h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+  .answer h5{font-size:12px;color:var(--green);margin-bottom:6px;}
   .answer ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
-  .answer li{font-size:13.5px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
-  .answer li::before{content:'✓';color:var(--green);font-weight:900;position:absolute;left:0;top:0;}
+  .answer li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
+  .answer li::before{content:'✓';color:var(--green);font-weight:700;position:absolute;left:0;top:0;}
 
   /* Prev / next */
   .topic-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
-  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:800;transition:all 0.2s;}
+  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:700;transition:all 0.2s;}
   .topic-nav a:hover{border-color:var(--magenta);}
-  .topic-nav a span{display:block;font-size:10px;color:var(--grey);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .topic-nav a span{display:block;font-size:12px;color:var(--grey);font-weight:700;margin-bottom:2px;}
   .topic-nav a.next{text-align:right;}
 
   .hub-footer{background:#080617;padding:24px;text-align:center;border-top:1px solid var(--border);}
@@ -172,7 +172,7 @@
   table.compare th{background:rgba(154,52,18,0.6);}
   table.compare td{vertical-align:top;}
   .pill-cnat{background:rgba(249,115,22,0.14);color:#FDBA74;border:1px solid rgba(249,115,22,0.45);}
-  .deep h4{font-size:15px;font-weight:800;color:#FDBA74;margin:18px 0 6px;}
+  .deep h4{font-size:16px;font-weight:700;color:#FDBA74;margin:18px 0 6px;}
   .deep ol.points{padding-left:22px;}
   .deep ul.points ul.points{margin-top:6px;}
 </style>
@@ -186,7 +186,7 @@
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
       <div>
-        <div class="logo-tagline">Sport Science Sorted</div>
+        
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
@@ -206,7 +206,7 @@
 
 <div class="breadcrumb">
   <div style="max-width:900px;margin:0 auto;">
-    <a href="index.html">Home</a><span>›</span><a href="cnat-hub.html">CNAT Sport Science</a><a href="gcse-pe-hub.html">GCSE PE</a><span>›</span><a href="cnat-hub.html#r180">R180</a><span>›</span>TA5
+    <a href="index.html">Home</a><span>›</span><a href="cnat-hub.html">CNAT Sport Science</a><span>›</span><a href="cnat-hub.html#r180">R180</a><span>›</span>TA5
   </div>
 </div>
 
@@ -312,11 +312,11 @@
 
   <section class="section" id="exam-tips">
     <div class="section-head"><div class="section-num">4</div><h2>Exam Tips</h2></div>
-    <div class="tip"><div class="tip-icon">🧭</div><div><b>Cause, symptom, treatment</b><span>Most questions ask for one of these three for a named condition. Check the command word and the condition carefully before you answer.</span></div></div><div class="tip"><div class="tip-icon">🍬</div><div><b>Hypo vs hyper</b><span>Hypo means low blood glucose: it comes on quickly (shaky, sweaty, confused) and is treated with fast-acting sugar. Hyper means high blood glucose: it develops more slowly (thirsty, tired, needs to urinate often).</span></div></div><div class="tip"><div class="tip-icon">❤️</div><div><b>Arrest vs attack</b><span>Cardiac arrest is an electrical problem and the casualty is unconscious. A heart attack is a circulation problem and the casualty is usually conscious.</span></div></div><div class="tip"><div class="tip-icon">🌡️</div><div><b>Hot vs cold</b><span>Hypothermia comes from cold and wet conditions; heat exhaustion comes from hot and humid conditions. Both are made worse by unsuitable clothing.</span></div></div>
-    <div class="tyc" style="margin-top:16px"><div class="tyc-ic" aria-hidden="true">🔤</div><div class="tyc-tx"><strong>Know your command words</strong><span>Identify, describe, explain, evaluate: each one asks for something different. See what each needs, with R180 examples.</span></div><a class="tyc-go" href="cnat-command-words.html">Command words →</a></div>
+    <div class="tip"><div><b>Cause, symptom, treatment</b><span>Most questions ask for one of these three for a named condition. Check the command word and the condition carefully before you answer.</span></div></div><div class="tip"><div><b>Hypo vs hyper</b><span>Hypo means low blood glucose: it comes on quickly (shaky, sweaty, confused) and is treated with fast-acting sugar. Hyper means high blood glucose: it develops more slowly (thirsty, tired, needs to urinate often).</span></div></div><div class="tip"><div><b>Arrest vs attack</b><span>Cardiac arrest is an electrical problem and the casualty is unconscious. A heart attack is a circulation problem and the casualty is usually conscious.</span></div></div><div class="tip"><div><b>Hot vs cold</b><span>Hypothermia comes from cold and wet conditions; heat exhaustion comes from hot and humid conditions. Both are made worse by unsuitable clothing.</span></div></div>
+    <div class="tyc" style="margin-top:16px"><div class="tyc-tx"><strong>Know your command words</strong><span>Identify, describe, explain, evaluate: each one asks for something different. See what each needs, with R180 examples.</span></div><a class="tyc-go" href="cnat-command-words.html">Command words →</a></div>
   </section>
 
-  <style>.tyc{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:26px 0;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,#6B21D4 0%,#C026D3 100%);border:2px solid #22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,.18),0 14px 36px rgba(192,38,211,.45)}.tyc-ic{font-size:38px;line-height:1}.tyc-tx{flex:1;min-width:220px}.tyc-tx strong{display:block;font-size:19px;font-weight:900;color:#fff}.tyc-tx span{display:block;font-size:14px;line-height:1.5;color:#F5E9FF;margin-top:3px}.tyc-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;background:#22D3EE;color:#0F172A!important;font-weight:900;font-size:15px;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,background .15s}.tyc-go:hover{transform:translateY(-2px);background:#67E8F9}@keyframes tycPulse{0%,100%{box-shadow:0 0 0 4px rgba(250,204,21,.12),0 14px 36px rgba(192,38,211,.45)}50%{box-shadow:0 0 0 8px rgba(250,204,21,.38),0 14px 44px rgba(250,204,21,.35)}}@keyframes tycBtn{0%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 0 rgba(250,204,21,.75)}70%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 14px rgba(250,204,21,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 0 rgba(250,204,21,0)}}.tyc{animation:tycPulse 2.6s ease-in-out infinite;border-color:#FDE047!important}.tyc-go{animation:tycBtn 2.2s ease-out infinite}.tyc:hover,.tyc-go:hover{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.tyc,.tyc-go{animation:none}}</style>
+  <style>.tyc{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;border-radius:8px;background:#1C1442;border:1px solid #33275F}.tyc-tx{flex:1;min-width:220px}.tyc-tx strong{display:block;font-size:18px;font-weight:700;color:#fff}.tyc-tx span{display:block;font-size:14px;line-height:1.5;color:#D4D0EA;margin-top:3px}.tyc-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;background:#6B21D4;color:#fff!important;font-weight:600;font-size:16px;text-decoration:none!important}.tyc-go:hover{background:#7C3AED}</style>
   <section class="section" id="practice">
     <div class="section-head"><div class="section-num">5</div><h2>Practice Questions</h2></div>
     <p>Write your answer first, then open the model answer to check it.</p>
@@ -344,9 +344,9 @@
       <summary><span class="q-num">6</span><span class="q-text">Describe the treatment for heat exhaustion.</span><span class="q-marks">3 marks</span><span class="q-toggle">Answer</span></summary>
       <div class="answer"><h5>Model answer</h5><ul><li>Move the person to a cool, shaded place.</li><li>Lie them down and raise their legs.</li><li>Give water or a sports drink and cool their skin.</li></ul></div>
     </details>
-    <div class="tyc"><div class="tyc-ic" aria-hidden="true">🧠</div><div class="tyc-tx"><strong>Test yourself on this topic</strong><span>21 key terms for medical conditions. Hide the definitions, flip each card and mark it Mastered or Review again. No login needed.</span></div><a class="tyc-go" href="az-library.html?test=1&amp;set=cnat-r180-5-medical-conditions">Start flashcards →</a></div>
-    <div class="tyc"><div class="tyc-ic" aria-hidden="true">📝</div><div class="tyc-tx"><strong>Ready for the real thing?</strong><span>Sit a full 70-mark R180 mock exam under timed conditions, with instant AI marking and a grade estimate. There are two papers to try.</span></div><a class="tyc-go" href="cnat-r180-mock-exam.html">Paper 1 →</a><a class="tyc-go" href="cnat-r180-mock-exam-2.html">Paper 2 →</a></div>
-    <div class="pq-cta"><div class="pq-ic" aria-hidden="true">🎯</div><div class="pq-tx"><strong>Practise this topic</strong><span>58 exam-style questions on R180 TA5 in the CNAT question bank, with mark schemes, a timer and self-marking.</span></div><a class="pq-go" href="cnat-revision.html?topic=R180%20TA5">Practise R180 TA5 →</a></div>
+    <div class="tyc"><div class="tyc-tx"><strong>Test yourself on this topic</strong><span>21 key terms for medical conditions. Hide the definitions, flip each card and mark it Mastered or Review again.</span></div><a class="tyc-go" href="az-library.html?test=1&amp;set=cnat-r180-5-medical-conditions">Start flashcards →</a></div>
+    <div class="tyc"><div class="tyc-tx"><strong>Ready for the real thing?</strong><span>Sit a full 70-mark R180 mock exam under timed conditions, with instant AI marking and a grade estimate. There are two papers to try.</span></div><a class="tyc-go" href="cnat-r180-mock-exam.html">Paper 1 →</a><a class="tyc-go" href="cnat-r180-mock-exam-2.html">Paper 2 →</a></div>
+    <div class="pq-cta"><div class="pq-tx"><strong>Practise this topic</strong><span>58 exam-style questions on R180 TA5 in the CNAT question bank, with mark schemes, a timer and self-marking.</span></div><a class="pq-go" href="cnat-revision.html?topic=R180%20TA5">Practise R180 TA5 →</a></div>
   </section>
 
   <div class="topic-nav">
@@ -361,7 +361,7 @@
   <p style="margin-top:10px;">© 2026 Simply Sport Science · simplysportscience.co.uk</p>
 </div>
 
-<p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
+<p class="ssc-disclaimer" style="text-align:center;font-size:12px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
 
 <script>
 const DECKS = [{ id: "deck1", slides: [
@@ -382,7 +382,7 @@ function renderDeck(cfg){
   if(!deck) return;
   const S = cfg.slides, n = cfg.id;
   if(!S.length){
-    deck.innerHTML = '<div class="placeholder"><div class="ph-icon">🖥️</div><h4>Presentation coming soon</h4><p>Use the Learn section below in the meantime.</p></div>';
+    deck.innerHTML = '<div class="placeholder"><h4>Presentation coming soon</h4><p>Use the Learn section below in the meantime.</p></div>';
     return;
   }
   let i = 0;

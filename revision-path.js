@@ -13,36 +13,38 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
 var css=
-".rp{margin:22px 0 30px;border-radius:18px;background:linear-gradient(160deg,#1C1442,#140E34);border:1px solid #33275F;box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:hidden}"+
-".rp-top{display:flex;align-items:center;gap:22px;padding:22px 24px;flex-wrap:wrap}"+
-".rp-ring{position:relative;width:96px;height:96px;flex:none}.rp-ring svg{transform:rotate(-90deg)}"+
+".rp{margin:18px 0 24px;border-radius:8px;background:#1C1442;border:1px solid #33275F;overflow:hidden}"+
+".rp-top{display:flex;align-items:center;gap:16px;padding:14px 18px}"+
+".rp-ring{position:relative;width:52px;height:52px;flex:none}.rp-ring svg{transform:rotate(-90deg);width:52px;height:52px}"+
 ".rp-ring .bg{stroke:#2A1F57}.rp-ring .fg{stroke:url(#rpg);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}"+
-".rp-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff}"+
-".rp-main{flex:1;min-width:230px}.rp-kicker{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#F5C866}"+
-".rp-title{font-size:21px;font-weight:900;color:#fff;margin:2px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}"+
-".rp-level{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#33275F;color:#D4D0EA}"+
-".rp-level.l2{background:rgba(34,211,238,.18);color:#22D3EE}.rp-level.l3{background:rgba(52,211,153,.2);color:#34D399}.rp-level.l4{background:linear-gradient(135deg,#F5C866,#E8A020);color:#2a1a00}"+
-".rp-sub{font-size:13.5px;color:#A39FC0;line-height:1.5}"+
-".rp-next{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 24px;background:linear-gradient(135deg,#6B21D4,#C026D3)}"+
-".rp-next b{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#FDE047;display:block}"+
-".rp-next span{display:block;font-size:15px;font-weight:800;color:#fff}.rp-next div{flex:1;min-width:200px}"+
-".rp-go{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:99px;border:0;cursor:pointer;background:#22D3EE;color:#0F172A!important;font-weight:800;font-size:14px;font-family:inherit;text-decoration:none!important}"+
-".rp-go:hover{background:#67E8F9}"+
+".rp-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff}"+
+".rp-main{flex:1;min-width:0}.rp-kicker{font-size:12px;font-weight:700;color:#F5C866}"+
+".rp-title{font-size:18px;font-weight:700;color:#fff;margin:2px 0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}"+
+".rp-level{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:#33275F;color:#D4D0EA}"+
+".rp-level.l2{background:rgba(34,211,238,.18);color:#22D3EE}.rp-level.l3{background:rgba(52,211,153,.2);color:#34D399}.rp-level.l4{background:#F5C866;color:#2a1a00}"+
+".rp-sub{font-size:14px;color:#A39FC0;line-height:1.5}"+
+".rp-next{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;background:#241A55;border-top:1px solid #33275F}"+
+".rp-next b{font-size:12px;font-weight:600;color:#F5C866;display:block}"+
+".rp-next span{display:block;font-size:16px;font-weight:600;color:#fff}.rp-next div{flex:1;min-width:200px}"+
+".rp-go{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:6px;border:0;cursor:pointer;background:#6B21D4;color:#fff!important;font-weight:600;font-size:14px;font-family:inherit;text-decoration:none!important}"+
+".rp-go:hover{background:#7C3AED}"+
+".rp-toggle{display:block;width:100%;text-align:left;padding:10px 18px;background:none;border:0;border-top:1px solid #33275F;color:#B8B3D8;font:inherit;font-size:14px;cursor:pointer}.rp-toggle:hover{color:#fff}"+
+".rp-more[hidden]{display:none}"+
 ".rp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:18px 24px 6px}"+
-".rp-step{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;background:#120C30;border:1px solid #2A1F57;cursor:pointer;color:#D4D0EA;font-size:14px;font-weight:600;text-align:left;font-family:inherit}"+
-".rp-step:hover{border-color:#6B2FC4}.rp-step .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #4B3C8A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:transparent}"+
+".rp-step{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:8px;background:#120C30;border:1px solid #2A1F57;cursor:pointer;color:#D4D0EA;font-size:14px;font-weight:600;text-align:left;font-family:inherit}"+
+".rp-step:hover{border-color:#6B2FC4}.rp-step .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #4B3C8A;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:transparent}"+
 ".rp-step.done{border-color:rgba(52,211,153,.45)}.rp-step.done .dot{background:#34D399;border-color:#34D399;color:#062b1d}"+
 ".rp-step.part .dot{border-color:#F5C866}.rp-step small{display:block;font-size:12px;color:#A39FC0;font-weight:500}"+
 ".rp-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 24px 16px;font-size:12px;color:#8C87AD}"+
 ".rp-foot button{background:none;border:0;color:#8C87AD;text-decoration:underline;cursor:pointer;font:inherit}"+
-".rp-weak{margin:6px 24px 4px;padding:10px 14px;border-radius:10px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.35);font-size:13px;color:#FDE68A}"+
-".rp-weak a{color:#FDE047;font-weight:800;cursor:pointer;text-decoration:underline}"+
-".rp-rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #33275F;font-size:13px;color:#A39FC0}"+
-".rp-rate button{padding:7px 13px;border-radius:99px;border:1px solid #3a2d70;background:#150F38;color:#D4D0EA;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}"+
+".rp-weak{margin:6px 24px 4px;padding:10px 14px;border-radius:8px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.35);font-size:14px;color:#FDE68A}"+
+".rp-weak a{color:#FDE047;font-weight:700;cursor:pointer;text-decoration:underline}"+
+".rp-rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #33275F;font-size:14px;color:#A39FC0}"+
+".rp-rate button{padding:7px 13px;border-radius:6px;border:1px solid #3a2d70;background:#150F38;color:#D4D0EA;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}"+
 ".rp-rate button:hover{border-color:#B38BFF}.rp-rate button.on3{background:#34D399;border-color:#34D399;color:#062b1d}.rp-rate button.on2{background:#F5C866;border-color:#F5C866;color:#2a1a00}.rp-rate button.on1{background:#F87171;border-color:#F87171;color:#2d0606}"+
 "#practice .ex-card[data-rp='3']{border-left:4px solid #34D399!important}#practice .ex-card[data-rp='2']{border-left:4px solid #F5C866!important}#practice .ex-card[data-rp='1']{border-left:4px solid #F87171!important}details.question[data-rp='3']{border-left:4px solid #34D399!important}details.question[data-rp='2']{border-left:4px solid #F5C866!important}details.question[data-rp='1']{border-left:4px solid #F87171!important}"+
 ".jump-inner a.rp-ok b{background:#34D399!important;color:#062b1d!important}"+
-".rp-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(34,211,238,.18);color:#22D3EE;vertical-align:middle}.rp-badge.hi{background:rgba(52,211,153,.22);color:#34D399}.rp-badge.max{background:linear-gradient(135deg,#F5C866,#E8A020);color:#2a1a00}"+
+".rp-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700;background:rgba(34,211,238,.18);color:#22D3EE;vertical-align:middle}.rp-badge.hi{background:rgba(52,211,153,.22);color:#34D399}.rp-badge.max{background:#F5C866;color:#2a1a00}"+
 "section.section{scroll-margin-top:130px}"+
 "@media(max-width:600px){.rp-top,.rp-next,.rp-steps,.rp-foot{padding-left:16px;padding-right:16px}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -55,10 +57,10 @@ function badges(){
     var h=a.getAttribute("href")||"";if(/^https?:|^#|^mailto:/.test(h))return;
     var s=h.split("#")[0].split("?")[0].replace(/\.html$/,"").split("/").pop();
     var sr=srOf(s),dn=0;if(sr&&sr.c)Object.keys(sr.c).forEach(function(k){if(sr.c[k].d<=Date.now())dn++;});
-    if(dn&&!a.querySelector(".rp-due")){var t0=a.querySelector("h3,h2,strong,.topic-title,.tc-title")||a;var db=document.createElement("span");db.className="rp-badge rp-due";db.style.cssText="background:rgba(250,204,21,.2);color:#FDE047";db.textContent="🔔 "+dn+" due";t0.appendChild(db);}
+    if(dn&&!a.querySelector(".rp-due")){var t0=a.querySelector("h3,h2,strong,.topic-title,.tc-title")||a;var db=document.createElement("span");db.className="rp-badge rp-due";db.style.cssText="background:rgba(250,204,21,.2);color:#FDE047";db.textContent=dn+" due";t0.appendChild(db);}
     var d=store[s];if(!d||!d.pct||d.pct<5)return;
     var b=document.createElement("span");b.className="rp-badge"+(d.pct>=90?" max":d.pct>=75?" hi":"");
-    b.textContent=d.pct>=90?"★ Mastered":d.pct+"%";
+    b.textContent=d.pct>=90?"Mastered":d.pct+"%";
     var t=a.querySelector("h3,h2,strong,.topic-title,.tc-title")||a;t.appendChild(b);
   });
 }
@@ -94,6 +96,7 @@ function boot(){
   var panel=document.createElement("div");panel.className="rp";panel.id="revision-path";
   main.insertBefore(panel,main.firstChild);
 
+  var rpOpen=false;
   function isRead(s){return !!rec.r[s.id];}
   function calc(){
     var reads=0,readTot=0;
@@ -133,10 +136,10 @@ function boot(){
     var L=levelOf(c.pct),R=2*Math.PI*40,off=R*(1-c.pct/100);
     var nx=nextAction(c);
     var h='<div class="rp-top"><div class="rp-ring"><svg width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="rpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C026D3"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle class="bg" cx="48" cy="48" r="40" fill="none" stroke-width="9"/><circle class="fg" cx="48" cy="48" r="40" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+R.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><div class="rp-pct">'+c.pct+'%</div></div>'+
-    '<div class="rp-main"><div class="rp-kicker">Your revision path</div><div class="rp-title">'+esc(rec.n)+' <span class="rp-level l'+L[1]+'">'+(L[1]===4?"★ ":"")+L[0]+'</span></div><div class="rp-sub">'+sub(c)+'</div></div></div>';
+    '<div class="rp-main"><div class="rp-kicker">Your revision path</div><div class="rp-title">'+esc(rec.n)+' <span class="rp-level l'+L[1]+'">'+L[0]+'</span></div><div class="rp-sub">'+sub(c)+'</div></div></div>';
     h+='<div class="rp-next"><div><b>Next step</b><span>'+esc(nx.t)+'</span></div>'+(nx.href?'<a class="rp-go" href="'+esc(nx.href)+'">'+esc(nx.b)+'</a>':'<button class="rp-go" type="button" id="rpGo">'+esc(nx.b)+'</button>')+'</div>';
-    if(c.weak.length&&c.qdone===c.qn){h+='<div class="rp-weak">⚠️ Weak spots: question'+(c.weak.length>1?"s ":" ")+c.weak.map(function(i){return '<a data-q="'+i+'">'+(i+1)+'</a>';}).join(", ")+'. Retry these before moving on.</div>';}
-    h+='<div class="rp-steps">';
+    if(c.weak.length&&c.qdone===c.qn){h+='<div class="rp-weak">Weak spots: question'+(c.weak.length>1?"s ":" ")+c.weak.map(function(i){return '<a data-q="'+i+'">'+(i+1)+'</a>';}).join(", ")+'. Retry these before moving on.</div>';}
+    h+='<button type="button" class="rp-toggle" id="rpTog" aria-expanded="'+(rpOpen?'true':'false')+'">'+(rpOpen?'Hide steps':'Show all steps')+'</button><div class="rp-more"'+(rpOpen?'':' hidden')+'><div class="rp-steps">';
     steps.forEach(function(s,i){
       var d,sm="";
       if(s.type==="read"){d=isRead(s.sec);}
@@ -146,8 +149,9 @@ function boot(){
     if(c.rn)h+='<button type="button" class="rp-step'+(c.rdone>=c.rn&&!c.rdue?" done":c.rdone?" part":"")+'" data-p="rc"><span class="dot">✓</span><span>Active recall<small>'+c.rdone+' of '+c.rn+' sections recalled'+(c.rdue?' · '+c.rdue+' due now':'')+'</small></span></button>';
     if(c.qn)h+='<button type="button" class="rp-step'+(c.qdone===c.qn?" done":c.qdone?" part":"")+'" data-p="q"><span class="dot">✓</span><span>Practice questions<small>'+c.qdone+' of '+c.qn+' answered'+(c.qdone?' · '+(c.qn-c.weak.length-(c.qn-c.qdone))+' secure':'')+'</small></span></button>';
     if(c.cn)h+='<a class="rp-step'+(c.cm===c.cn?" done":c.cm?" part":"")+'" href="az-library.html?test=1&set='+slug+'" style="text-decoration:none"><span class="dot">✓</span><span>Key-term flashcards<small>'+c.cm+' of '+c.cn+' mastered'+(c.cr?' · '+c.cr+' to review':'')+'</small></span></a>';
-    h+='</div><div class="rp-foot"><span>Saved on this device only. Sections tick off as you read them; tap a circle to tick manually.</span><button type="button" id="rpReset">Reset this topic</button></div>';
+    h+='</div><div class="rp-foot"><span>Saved on this device only. Sections tick off as you read them; tap a circle to tick manually.</span><button type="button" id="rpReset">Reset this topic</button></div></div>';
     panel.innerHTML=h;
+    var tg=panel.querySelector("#rpTog");if(tg)tg.onclick=function(){rpOpen=!rpOpen;render();var n=panel.querySelector("#rpTog");if(n)n.focus();};
     var go=panel.querySelector("#rpGo");if(go)go.onclick=nx.go;
     panel.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(ev){
       var s=steps[+b.dataset.s];
@@ -164,7 +168,7 @@ function boot(){
   function sub(c){
     var bits=[];
     if(rec.t){var d=Math.floor((Date.now()-rec.t)/DAY);
-      if(d>=7&&c.pct>=40)bits.push("📅 Last studied "+d+" days ago. A quick recap will lock it in.");
+      if(d>=7&&c.pct>=40)bits.push("Last studied "+d+" days ago. A quick recap will lock it in.");
       else if(d>=1)bits.push("Last studied "+(d===1?"yesterday":d+" days ago")+".");
       else bits.push("Studied today. Keep going!");}
     else bits.push("Work through the steps below and your progress will build here.");
@@ -185,7 +189,7 @@ function boot(){
   qs.forEach(function(q,i){
     var ans=q.querySelector(".answer")||q.querySelector(".ex-model");if(!ans)return;
     var r=document.createElement("div");r.className="rp-rate";
-    r.innerHTML='<span>How did your answer compare?</span><button type="button" data-v="3">✅ Got it</button><button type="button" data-v="2">🟡 Partly</button><button type="button" data-v="1">❌ Missed it</button>';
+    r.innerHTML='<span>How did your answer compare?</span><button type="button" data-v="3">Got it</button><button type="button" data-v="2">Partly</button><button type="button" data-v="1">Missed it</button>';
     ans.appendChild(r);
     r.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=+b.dataset.v;
       if(rec.q[i]===v)delete rec.q[i];else rec.q[i]=v;touch();paintQ(q,i);render();ticks();});

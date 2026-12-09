@@ -33,11 +33,11 @@
   .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
   .logo img{width:42px;height:42px;object-fit:contain;}
-  .logo-tagline{font-size:9px;color:var(--amber);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;}
-  .logo-name{font-size:14px;font-weight:900;line-height:1.3;}
+  .logo-tagline{font-size:12px;color:var(--amber);font-weight:700;}
+  .logo-name{font-size:14px;font-weight:700;line-height:1.3;}
   .logo-name .c1{color:var(--cyan);}.logo-name .c2{color:var(--white);}
   .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
-  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:7px;transition:all 0.2s;white-space:nowrap;}
+  .nav-links a{color:var(--grey-light);text-decoration:none;font-size:14px;font-weight:600;padding:7px 10px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
   .nav-links a:hover{color:var(--white);background:rgba(107,47,196,0.25);}
   .nav-links a.active{color:var(--magenta-light);}
   .nav-links a.teacher-link{color:var(--amber-light);}
@@ -52,94 +52,94 @@
   .topic-hero::before{content:'';position:absolute;top:-120px;right:-60px;width:520px;height:420px;background:radial-gradient(circle,rgba(196,33,138,0.22) 0%,transparent 70%);pointer-events:none;}
   .topic-hero-inner{max-width:900px;margin:0 auto;position:relative;}
   .topic-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-  .pill{font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:0.5px;}
+  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
   .pill-code{background:linear-gradient(135deg,var(--deep-purple),var(--magenta));color:var(--white);}
   .pill-theme{background:rgba(179,139,255,0.14);color:var(--violet-light);border:1px solid rgba(179,139,255,0.35);}
   .pill-level{background:rgba(232,160,32,0.14);color:var(--amber-light);border:1px solid rgba(232,160,32,0.4);}
-  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.12;margin-bottom:10px;}
-  .topic-hero p{font-size:15px;color:var(--grey-light);max-width:640px;}
+  .topic-hero h1{font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.12;margin-bottom:10px;}
+  .topic-hero p{font-size:16px;color:var(--grey-light);max-width:640px;}
 
   /* SECTION JUMP BAR */
   .jump-bar{background:var(--bg-mid);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;overflow-x:auto;}
   .jump-inner{max-width:900px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;min-width:max-content;}
-  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
+  .jump-inner a{font-size:12px;font-weight:700;color:var(--grey-light);text-decoration:none;padding:6px 12px;border-radius:6px;border:1px solid var(--border);white-space:nowrap;transition:all 0.2s;}
   .jump-inner a:hover{border-color:var(--magenta);color:var(--white);}
   .jump-inner a b{color:var(--amber);margin-right:4px;}
 
   /* SECTIONS */
   .page-inner{max-width:900px;margin:0 auto;padding:30px 24px 56px;}
-  .section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 28px 30px;margin-bottom:22px;scroll-margin-top:120px;}
   .section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
-  .section-num{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
-  .section-head h2{font-size:21px;font-weight:900;}
-  .section p{font-size:14.5px;color:var(--grey-light);margin-bottom:12px;}
+  .section-num{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--deep-purple),var(--magenta));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;box-shadow:0 4px 14px rgba(196,33,138,0.35);}
+  .section-head h2{font-size:22px;font-weight:700;}
+  .section p{font-size:16px;color:var(--grey-light);margin-bottom:12px;max-width:68ch}
   .section p strong{color:var(--white);}
-  .section h3{font-size:16px;font-weight:900;color:var(--violet-light);margin:22px 0 10px;}
+  .section h3{font-size:18px;font-weight:700;color:var(--violet-light);margin:22px 0 10px;}
   .section ul.points{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
-  .section ul.points li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:22px;}
-  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:9px;position:absolute;left:2px;top:7px;}
+  .section ul.points li{font-size:16px;color:var(--grey-light);display:block;position:relative;padding-left:22px;max-width:68ch}
+  .section ul.points li::before{content:'◆';color:var(--magenta-light);font-size:12px;position:absolute;left:2px;top:7px;}
 
   /* Overview extras */
-  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:12px;padding:16px 18px;margin:14px 0;}
-  .learn-box h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-light);margin-bottom:8px;}
+  .learn-box{background:rgba(107,47,196,0.12);border:1px solid rgba(179,139,255,0.3);border-radius:8px;padding:16px 18px;margin:14px 0;}
+  .learn-box h4{font-size:12px;font-weight:700;color:var(--amber-light);margin-bottom:8px;}
   .key-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px;}
-  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
-  .key-term b{display:block;font-size:13px;color:var(--magenta-light);margin-bottom:2px;}
-  .key-term span{font-size:12.5px;color:var(--grey-light);line-height:1.55;}
+  .key-term{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+  .key-term b{display:block;font-size:14px;color:var(--magenta-light);margin-bottom:2px;}
+  .key-term span{font-size:12px;color:var(--grey-light);line-height:1.55;}
 
   /* Presentation component */
-  .deck{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .deck{background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
   .deck-stage{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;}
   .deck-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;}
   .deck-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bg-mid);}
-  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  .deck-btn{background:var(--card);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;}
   .deck-btn:hover{border-color:var(--magenta);}
   .deck-count{font-size:12px;color:var(--grey);}
   .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:linear-gradient(135deg,rgba(61,31,140,0.35),rgba(196,33,138,0.18));}
   .placeholder .ph-icon{font-size:40px;}
-  .placeholder h4{font-size:16px;font-weight:900;}
-  .placeholder p{font-size:13px;color:var(--grey-light);margin:0;max-width:380px;}
+  .placeholder h4{font-size:16px;font-weight:700;}
+  .placeholder p{font-size:14px;color:var(--grey-light);margin:0;max-width:380px;}
 
   /* Diagrams & tables */
-  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;}
+  .diagram{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:18px;margin:16px 0;}
   .diagram svg{width:100%;height:auto;display:block;}
   .diagram-caption{font-size:12px;color:var(--grey);text-align:center;margin-top:8px;}
-  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
-  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:800;}
+  table.compare{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  table.compare th{background:var(--deep-purple);color:var(--white);text-align:left;padding:10px 12px;font-weight:700;}
   table.compare td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--grey-light);vertical-align:top;}
   table.compare td:first-child{color:var(--amber-light);font-weight:700;white-space:nowrap;}
   .table-wrap{overflow-x:auto;}
 
   /* Exam tips */
-  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
-  .tip-icon{font-size:20px;flex-shrink:0;}
+  .tip{display:flex;gap:14px;background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+  .tip-icon{font-size:18px;flex-shrink:0;}
   .tip b{display:block;font-size:14px;color:var(--amber-light);margin-bottom:2px;}
-  .tip span{font-size:13.5px;color:var(--grey-light);}
+  .tip span{font-size:14px;color:var(--grey-light);}
   .tip.warn{background:rgba(196,33,138,0.08);border-color:rgba(196,33,138,0.35);}
   .tip.warn b{color:var(--magenta-light);}
   .placeholder a{color:var(--amber-light);font-weight:700;}
 
   /* Practice questions */
-  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .question{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;}
   .question summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:700;color:var(--white);}
   .question summary::-webkit-details-marker{display:none;}
-  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:7px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+  .q-num{background:linear-gradient(135deg,var(--deep-purple),var(--violet));border-radius:6px;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
   .q-text{flex:1;}
-  .q-marks{font-size:11px;font-weight:800;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:99px;padding:3px 9px;flex-shrink:0;}
-  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:800;flex-shrink:0;}
+  .q-marks{font-size:12px;font-weight:700;color:var(--amber-light);background:rgba(232,160,32,0.14);border-radius:6px;padding:3px 9px;flex-shrink:0;}
+  .q-toggle{color:var(--magenta-light);font-size:12px;font-weight:700;flex-shrink:0;}
   .question[open] .q-toggle::after{content:' ▲';}
   .question:not([open]) .q-toggle::after{content:' ▼';}
   .answer{padding:0 18px 16px 58px;}
-  .answer h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+  .answer h5{font-size:12px;color:var(--green);margin-bottom:6px;}
   .answer ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
-  .answer li{font-size:13.5px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
-  .answer li::before{content:'✓';color:var(--green);font-weight:900;position:absolute;left:0;top:0;}
+  .answer li{font-size:14px;color:var(--grey-light);display:block;position:relative;padding-left:20px;}
+  .answer li::before{content:'✓';color:var(--green);font-weight:700;position:absolute;left:0;top:0;}
 
   /* Prev / next */
   .topic-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
-  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:800;transition:all 0.2s;}
+  .topic-nav a{background:var(--bg-mid);border:1px solid var(--border);border-radius:8px;padding:14px 18px;text-decoration:none;color:var(--white);font-size:14px;font-weight:700;transition:all 0.2s;}
   .topic-nav a:hover{border-color:var(--magenta);}
-  .topic-nav a span{display:block;font-size:10px;color:var(--grey);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+  .topic-nav a span{display:block;font-size:12px;color:var(--grey);font-weight:700;margin-bottom:2px;}
   .topic-nav a.next{text-align:right;}
 
   .hub-footer{background:#080617;padding:24px;text-align:center;border-top:1px solid var(--border);}
@@ -172,7 +172,7 @@
   .group-code{color:#FCA5A5;}
   .pill-cam{background:rgba(239,68,68,0.14);color:#FCA5A5;border:1px solid rgba(239,68,68,0.45);}
   .tip-cam{}
-  table.compare tr.grp td{background:rgba(239,68,68,0.10);color:#FCA5A5;font-weight:800;}
+  table.compare tr.grp td{background:rgba(239,68,68,0.10);color:#FCA5A5;font-weight:700;}
 </style>
 <link rel="stylesheet" href="podcast-button.css">
 <link rel="canonical" href="https://www.simplysportscience.co.uk/cam-9-sociocultural-issues.html">
@@ -187,7 +187,7 @@
     <a class="logo" href="index.html">
       <img src="sss-icon.png" alt="Simply Sport Science"/>
       <div>
-        <div class="logo-tagline">Sport Science Sorted</div>
+        
         <div class="logo-name"><span class="c1">Simply </span><span class="c2">Sport Science</span></div>
       </div>
     </a>
@@ -229,7 +229,7 @@
   <div class="jump-inner">
     <a href="#overview"><b>1</b>Overview</a>
     <a href="#presentation"><b>2</b>Presentation</a>
-    <a href="#deep-dive"><b>3</b>Deep Dive</a>
+    <a href="#deep-dive"><b>3</b>Detailed notes</a>
     <a href="#exam-tips"><b>4</b>Exam Tips</a>
     <a href="#practice"><b>5</b>Practice Questions</a>
   </div>
@@ -276,7 +276,7 @@
 
   <!-- ═══ 3. DEEP DIVE ═══ -->
   <section class="section" id="deep-dive">
-    <div class="section-head"><div class="section-num">3</div><h2>Deep Dive</h2></div>
+    <div class="section-head"><div class="section-num">3</div><h2>Detailed notes</h2></div>
 
     <h3>9.1 The conceptual basis of sport and physical education</h3>
     <p>Sport and physical education share movement as their basis, but they differ in purpose. <strong>Sport</strong> is competitive, governed by complex rules and officials, and organised around tactics and strategies. <strong>Physical education</strong> is planned, progressive learning, delivered to all pupils, that aims to help them learn to move and become more physically competent, using a broad range of activities that are often teacher-led.</p>
@@ -305,7 +305,7 @@
   <!-- ═══ 4. EXAM TIPS ═══ -->
   <section class="section" id="exam-tips">
     <div class="section-head"><div class="section-num">4</div><h2>Exam Tips</h2></div>
-    <div class="tip"><div class="tip-icon">🎯</div><div><b>Exam tip</b><span>When asked to discuss sport and physical education, state the similarities and the differences, then the interrelationship. A one-sided answer will not reach the top band.</span></div></div><div class="tip"><div class="tip-icon">🧠</div><div><b>Exam tip</b><span>For regular participation, name the factor, then explain how it affects a specific group in a specific way.</span></div></div><div class="tip"><div class="tip-icon">📐</div><div><b>Exam tip</b><span>For elitist policy, give a benefit and a limitation, and reach a judgement that weighs them.</span></div></div><div class="tip"><div class="tip-icon">🔁</div><div><b>Exam tip</b><span>Use the pathway list in 9.5.4 to organise your answer on excellence: move from early participation to elite level in order.</span></div></div>
+    <div class="tip"><div><b>Exam tip</b><span>When asked to discuss sport and physical education, state the similarities and the differences, then the interrelationship. A one-sided answer will not reach the top band.</span></div></div><div class="tip"><div><b>Exam tip</b><span>For regular participation, name the factor, then explain how it affects a specific group in a specific way.</span></div></div><div class="tip"><div><b>Exam tip</b><span>For elitist policy, give a benefit and a limitation, and reach a judgement that weighs them.</span></div></div><div class="tip"><div><b>Exam tip</b><span>Use the pathway list in 9.5.4 to organise your answer on excellence: move from early participation to elite level in order.</span></div></div>
   </section>
 
 
@@ -330,7 +330,7 @@
       <div class="answer"><h5>Model answer</h5><ul><li>Talent identification selects young performers who have the potential to reach elite level.</li><li>These performers are then placed on pathways such as academies, squads or scholarships.</li><li>This allows the provision for excellence to be targeted at those most likely to succeed.</li></ul></div>
     </details>
   
-    <div class="pq-cta"><div class="pq-ic" aria-hidden="true">🎯</div><div class="pq-tx"><strong>Practise this topic</strong><span>43 exam-style questions on Topic 9 in the AS Level question bank, with mark schemes, a timer and self-marking.</span></div><a class="pq-go" href="cambridge-revision.html?topic=Topic%209">Practise Topic 9 →</a></div>
+    <div class="pq-cta"><div class="pq-tx"><strong>Practise this topic</strong><span>43 exam-style questions on Topic 9 in the AS Level question bank, with mark schemes, a timer and self-marking.</span></div><a class="pq-go" href="cambridge-revision.html?topic=Topic%209">Practise Topic 9 →</a></div>
   </section>
 
   <!-- ═══ PREV / NEXT ═══ -->
@@ -458,7 +458,7 @@ function renderDeck(cfg){
   const deck = document.getElementById(cfg.id);
   const S = cfg.slides, n = cfg.id;
   if(!S.length){
-    deck.innerHTML = '<div class="placeholder"><div class="ph-icon">🖥️</div><h4>Presentation coming soon</h4><p>The slide deck for this topic is being added. Use the Deep Dive below in the meantime.</p></div>';
+    deck.innerHTML = '<div class="placeholder"><h4>Presentation coming soon</h4><p>The slide deck for this topic is being added. Use the detailed notes below in the meantime.</p></div>';
     return;
   }
   let i = 0;
@@ -487,7 +487,7 @@ document.addEventListener("keydown", e => {
 </script>
 
 <script src="podcast-button.js" defer></script>
-<p class="ssc-disclaimer" style="text-align:center;font-size:11px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
+<p class="ssc-disclaimer" style="text-align:center;font-size:12px;line-height:1.5;color:#94A3B8;max-width:760px;margin:0 auto;padding:18px 24px 26px;">Simply Sport Science is an independent educational resource. It is not affiliated with, endorsed or sponsored by OCR, the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or Pearson/BTEC. All course and exam-board names are used only to identify the specifications the materials support.</p>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7cd9bad1-ea4d-4965-888b-45c656ca5ea4"></script>
 <script src="chat-widget.js" defer></script>
 <script src="revision-path.js" defer></script>

@@ -20,35 +20,35 @@ function dueList(d){
 
 var css=
 ".rc-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 14px}"+
-".rc-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;border:1px solid #B38BFF;background:rgba(107,47,196,.22);color:#E9DEFF;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}.rc-btn:hover{background:rgba(107,47,196,.45)}"+
-".rc-chip{font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;background:#241A55;color:#A39FC0}.rc-chip.due{background:rgba(250,204,21,.18);color:#FDE047}.rc-chip.ok{background:rgba(52,211,153,.18);color:#34D399}.rc-chip.star{background:linear-gradient(135deg,#F5C866,#E8A020);color:#2a1a00}"+
-".rc-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 22px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#312e81,#6B21D4);border:2px solid #B38BFF}.rc-cta .t{flex:1;min-width:220px}.rc-cta strong{display:block;font-size:18px;font-weight:900;color:#fff}.rc-cta span{font-size:13.5px;color:#E4DCFF;line-height:1.5}"+
-".rc-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:99px;border:0;cursor:pointer;background:#FDE047;color:#2a1a00;font-weight:900;font-size:15px;font-family:inherit}.rc-go:hover{background:#FACC15}.rc-go.sec{background:#2A1F57;color:#fff;border:1px solid #4B3C8A}.rc-go.sec:hover{background:#33275F}.rc-go[disabled]{opacity:.5;cursor:not-allowed}"+
-".rc-pause{margin:22px 0;padding:16px 18px;border-radius:14px;border:1.5px dashed #F5C866;background:rgba(245,200,102,.07)}.rc-pause .k{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#F5C866}.rc-pause .q{font-size:16.5px;font-weight:700;color:#fff;margin:4px 0 10px;line-height:1.45}.rc-pause .a{margin-top:12px;padding:12px 14px;border-radius:10px;background:#120C30;border:1px solid #33275F;font-size:14.5px;line-height:1.6;color:#D4D0EA}.rc-pause .a ul{margin:6px 0 0;padding-left:20px}"+
-".rc-pause .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rc-pause button{padding:8px 15px;border-radius:99px;border:1px solid #4B3C8A;background:#150F38;color:#fff;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}.rc-pause button.p{background:#FDE047;border-color:#FDE047;color:#2a1a00}.rc-pause button:hover{border-color:#B38BFF}"+
-".rc-due{margin:0 0 22px;padding:16px 18px;border-radius:14px;background:rgba(250,204,21,.1);border:1.5px solid #FDE047}.rc-due b.h{display:block;font-size:15px;color:#FDE047;margin-bottom:8px}.rc-due a{display:inline-flex;gap:8px;align-items:center;margin:0 8px 8px 0;padding:7px 13px;border-radius:99px;background:#1C1442;border:1px solid #4B3C8A;color:#fff!important;font-size:13px;font-weight:700;text-decoration:none!important}.rc-due a:hover{border-color:#FDE047}.rc-due a i{font-style:normal;background:#FDE047;color:#2a1a00;border-radius:99px;padding:1px 8px;font-weight:900}"+
+".rc-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:6px;border:1px solid #B38BFF;background:rgba(107,47,196,.22);color:#E9DEFF;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}.rc-btn:hover{background:rgba(107,47,196,.45)}"+
+".rc-chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:6px;background:#241A55;color:#A39FC0}.rc-chip.due{background:rgba(250,204,21,.18);color:#FDE047}.rc-chip.ok{background:rgba(52,211,153,.18);color:#34D399}.rc-chip.star{background:#F5C866;color:#2a1a00}"+
+".rc-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 22px;padding:16px 20px;border-radius:8px;background:#1C1442;border:1px solid #33275F}.rc-cta .t{flex:1;min-width:220px}.rc-cta strong{display:block;font-size:18px;font-weight:700;color:#fff}.rc-cta span{font-size:14px;color:#D4D0EA;line-height:1.5}"+
+".rc-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:6px;border:0;cursor:pointer;background:#6B21D4;color:#fff;font-weight:600;font-size:16px;font-family:inherit}.rc-go:hover{background:#7C3AED}.rc-go.sec{background:#2A1F57;color:#fff;border:1px solid #4B3C8A}.rc-go.sec:hover{background:#33275F}.rc-go[disabled]{opacity:.5;cursor:not-allowed}"+
+".rc-pause{margin:22px 0;padding:16px 18px;border-radius:8px;border:1.5px dashed #F5C866;background:rgba(245,200,102,.07)}.rc-pause .k{font-size:12px;font-weight:700;color:#F5C866}.rc-pause .q{font-size:16px;font-weight:700;color:#fff;margin:4px 0 10px;line-height:1.45}.rc-pause .a{margin-top:12px;padding:12px 14px;border-radius:8px;background:#120C30;border:1px solid #33275F;font-size:14px;line-height:1.6;color:#D4D0EA}.rc-pause .a ul{margin:6px 0 0;padding-left:20px}"+
+".rc-pause .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rc-pause button{padding:8px 15px;border-radius:6px;border:1px solid #4B3C8A;background:#150F38;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}.rc-pause button.p{background:#6B21D4;border-color:#6B21D4;color:#fff}.rc-pause button:hover{border-color:#B38BFF}"+
+".rc-due{margin:0 0 22px;padding:16px 18px;border-radius:8px;background:#1C1442;border:1px solid #33275F}.rc-due b.h{display:block;font-size:16px;color:#FDE047;margin-bottom:8px}.rc-due a{display:inline-flex;gap:8px;align-items:center;margin:0 8px 8px 0;padding:7px 13px;border-radius:6px;background:#1C1442;border:1px solid #4B3C8A;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important}.rc-due a:hover{border-color:#FDE047}.rc-due a i{font-style:normal;background:#FDE047;color:#2a1a00;border-radius:6px;padding:1px 8px;font-weight:700}"+
 ".rc-ov{position:fixed;inset:0;z-index:100000;background:#0B0720;overflow-y:auto;font-family:'Segoe UI',system-ui,sans-serif;color:#fff;-webkit-overflow-scrolling:touch}"+
 ".rc-wrap{max-width:800px;margin:0 auto;padding:22px 20px 70px}"+
-".rc-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 0;background:#0B0720;border-bottom:1px solid #33275F;margin-bottom:22px}.rc-top .nm{flex:1;font-size:13px;font-weight:700;color:#A39FC0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
-".rc-x{background:none;border:1px solid #33275F;color:#A39FC0;border-radius:99px;padding:7px 14px;cursor:pointer;font-family:inherit;font-weight:700}.rc-x:hover{color:#fff;border-color:#B38BFF}"+
+".rc-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 0;background:#0B0720;border-bottom:1px solid #33275F;margin-bottom:22px}.rc-top .nm{flex:1;font-size:14px;font-weight:700;color:#A39FC0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
+".rc-x{background:none;border:1px solid #33275F;color:#A39FC0;border-radius:6px;padding:7px 14px;cursor:pointer;font-family:inherit;font-weight:700}.rc-x:hover{color:#fff;border-color:#B38BFF}"+
 ".rc-dots{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}.rc-dots span{width:30px;height:6px;border-radius:3px;background:#2A1F57}.rc-dots span.d{background:#22D3EE}.rc-dots span.c{background:#FDE047}"+
-".rc-k{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#F5C866}.rc-h{font-size:27px;font-weight:900;margin:4px 0 8px;line-height:1.25}.rc-p{color:#A39FC0;font-size:15px;line-height:1.6;margin:0 0 16px}"+
-".rc-cov{padding:18px;border-radius:14px;border:2px dashed #4B3C8A;background:repeating-linear-gradient(45deg,#150F38,#150F38 10px,#1a1344 10px,#1a1344 20px);text-align:center;color:#8C87AD;font-weight:700;margin-bottom:16px}"+
-".rc-ta{width:100%;min-height:210px;box-sizing:border-box;padding:16px;border-radius:14px;background:#140E34;border:2px solid #33275F;color:#fff;font-size:16px;line-height:1.6;font-family:inherit;resize:vertical}.rc-ta:focus{outline:0;border-color:#22D3EE}"+
-".rc-conf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:13.5px;color:#A39FC0}.rc-conf button{padding:7px 14px;border-radius:99px;border:1px solid #4B3C8A;background:#150F38;color:#D4D0EA;font-weight:700;cursor:pointer;font-family:inherit}.rc-conf button.on{background:#22D3EE;color:#0F172A;border-color:#22D3EE}"+
-".rc-hint{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:#A5F3FC;font-size:14px;letter-spacing:.5px}"+
+".rc-k{font-size:12px;font-weight:700;color:#F5C866}.rc-h{font-size:27px;font-weight:700;margin:4px 0 8px;line-height:1.25}.rc-p{color:#A39FC0;font-size:16px;line-height:1.6;margin:0 0 16px}"+
+".rc-cov{padding:18px;border-radius:8px;border:2px dashed #4B3C8A;background:repeating-linear-gradient(45deg,#150F38,#150F38 10px,#1a1344 10px,#1a1344 20px);text-align:center;color:#8C87AD;font-weight:700;margin-bottom:16px}"+
+".rc-ta{width:100%;min-height:210px;box-sizing:border-box;padding:16px;border-radius:8px;background:#140E34;border:2px solid #33275F;color:#fff;font-size:16px;line-height:1.6;font-family:inherit;resize:vertical}.rc-ta:focus{outline:0;border-color:#22D3EE}"+
+".rc-conf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:#A39FC0}.rc-conf button{padding:7px 14px;border-radius:6px;border:1px solid #4B3C8A;background:#150F38;color:#D4D0EA;font-weight:700;cursor:pointer;font-family:inherit}.rc-conf button.on{background:#22D3EE;color:#0F172A;border-color:#22D3EE}"+
+".rc-hint{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:#A5F3FC;font-size:14px;}"+
 ".rc-nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}"+
 ".rc-load{display:flex;align-items:center;gap:12px;padding:34px 0;color:#A39FC0}.rc-spin{width:26px;height:26px;border-radius:50%;border:3px solid #33275F;border-top-color:#22D3EE;animation:rcs .8s linear infinite}@keyframes rcs{to{transform:rotate(360deg)}}"+
-".rc-score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:18px;background:linear-gradient(160deg,#1C1442,#140E34);border:1px solid #33275F;margin-bottom:18px}.rc-ring{position:relative;width:110px;height:110px;flex:none}.rc-ring svg{transform:rotate(-90deg)}.rc-ring .fg{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}.rc-ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:27px}"+
-".rc-fb{flex:1;min-width:200px;font-size:15px;line-height:1.6;color:#D4D0EA}.rc-calib{margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.3);color:#FDE68A;font-size:13.5px}"+
+".rc-score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:8px;background:linear-gradient(160deg,#1C1442,#140E34);border:1px solid #33275F;margin-bottom:18px}.rc-ring{position:relative;width:110px;height:110px;flex:none}.rc-ring svg{transform:rotate(-90deg)}.rc-ring .fg{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}.rc-ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:27px}"+
+".rc-fb{flex:1;min-width:200px;font-size:16px;line-height:1.6;color:#D4D0EA}.rc-calib{margin-top:8px;padding:9px 12px;border-radius:8px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.3);color:#FDE68A;font-size:14px}"+
 ".rc-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(max-width:620px){.rc-cols{grid-template-columns:1fr}}"+
-".rc-box{padding:14px 16px;border-radius:14px;background:#1C1442;border:1px solid #33275F}.rc-box h6{margin:0 0 8px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#F5C866}.rc-box ul{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6;color:#D4D0EA}.rc-box li.h::marker{content:'✓  ';color:#34D399}.rc-box li.x::marker{content:'✗  ';color:#F87171}.rc-box li.w::marker{content:'⚠  ';color:#FB923C}"+
-".rc-terms{display:flex;gap:6px;flex-wrap:wrap}.rc-terms span{padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:#241A55;color:#A39FC0}.rc-terms span.y{background:rgba(52,211,153,.2);color:#6EE7B7}.rc-terms span.n{background:rgba(248,113,113,.16);color:#FCA5A5}"+
-".rc-tip{padding:12px 14px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:#A5F3FC;font-size:14.5px;line-height:1.55;margin-bottom:14px}"+
-".rc-src{margin-bottom:16px;border-radius:14px;background:#140E34;border:1px solid #33275F}.rc-src>summary{cursor:pointer;padding:13px 16px;font-weight:800;font-size:14px;color:#D4D0EA}.rc-src .in{padding:2px 18px 16px;font-size:14.5px;line-height:1.65;color:#D4D0EA}.rc-src .in ul{padding-left:20px}.rc-src .in strong.hit{color:#6EE7B7;background:rgba(52,211,153,.14);padding:0 3px;border-radius:4px}.rc-src .in strong.miss{color:#FCA5A5;background:rgba(248,113,113,.16);padding:0 3px;border-radius:4px}"+
-".rc-chk{display:grid;gap:8px;margin:0 0 14px}.rc-chk label{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:10px;background:#1C1442;border:1px solid #33275F;cursor:pointer;font-size:14.5px;line-height:1.5;color:#D4D0EA}.rc-chk input{margin-top:3px;accent-color:#22D3EE;width:18px;height:18px;flex:none}"+
-".rc-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}@media(max-width:560px){.rc-rate{grid-template-columns:repeat(2,1fr)}}.rc-rate button{padding:12px 8px;border-radius:12px;border:2px solid #33275F;background:#1C1442;color:#fff;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit}.rc-rate button small{display:block;font-weight:600;font-size:12px;color:#A39FC0;margin-top:2px}.rc-rate button.on{border-color:#22D3EE;background:#16204a}.rc-rate button:hover{border-color:#B38BFF}"+
-".rc-sum{display:grid;gap:8px;margin:12px 0 18px}.rc-sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:10px;background:#1C1442;border:1px solid #33275F;font-size:14.5px}.rc-sum b{color:#FDE047;white-space:nowrap}"+
+".rc-box{padding:14px 16px;border-radius:8px;background:#1C1442;border:1px solid #33275F}.rc-box h6{margin:0 0 8px;font-size:12px;color:#F5C866}.rc-box ul{margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#D4D0EA}.rc-box li.h::marker{content:'✓  ';color:#34D399}.rc-box li.x::marker{content:'✗  ';color:#F87171}.rc-box li.w::marker{content:'~  ';color:#FB923C}"+
+".rc-terms{display:flex;gap:6px;flex-wrap:wrap}.rc-terms span{padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700;background:#241A55;color:#A39FC0}.rc-terms span.y{background:rgba(52,211,153,.2);color:#6EE7B7}.rc-terms span.n{background:rgba(248,113,113,.16);color:#FCA5A5}"+
+".rc-tip{padding:12px 14px;border-radius:8px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:#A5F3FC;font-size:14px;line-height:1.55;margin-bottom:14px}"+
+".rc-src{margin-bottom:16px;border-radius:8px;background:#140E34;border:1px solid #33275F}.rc-src>summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:14px;color:#D4D0EA}.rc-src .in{padding:2px 18px 16px;font-size:14px;line-height:1.65;color:#D4D0EA}.rc-src .in ul{padding-left:20px}.rc-src .in strong.hit{color:#6EE7B7;background:rgba(52,211,153,.14);padding:0 3px;border-radius:4px}.rc-src .in strong.miss{color:#FCA5A5;background:rgba(248,113,113,.16);padding:0 3px;border-radius:4px}"+
+".rc-chk{display:grid;gap:8px;margin:0 0 14px}.rc-chk label{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:8px;background:#1C1442;border:1px solid #33275F;cursor:pointer;font-size:14px;line-height:1.5;color:#D4D0EA}.rc-chk input{margin-top:3px;accent-color:#22D3EE;width:18px;height:18px;flex:none}"+
+".rc-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}@media(max-width:560px){.rc-rate{grid-template-columns:repeat(2,1fr)}}.rc-rate button{padding:12px 8px;border-radius:8px;border:2px solid #33275F;background:#1C1442;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}.rc-rate button small{display:block;font-weight:600;font-size:12px;color:#A39FC0;margin-top:2px}.rc-rate button.on{border-color:#22D3EE;background:#16204a}.rc-rate button:hover{border-color:#B38BFF}"+
+".rc-sum{display:grid;gap:8px;margin:12px 0 18px}.rc-sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:8px;background:#1C1442;border:1px solid #33275F;font-size:14px}.rc-sum b{color:#FDE047;white-space:nowrap}"+
 "@media(max-width:560px){.rc-h{font-size:22px}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -129,9 +129,9 @@ function fire(){try{window.dispatchEvent(new CustomEvent("sss-recall"));}catch(e
 function status(c){
   var e=entry(c);
   if(!e)return["New","" ];
-  if(e.d<=Date.now())return["🔔 Due now","due"];
+  if(e.d<=Date.now())return["Due now","due"];
   var dd=days(e.d-Date.now());
-  return[e.s>=3?"★ Secure · back in "+dd+"d":"✓ Back in "+dd+" day"+(dd>1?"s":""),e.s>=3?"star":"ok"];
+  return[e.s>=3?"Secure · back in "+dd+"d":"Back in "+dd+" day"+(dd>1?"s":""),e.s>=3?"star":"ok"];
 }
 function chips(){
   chunks.forEach(function(c){if(!c.chip)return;var s=status(c);c.chip.textContent=s[0];c.chip.className="rc-chip "+s[1];});
@@ -159,14 +159,14 @@ function addPauses(){
     var target=i>=2&&i%2===1?chunks[i-2]:c;           // every other pause quizzes an earlier section
     var p=promptFor(target,i),back=target!==c;
     var el=document.createElement("div");el.className="rc-pause";
-    el.innerHTML='<div class="k">⏸ Pause &amp; retrieve'+(back?' · from earlier':'')+'</div><div class="q">'+esc(p.q)+'</div><button type="button" class="p">Show answer</button><div class="a" hidden>'+p.a+'<div class="row"><button type="button" data-g="1">✅ Got it</button><button type="button" data-g="0">🔁 Not yet</button></div></div>';
+    el.innerHTML='<div class="k">Pause &amp; retrieve'+(back?' · from earlier':'')+'</div><div class="q">'+esc(p.q)+'</div><button type="button" class="p">Show answer</button><div class="a" hidden>'+p.a+'<div class="row"><button type="button" data-g="1">Got it</button><button type="button" data-g="0">Not yet</button></div></div>';
     last.insertAdjacentElement("afterend",el);
     var show=el.querySelector("button.p"),a=el.querySelector(".a");
     show.onclick=function(){a.hidden=false;show.hidden=true;};
     a.addEventListener("click",function(e){var b=e.target.closest("button[data-g]");if(!b)return;
       if(b.dataset.g==="0"){var d=loadSR(),p2=d[slug]||(d[slug]={c:{}});p2.c=p2.c||{};p2.n=(document.querySelector("h1")||{}).textContent.trim();
         var e0=p2.c[target.key];if(!e0||e0.m>.3)p2.c[target.key]={t:target.title,s:0,d:Date.now()+DAY,l:Date.now(),m:.25,sc:e0?e0.sc:null};saveSR(d);fire();}
-      a.querySelector(".row").innerHTML='<span style="color:#A39FC0;font-size:13px">'+(b.dataset.g==="1"?"Nice. Retrieving it now makes it stick.":"Noted. We will bring “"+esc(target.title)+"” back tomorrow.")+'</span>';});
+      a.querySelector(".row").innerHTML='<span style="color:#A39FC0;font-size:14px">'+(b.dataset.g==="1"?"Nice. Retrieving it now makes it stick.":"Noted. We will bring “"+esc(target.title)+"” back tomorrow.")+'</span>';});
   });
 }
 
@@ -192,13 +192,13 @@ function session(list){
 
   function cue(){
     var c=queue[pos],conf=0,hint=false;dirty=false;
-    shell(dots()+'<div class="rc-k">Section '+(pos+1)+' of '+queue.length+'</div><h2 class="rc-h">'+esc(c.title)+'</h2><div class="rc-cov">📕 The notes are covered. Write everything you can remember about this, in your own words.</div>'+
-      '<div class="rc-conf"><span>How confident are you?</span><button type="button" data-c="1">😬 Not very</button><button type="button" data-c="2">🙂 Fairly</button><button type="button" data-c="3">😎 Very</button></div>'+
+    shell(dots()+'<div class="rc-k">Section '+(pos+1)+' of '+queue.length+'</div><h2 class="rc-h">'+esc(c.title)+'</h2><div class="rc-cov">The notes are covered. Write everything you can remember about this, in your own words.</div>'+
+      '<div class="rc-conf"><span>How confident are you?</span><button type="button" data-c="1">Not very</button><button type="button" data-c="2">Fairly</button><button type="button" data-c="3">Very</button></div>'+
       '<textarea class="rc-ta" id="rcA" aria-label="Your recall" placeholder="Brain dump: key terms, how things link, examples. Do not worry about order."></textarea>'+
-      '<div id="rcH"></div><div class="rc-nav"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="rc-go sec" type="button" id="rcHint"'+(c.terms.length?"":" disabled")+'>💡 Hint</button><button class="rc-go sec" type="button" id="rcSkip">Skip</button></div><button class="rc-go" type="button" id="rcCheck">Check my recall →</button></div>');
+      '<div id="rcH"></div><div class="rc-nav"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="rc-go sec" type="button" id="rcHint"'+(c.terms.length?"":" disabled")+'>Hint</button><button class="rc-go sec" type="button" id="rcSkip">Skip</button></div><button class="rc-go" type="button" id="rcCheck">Check my recall →</button></div>');
     var ta=ov.querySelector("#rcA");ta.focus();ta.oninput=function(){dirty=true;};
     ov.querySelector(".rc-conf").onclick=function(e){var b=e.target.closest("button");if(!b)return;conf=+b.dataset.c;[].forEach.call(ov.querySelectorAll(".rc-conf button"),function(x){x.className=x===b?"on":"";});};
-    ov.querySelector("#rcHint").onclick=function(){hint=true;ov.querySelector("#rcH").innerHTML='<div class="rc-hint">💡 '+c.terms.length+' key terms to find: '+c.terms.slice(0,12).map(function(t){return esc(t.charAt(0)+t.slice(1).replace(/[A-Za-z0-9]/g,"_"));}).join(" · ")+'</div>';};
+    ov.querySelector("#rcHint").onclick=function(){hint=true;ov.querySelector("#rcH").innerHTML='<div class="rc-hint">'+c.terms.length+' key terms to find: '+c.terms.slice(0,12).map(function(t){return esc(t.charAt(0)+t.slice(1).replace(/[A-Za-z0-9]/g,"_"));}).join(" · ")+'</div>';};
     ov.querySelector("#rcSkip").onclick=function(){advance();};
     ov.querySelector("#rcCheck").onclick=function(){
       var txt=ta.value.trim();
@@ -222,7 +222,7 @@ function session(list){
     if(items.length<3)items=sentences(c.text).slice(0,6).map(function(s){return s.length>110?s.slice(0,107)+"…":s;});
     items=items.slice(0,8);
     shell('<div class="rc-k">Check it yourself</div><h2 class="rc-h">'+esc(c.title)+'</h2><div class="rc-tip" style="background:rgba(250,204,21,.09);border-color:rgba(250,204,21,.35);color:#FDE68A">The AI checker could not be reached, so check yourself. Tick every idea you included.<br><small style="opacity:.7">Error: '+esc(err)+'</small></div>'+
-      '<div class="rc-box" style="margin-bottom:14px"><h6>Your recall</h6><div style="white-space:pre-wrap;font-size:14.5px;line-height:1.6">'+esc(txt)+'</div></div>'+
+      '<div class="rc-box" style="margin-bottom:14px"><h6>Your recall</h6><div style="white-space:pre-wrap;font-size:14px;line-height:1.6">'+esc(txt)+'</div></div>'+
       '<div class="rc-chk">'+items.map(function(t,k){return '<label><input type="checkbox" data-k="'+k+'"><span>'+esc(t)+'</span></label>';}).join("")+'</div><div class="rc-nav"><span></span><button class="rc-go" type="button" id="rcDone">See my result →</button></div>');
     ov.querySelector("#rcDone").onclick=function(){
       var boxes=[].slice.call(ov.querySelectorAll(".rc-chk input")),got=[],miss=[];
@@ -245,15 +245,15 @@ function session(list){
     var sug=sc<35?0:sc<60?1:sc<85?2:3;
     var chosen=sug;
     var h=dots()+'<div class="rc-k">'+esc(c.title)+'</div><div class="rc-score"><div class="rc-ring"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#2A1F57" stroke-width="10"/><circle class="fg" cx="55" cy="55" r="46" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+R.toFixed(1)+'" stroke-dashoffset="'+R.toFixed(1)+'"/></svg><div>'+sc+'%</div></div>'+
-      '<div class="rc-fb">'+(r.feedback?esc(r.feedback):(sc>=70?"Strong recall. Rate it honestly below.":"Look at what you missed, then rate how it felt."))+(hint?' <span style="color:#8C87AD;font-size:13px">(You used a hint.)</span>':"")+(calib?'<div class="rc-calib">🧭 '+esc(calib)+'</div>':"")+'</div></div>';
+      '<div class="rc-fb">'+(r.feedback?esc(r.feedback):(sc>=70?"Strong recall. Rate it honestly below.":"Look at what you missed, then rate how it felt."))+(hint?' <span style="color:#8C87AD;font-size:14px">(You used a hint.)</span>':"")+(calib?'<div class="rc-calib">'+esc(calib)+'</div>':"")+'</div></div>';
     h+='<div class="rc-cols"><div class="rc-box"><h6>You remembered</h6><ul>'+(r.covered.length?r.covered.slice(0,8).map(function(x){return '<li class="h">'+esc(x)+'</li>';}).join(""):'<li style="list-style:none;color:#8C87AD">Nothing matched yet. That is okay: now you know what to focus on.</li>')+'</ul></div><div class="rc-box"><h6>You missed</h6><ul>'+(r.missed.length?r.missed.slice(0,8).map(function(x){return '<li class="x">'+esc(x)+'</li>';}).join(""):'<li style="list-style:none;color:#34D399">Nothing important. Brilliant.</li>')+'</ul></div></div>';
     if(r.wrong.length)h+='<div class="rc-box" style="margin-bottom:14px"><h6>Check these, they look off</h6><ul>'+r.wrong.slice(0,5).map(function(x){return '<li class="w">'+esc(x)+'</li>';}).join("")+'</ul></div>';
     if(c.terms.length)h+='<div class="rc-box" style="margin-bottom:14px"><h6>Key terms you used: '+lc.yes.length+' of '+c.terms.length+'</h6><div class="rc-terms">'+c.terms.map(function(t){return '<span class="'+(lc.yes.indexOf(t)>-1?"y":"n")+'">'+esc(t)+'</span>';}).join("")+'</div></div>';
-    if(r.tip)h+='<div class="rc-tip">🧠 Memory tip: '+esc(r.tip)+'</div>';
-    h+='<details class="rc-src"'+(sc<70?" open":"")+'><summary>📖 Reopen the notes (green = you used it, red = you did not)</summary><div class="in">'+srcHTML(c,txt)+'</div></details>';
+    if(r.tip)h+='<div class="rc-tip">Memory tip: '+esc(r.tip)+'</div>';
+    h+='<details class="rc-src"'+(sc<70?" open":"")+'><summary>Reopen the notes (green = you used it, red = you did not)</summary><div class="in">'+srcHTML(c,txt)+'</div></details>';
     var e=entry(c);
     h+='<div class="rc-k" style="margin-top:6px">How did that feel?</div><div class="rc-rate" id="rcRate">'+["Forgot","Hard","Good","Easy"].map(function(n,k){return '<button type="button" data-r="'+k+'" class="'+(k===sug?"on":"")+'">'+n+'<small>back in '+STEPS[nextStep(e,k)]+' day'+(STEPS[nextStep(e,k)]>1?"s":"")+'</small></button>';}).join("")+'</div>';
-    h+='<div class="rc-nav"><span></span><button class="rc-go" type="button" id="rcNext">'+(pos<queue.length-1||(chosen===0&&!requeued[c.key])?"Save and continue →":"Save and finish ✓")+'</button></div>';
+    h+='<div class="rc-nav"><span></span><button class="rc-go" type="button" id="rcNext">'+(pos<queue.length-1||(chosen===0&&!requeued[c.key])?"Save and continue →":"Save and finish")+'</button></div>';
     shell(h);
     var fg=ov.querySelector(".rc-ring .fg");if(fg)setTimeout(function(){fg.style.strokeDashoffset=(R*(1-sc/100)).toFixed(1);},60);
     ov.querySelector("#rcRate").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;chosen=+b.dataset.r;[].forEach.call(ov.querySelectorAll("#rcRate button"),function(x){x.className=x===b?"on":"";});};
@@ -290,14 +290,14 @@ function inject(){
   var first=chunks[0];if(!first)return;
   chunks.forEach(function(c){
     var bar=document.createElement("div");bar.className="rc-bar";
-    bar.innerHTML='<button type="button" class="rc-btn">🧠 Cover &amp; recall</button><span class="rc-chip"></span>';
+    bar.innerHTML='<button type="button" class="rc-btn">Cover &amp; recall</button><span class="rc-chip"></span>';
     c.head.insertAdjacentElement("afterend",bar);c.chip=bar.querySelector(".rc-chip");
     bar.querySelector("button").onclick=function(){session([c]);};
   });
   var sec=first.sec;
   if(sec.id==="deep-dive"||chunks.length){
     cta=document.createElement("div");cta.className="rc-cta";
-    cta.innerHTML='<div class="t"><strong>🧠 Recall session: the fastest way to remember this topic</strong><span></span></div><button type="button" class="rc-go">Start recall session →</button>';
+    cta.innerHTML='<div class="t"><strong>Recall session: the fastest way to remember this topic</strong><span></span></div><button type="button" class="rc-go">Start recall session →</button>';
     var host=sec.id==="deep-dive"?sec.querySelector(".section-head"):document.querySelector(".page-inner > section.learn-sec");
     if(sec.id==="deep-dive")host.insertAdjacentElement("afterend",cta);else sec.insertAdjacentElement("beforebegin",cta);
     cta.querySelector("button").onclick=function(){var o=ordered();session(o.slice(0,Math.min(o.length,6)));};
@@ -310,7 +310,7 @@ function banner(){
   var due=dueList(loadSR());if(!due.length)return;
   var host=document.querySelector(".page-inner");
   var el=document.createElement("div");el.className="rc-due";
-  el.innerHTML='<b class="h">🔔 Recall reviews due today: a few minutes now saves hours before the exam</b>'+due.map(function(x){return '<a href="'+esc(x.slug)+'.html#deep-dive">'+esc(x.title)+' <i>'+x.n+'</i></a>';}).join("");
+  el.innerHTML='<b class="h">Recall reviews due today: a few minutes now saves hours before the exam</b>'+due.map(function(x){return '<a href="'+esc(x.slug)+'.html#deep-dive">'+esc(x.title)+' <i>'+x.n+'</i></a>';}).join("");
   if(host)host.insertBefore(el,host.firstChild);
   else{var t=document.querySelector(".hero,header,main");if(t&&t.parentNode)t.insertAdjacentElement("afterend",el);}
 }

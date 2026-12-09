@@ -47,7 +47,7 @@ function intro(){
     '</div>'+
     '<div class="mx-panel"><h2>What this paper covers</h2><ul class="mx-list">'+
     Object.keys(TA).map(function(k){return '<li><a href="'+TA[k].u+'" style="color:#FDBA74">'+k+': '+esc(TA[k].n)+'</a></li>';}).join("")+
-    '</ul>'+(OTHER?'<p style="font-size:13.5px;color:var(--grey)">Want another paper? Try <a href="'+OTHER.u+'" style="color:#FDBA74">'+esc(OTHER.n)+'</a>, with all new questions.</p>':'')+'<p style="font-size:13.5px;color:var(--grey)">Not ready yet? Revise with the <a href="cnat-command-words.html" style="color:#FDBA74">command words guide</a> and the <a href="cnat-revision.html" style="color:#FDBA74">R180 practice questions</a> first.</p></div>';
+    '</ul>'+(OTHER?'<p style="font-size:14px;color:var(--grey)">Want another paper? Try <a href="'+OTHER.u+'" style="color:#FDBA74">'+esc(OTHER.n)+'</a>, with all new questions.</p>':'')+'<p style="font-size:14px;color:var(--grey)">Not ready yet? Revise with the <a href="cnat-command-words.html" style="color:#FDBA74">command words guide</a> and the <a href="cnat-revision.html" style="color:#FDBA74">R180 practice questions</a> first.</p></div>';
   root.innerHTML=h;
   var b=document.getElementById("mxNew");
   b.onclick=function(){
@@ -76,7 +76,7 @@ function qHtml(q){
   return h+'</div>';
 }
 function paper(){
-  var h='<div class="mx-bar"><span class="mx-timer" id="mxT">'+(state.timed?fmt(remaining()):"Untimed")+'</span><div class="mx-prog"><span id="mxP"></span><div class="tr"><i id="mxPB"></i></div></div><button class="mx-btn" id="mxFin1" type="button" style="min-height:40px;padding:0 18px;font-size:14px">Finish and mark ✓</button></div>';
+  var h='<div class="mx-bar"><span class="mx-timer" id="mxT">'+(state.timed?fmt(remaining()):"Untimed")+'</span><div class="mx-prog"><span id="mxP"></span><div class="tr"><i id="mxPB"></i></div></div><button class="mx-btn" id="mxFin1" type="button" style="min-height:40px;padding:0 18px;font-size:14px">Finish and mark</button></div>';
   var lastCtx=null;
   h+='<div class="mx-sec-h">Section A</div><p class="mx-sec-p">Answer all the questions. 25 marks.</p>';
   Q.forEach(function(q,i){
@@ -86,7 +86,7 @@ function paper(){
     lastCtx=q.ctx||null;
     h+=qHtml(q);
   });
-  h+='<div class="mx-foot"><button class="mx-btn sec" id="mxSave" type="button">Save and leave</button><button class="mx-btn" id="mxFin2" type="button">Finish and mark ✓</button></div>';
+  h+='<div class="mx-foot"><button class="mx-btn sec" id="mxSave" type="button">Save and leave</button><button class="mx-btn" id="mxFin2" type="button">Finish and mark</button></div>';
   root.innerHTML=h;
   root.querySelectorAll(".mx-mcq input").forEach(function(inp){inp.onchange=function(){
     var id=inp.name.slice(1);state.a[id]=+inp.value;store();
@@ -136,7 +136,7 @@ function finish(timeUp){
   Q.forEach(function(q){if(q.t==="mcq")res[q.id]={marks:state.a[q.id]===q.a?1:0,max:1};});
   root.innerHTML='<div class="mx-panel"><h2>'+(timeUp?"Time is up!":"Paper submitted")+'</h2><p style="color:var(--grey-light)">Multiple-choice questions are marked. Now marking your written answers against the mark scheme…</p>'+
     '<div class="mx-load"><div class="mx-spin"></div><div><div id="mxM">Marking question 1 of '+written.length+'…</div><div class="mx-prog" style="min-width:240px"><div class="tr"><i id="mxMB"></i></div></div></div></div>'+
-    '<p style="font-size:12.5px;color:var(--grey)">Keep this page open. Marking takes about two minutes because each answer is marked separately.</p></div>';
+    '<p style="font-size:12px;color:var(--grey)">Keep this page open. Marking takes about two minutes because each answer is marked separately.</p></div>';
   window.scrollTo(0,root.offsetTop-80);
   function next(){
     if(k>=written.length){state.res=res;state.failed=failed;store();results();return;}
@@ -161,10 +161,10 @@ function results(){
   var h='';
   if(state.failed&&pend)h+='<div class="mx-note">The AI marker could not mark '+state.failed+' answer'+(state.failed>1?"s":"")+'. Compare those answers with the full-mark answer below and choose your own mark, and your total will update.</div>';
   h+='<div class="mx-panel"><div class="mx-score"><div class="mx-ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#2A1F57" stroke-width="13"/><circle class="fg" cx="75" cy="75" r="64" fill="none" stroke="'+b[1]+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+R.toFixed(1)+'" stroke-dashoffset="'+R.toFixed(1)+'"/></svg><div><b>'+tot+'</b><span>out of '+TOTAL+'</span></div></div>'+
-    '<div style="flex:1;min-width:230px"><span class="mx-band" style="background:'+b[1]+';color:'+b[2]+'">'+b[0]+' · '+pct+'%'+(pend?" (so far)":"")+'</span><div style="font-size:15px;color:var(--grey-light);line-height:1.6">'+b[3]+'</div>'+
-    '<div style="font-size:12.5px;color:var(--grey);margin-top:8px">Time used: '+fmt(state.used||0)+(state.timed?" of 75:00":" (untimed)")+'. This is a guide only, not an official OCR grade.</div></div></div>'+
+    '<div style="flex:1;min-width:230px"><span class="mx-band" style="background:'+b[1]+';color:'+b[2]+'">'+b[0]+' · '+pct+'%'+(pend?" (so far)":"")+'</span><div style="font-size:16px;color:var(--grey-light);line-height:1.6">'+b[3]+'</div>'+
+    '<div style="font-size:12px;color:var(--grey);margin-top:8px">Time used: '+fmt(state.used||0)+(state.timed?" of 75:00":" (untimed)")+'. This is a guide only, not an official OCR grade.</div></div></div>'+
     '<div class="mx-split"><div class="mx-fact"><b>'+sec.A[0]+'/'+sec.A[1]+'</b><span>Section A: short answers</span></div><div class="mx-fact"><b>'+sec.B[0]+'/'+sec.B[1]+'</b><span>Section B: scenarios and extended answer</span></div></div></div>';
-  h+='<div class="mx-panel"><h2>Your topic areas</h2><p style="font-size:13.5px;color:var(--grey);margin-bottom:12px">Weakest first. Tap a topic area to revise it.</p>'+
+  h+='<div class="mx-panel"><h2>Your topic areas</h2><p style="font-size:14px;color:var(--grey);margin-bottom:12px">Weakest first. Tap a topic area to revise it.</p>'+
     Object.keys(ta).sort(function(x,y){return ta[x][0]/ta[x][1]-ta[y][0]/ta[y][1];}).map(function(k){
       var p=Math.round(100*ta[k][0]/ta[k][1]),c=p>=70?"#34D399":p>=50?"#F5C866":"#F87171";
       return '<a class="mx-ta-row" href="'+TA[k].u+'"><div class="nm">'+k+': '+esc(TA[k].n)+'<small>'+ta[k][0]+' of '+ta[k][1]+' marks</small><div class="tr"><i style="width:'+p+'%;background:'+c+'"></i></div></div><div class="pc" style="color:'+c+'">'+p+'%</div></a>';
@@ -177,7 +177,7 @@ function results(){
       var a=state.a[q.id];
       h+='<h6>Your answer</h6><div>'+(a==null?"(no answer)":"ABCD"[a]+": "+esc(q.o[a]))+'</div><h6>Correct answer</h6><div class="mx-ms">'+"ABCD"[q.a]+": "+esc(q.o[q.a])+'</div>';
     }else{
-      if(q.ctx)h+='<h6>Scenario</h6><div style="font-size:13px">'+esc(CTX[q.ctx])+'</div>';
+      if(q.ctx)h+='<h6>Scenario</h6><div style="font-size:14px">'+esc(CTX[q.ctx])+'</div>';
       h+='<h6>Your answer</h6><div class="mx-you">'+esc(state.a[q.id]||"(no answer)")+'</div>';
       if(r.err){h+='<h6>Mark it yourself</h6><div class="mx-self" data-q="'+q.id+'">'+Array.apply(null,Array(q.m+1)).map(function(_,n){return '<button type="button" data-v="'+n+'" class="'+(self[q.id]===n?"on":"")+'">'+n+'</button>';}).join("")+'</div>';}
       else{
