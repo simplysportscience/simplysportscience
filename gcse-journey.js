@@ -9,6 +9,7 @@ var KEY="sss_gcse_journey_v1";
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.lessons?s:{v:1,lessons:{}};}catch(e){return{v:1,lessons:{}};}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function track(n,d){try{if(window.umami&&window.umami.track)window.umami.track(n,d);}catch(e){}}
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function lesson(S,id){var L=S.lessons[id];if(!L){L=S.lessons[id]={done:{},cur:null,qs:{},fix:{},score:{},sort:{},mastery:null,total:0};}
@@ -111,9 +112,9 @@ if(page){
     back.addEventListener("click",function(){go(i-1,true);});
     var nxt=document.createElement(i===steps.length-1?"a":"button");nxt.className="jn-btn jn-primary";
     if(i===steps.length-1){nxt.href=page.getAttribute("data-next-href")||"gcse-pe-journey.html";nxt.textContent=page.getAttribute("data-next-label")||"Back to the course map →";
-      nxt.addEventListener("click",function(){L.done[s.id]=1;save(S);});}
+      nxt.addEventListener("click",function(){if(!L.done[s.id]){track("jn_step_done",{unit:LID,step:s.id});track("jn_unit_done",{unit:LID});}L.done[s.id]=1;save(S);});}
     else{nxt.type="button";nxt.textContent="Finish this step and continue →";
-      nxt.addEventListener("click",function(){L.done[s.id]=1;save(S);go(i+1,true);});}
+      nxt.addEventListener("click",function(){if(!L.done[s.id])track("jn_step_done",{unit:LID,step:s.id});L.done[s.id]=1;save(S);go(i+1,true);});}
     f.appendChild(back);f.appendChild(nxt);s.appendChild(f);
   });
 
@@ -144,7 +145,7 @@ if(page){
         if(!left){var holder=q.parentNode;if(!$(".jn-empty",holder))holder.insertAdjacentHTML("beforeend",'<p class="jn-empty">That is the lot. Every question you missed is now fixed.</p>');}
         return;}
       var ok=apply(o);
-      L.qs[id]={o:o,ok:ok};
+      L.qs[id]={o:o,ok:ok};if(!warm)track("jn_q",{id:id,ok:ok?1:0});
       if(!warm){if(ok)delete L.fix[id];else L.fix[id]=1;}
       save(S);live.textContent=ok?"Correct.":"Not quite. The correct answer is "+ans+".";
       scoreCheck();
@@ -158,7 +159,7 @@ if(page){
     qs.forEach(function(q){var st=L.qs[q.getAttribute("data-id")];if(st){done++;if(st.ok)right++;}});
     var out=$(".jn-checkscore",page);
     if(out)out.textContent=done?("Unit check: "+right+" right first time out of "+done+" answered ("+qs.length+" questions).") : ("Unit check: "+qs.length+" questions, marked straight away.");
-    if(done===qs.length){L.mastery=Math.round(right/qs.length*100);L.total=qs.length;save(S);}
+    if(done===qs.length){var pm=L.mastery;L.mastery=Math.round(right/qs.length*100);L.total=qs.length;save(S);if(pm!==L.mastery)track("jn_mastery",{unit:LID,pct:L.mastery});}
   }
   scoreCheck();
   /* retake the unit check */
@@ -207,7 +208,7 @@ if(page){
     var W=L.wr||(L.wr={}),sv=W[id]||{t:"",c:[],o:0};
     function count(){var n=boxes.filter(function(b){return b.checked;}).length;if(n>marks)n=marks;
       if(capIdx>-1&&!boxes[capIdx].checked&&n>cap)n=cap;return n;}
-    function persist(){var n=count();tot.textContent=n;L.score[id]=[n,marks];W[id]={t:ta.value,c:boxes.map(function(b,i){return b.checked?i:-1;}).filter(function(i){return i>-1;}),o:ms.classList.contains("jn-open")?1:0};save(S);}
+    var wt=null;function persist(){var n=count();tot.textContent=n;clearTimeout(wt);wt=setTimeout(function(){track("jn_write",{id:id,got:n,of:marks});},1500);L.score[id]=[n,marks];W[id]={t:ta.value,c:boxes.map(function(b,i){return b.checked?i:-1;}).filter(function(i){return i>-1;}),o:ms.classList.contains("jn-open")?1:0};save(S);}
     function setOpen(o){ms.classList.toggle("jn-open",o);btn.textContent=o?"Hide the mark scheme":"Show the mark scheme and mark yourself";btn.setAttribute("aria-expanded",o?"true":"false");}
     ta.value=sv.t||"";boxes.forEach(function(b,i){b.checked=(sv.c||[]).indexOf(i)>-1;});
     if(sv.o){setOpen(true);tot.textContent=count();}
